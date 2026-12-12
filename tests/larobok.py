@@ -1,0 +1,116 @@
+"""Kör med Playwright för Python och Chromium. CHROME kan ange egen binär."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import partial
+from threading import Thread
+
+server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+keys = "start roller delar underlag kapital krav likviditet betyg atgarder test".split()
+prefix = "larobok-oup-1-"
+
+def run(browser, width, offline):
+    ctx = browser.new_context(viewport={"width":width, "height":820})
+    page = ctx.new_page()
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    base = (root / "offline.html").as_uri() if offline else url
+    if offline:
+        ctx.set_offline(True)
+    page.goto(base)
+    q = page.locator
+    assert q("#sv-p22").evaluate("e=>!!e.parentElement.querySelector('#en-p21')")
+    if width == 390:
+        q('#settings').click()
+        q('[data-pref=theme]').select_option('dark')
+        q('#dlg-close').click()
+    q('#oup-menu button').click()
+    q('#oup-book[open]').wait_for()
+    for i,k in enumerate(keys):
+        page.wait_for_url('**/#'+prefix+k if not offline else base+'#'+prefix+k)
+        assert q('.ib-jump select').input_value()==prefix+k
+        assert q('#ib-lesson').inner_text()
+        assert 'behöver kontrolleras' not in q('.ib-sources').text_content()
+        for button in q('#ib-lesson [data-choice]').all():
+            button.click()
+            assert button.get_attribute('aria-pressed')=='true'
+        if k=='kapital':
+            q('#ib-rate').press('Home')
+            assert '15' in q('.ib-calculation').inner_text()
+            q('#ib-rate').press('End')
+            q('#ib-share').press('End')
+            assert '7' in q('.ib-calculation').inner_text()
+            q('[data-reset]').click()
+        if k=='krav':
+            assert '13,75' in q('#ib-lesson').inner_text()
+        if k=='likviditet':
+            assert 'saknas 2' in q('.ob-frame').inner_text()
+            q('#ib-withdraw').press('Home')
+            assert 'betala i tid' in q('.ob-frame').inner_text()
+        if k=='test':
+            for j,a in enumerate((0,2,1,1)):
+                q(f'#ib-q{j} [data-pick="{a}"]').click()
+            assert '4 av 4' in q('#ob-result').inner_text()
+            q('#ob-retry').click()
+            assert '0 av 4' in q('#ob-result').inner_text()
+        q('#ib-page details').last.locator('summary').click()
+        assert q('.ib-sources a[href^="#"]').evaluate_all("aa=>aa.every(a=>document.getElementById(a.hash.slice(1)))")
+        assert q('#ib-sheet').evaluate("e=>e.scrollWidth<=e.clientWidth+1"), (width,k)
+        if k=='atgarder':
+            assert q('.ob-refs:has([href="#sv-p22"]) [href="#en-p21"]').count()==1
+            if width==1280:
+                with page.expect_popup() as popup:
+                    q('.ob-refs a[href="#en-p21"]').click()
+                popup.value.locator('#en-p21.flash').wait_for()
+                popup.value.close()
+                assert q('#oup-book').is_visible()
+        q('[data-ib-next]').click()
+    assert not q('#oup-book').is_visible()
+    page.goto(base+'#'+prefix+'atgarder')
+    page.reload()
+    q('#oup-book[open]').wait_for()
+    assert 'ändra' in q('#ib-heading').inner_text()
+    if width<930:
+        q('.ib-jump select').select_option(index=4)
+    else:
+        q('nav [data-ib-to$="-kapital"]').click()
+    q('#ib-share').wait_for()
+    page.keyboard.press('Escape')
+    q('#oup-book').wait_for(state='hidden')
+    page.goto(base+'#sv-p448')
+    q('#sv-p448.flash').wait_for()
+    q('[data-pane=sv] [data-type=point]').fill('22')
+    q('[data-pane=sv] [data-type=point]').press('Enter')
+    q('#sv-p22.flash').wait_for()
+    q('[data-mode=en]').click()
+    q('#en-p21.flash').wait_for()
+    q('[data-mode=compare]').click()
+    q('#sv-p22 [data-act=pin]').click()
+    q('#sv-p22 [data-act=note]').click()
+    q('#note-form textarea').fill('Syntetisk provtext')
+    q('#note-form button').click()
+    q('#notes').click()
+    with page.expect_download() as dl:
+        q('#word').click()
+    assert 'Syntetisk provtext' in dl.value.path().read_text(encoding="utf-8")
+    q('#dlg-close').click()
+    if not offline:
+        with page.expect_download() as dl:
+            q('#offline').click()
+        assert dl.value.path().read_bytes()==(root/'offline.html').read_bytes()
+    assert not errors,errors
+    print(width, 'offline' if offline else 'webb','OK')
+    ctx.close()
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROME'))
+    for width,offline in [(1280,False),(390,False),(320,True)]:
+        run(browser,width,offline)
+    browser.close()
+server.shutdown()
