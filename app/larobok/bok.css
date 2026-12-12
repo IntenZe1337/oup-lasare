@@ -161,3 +161,17 @@ html:has(#oup-book[open]){overflow:hidden}
   & header{gap:4px;padding-inline:10px}
  }
 }
+
+#oup-book{
+ & .ob-ledger{margin:12px 0;font-size:15px}
+ & .ob-rail{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--hair);margin-top:5px}
+ & .ob-rail i{background:var(--ib-warm)}
+ & .ob-rail i+i{background:var(--ib-cool)}
+ & #ob-balance .ib-calculation{margin-top:16px;background:var(--bg)}
+ & .ob-history{list-style:none;padding:0;margin:18px 0 0 6px}
+ & .ob-history li{position:relative;padding:0 0 18px 22px;border-left:2px solid var(--hair)}
+ & .ob-history li:last-child{border-color:transparent;padding-bottom:0}
+ & .ob-history li:before{content:"";position:absolute;left:-7px;top:6px;border-radius:50%;width:12px;height:12px;background:var(--accent)}
+ & .ob-history b{color:var(--accent);font-size:18px}
+ & .ob-history p{margin:5px 0 0}
+}

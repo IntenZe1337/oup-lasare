@@ -11,7 +11,7 @@ from threading import Thread
 server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
-keys = "start roller delar underlag kapital krav likviditet betyg atgarder test".split()
+keys = "start forluster historik banker roller delar underlag kapital krav likviditet betyg atgarder test".split()
 prefix = "larobok-oup-1-"
 
 def run(browser, width, offline):
@@ -40,6 +40,25 @@ def run(browser, width, offline):
         for button in q('#ib-lesson [data-choice]').all():
             button.click()
             assert button.get_attribute('aria-pressed')=='true'
+        if k=='start':
+            assert 'Problem kan spridas' in q('.ob-frame').inner_text()
+        if k=='forluster':
+            control=q('#ib-writedown')
+            assert '2 miljoner' in q('#ob-balance').inner_text()
+            control.press('ArrowRight')
+            assert '1 miljon kronor' in q('#ob-balance').inner_text()
+            control.press('ArrowRight')
+            assert 'förbrukat' in q('#ob-balance').inner_text()
+            control.press('End')
+            assert 'större än tillgångarna' in q('#ob-balance').inner_text()
+            q('[data-reset]').click()
+            assert control.input_value()=='4'
+        if k=='historik':
+            assert q('.ob-history li').count()==3
+            assert 'artikel 124' in q('.ob-history').inner_text()
+            assert 'jämföra banker' in q('.ob-frame').inner_text()
+        if k=='banker':
+            assert '2,5 gånger' in q('#ob-bank').inner_text()
         if k=='kapital':
             q('#ib-rate').press('Home')
             assert '15' in q('.ib-calculation').inner_text()
@@ -54,11 +73,11 @@ def run(browser, width, offline):
             q('#ib-withdraw').press('Home')
             assert 'betala i tid' in q('.ob-frame').inner_text()
         if k=='test':
-            for j,a in enumerate((0,2,1,1)):
+            for j,a in enumerate((0,0,2,1,1)):
                 q(f'#ib-q{j} [data-pick="{a}"]').click()
-            assert '4 av 4' in q('#ob-result').inner_text()
+            assert '5 av 5' in q('#ob-result').inner_text()
             q('#ob-retry').click()
-            assert '0 av 4' in q('#ob-result').inner_text()
+            assert '0 av 5' in q('#ob-result').inner_text()
         q('#ib-page details').last.locator('summary').click()
         assert q('.ib-sources a[href^="#"]').evaluate_all("aa=>aa.every(a=>document.getElementById(a.hash.slice(1)))")
         assert q('#ib-sheet').evaluate("e=>e.scrollWidth<=e.clientWidth+1"), (width,k)
@@ -77,7 +96,7 @@ def run(browser, width, offline):
     q('#oup-book[open]').wait_for()
     assert 'ändra' in q('#ib-heading').inner_text()
     if width<930:
-        q('.ib-jump select').select_option(index=4)
+        q('.ib-jump select').select_option(value=prefix+'kapital')
     else:
         q('nav [data-ib-to$="-kapital"]').click()
     q('#ib-share').wait_for()
