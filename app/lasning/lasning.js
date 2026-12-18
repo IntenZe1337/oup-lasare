@@ -51,7 +51,7 @@ function readAlong(k,trigger){
  $('#close-side').focus({preventScroll:true});
 }
 function closeSide(){
- $('#side').hidden=true;sideKey='';
+ $('#side').hidden=true;$('#side').replaceChildren();sideKey='';
  sideTrigger?.focus({preventScroll:true});sideTrigger=null;closePreview()
 }
 function viewHash(){
@@ -78,7 +78,7 @@ function openAddress(){
  if(day&&day!==edition || !route(...parts(key))[0] || right&&!route(...parts(right))[0]){
   dialog('Länken kan inte öppnas','<p>Angiven punkt, undernivå eller utgåva finns inte i denna läsare. En äldre länk med ett ensamt i kan behöva ett överordnat led. Kontrollera originalet.</p><a href="'+esc(source(hash.slice(1,3)))+'" target="_blank" rel="noopener">EBA:s original</a>');return
  }
- if(sideKey)closeSide();
+ if(!$('#side').hidden)closeSide();
  if(dlg.open)dlg.close();
  go(...parts(key),{historyMode:null});
  if(right)readAlong(right)
@@ -92,6 +92,8 @@ function events(){
  const extras=document.querySelector('.view-extra');
  extras.insertAdjacentHTML('beforeend','<button id="quiet" title="Alt+L" aria-pressed="false">Läsläge</button><button id="history">Historik</button><button id="quotes">Citatsamling</button><button id="timeline">Datum</button>');
  document.body.insertAdjacentHTML('beforeend','<aside hidden id="side" aria-label="Läs intill"></aside>');
+ extras.insertAdjacentHTML('beforeend','<button id="both-search">Sök i båda</button>');
+ $('#both-search').onclick=combinedSearch;
  $('#quiet').onclick=readMode;$('#history').onclick=jumpList;$('#quotes').onclick=collect;$('#timeline').onclick=timeline;
  document.addEventListener('focusin',e=>{
    const a=e.target.closest('[data-def],[data-ref],[data-foot],[data-law]');
@@ -104,7 +106,7 @@ function events(){
    if(e.altKey&&e.key.toLowerCase()==='l'){e.preventDefault();readMode()}
    if(e.key==='Escape'){
      if(latestPreview)restorePreview();
-     else if(sideKey)closeSide();
+     else if(!$('#side').hidden)closeSide();
      else if(root.classList.contains('quiet'))readMode()
    }
    if(e.key==='F3'&&sessions[searchLang]?.results.length){e.preventDefault();advance(searchLang,e.shiftKey?-1:1)}
@@ -119,6 +121,7 @@ function events(){
   if(b.dataset.step){advance(b.closest('[data-pane]').dataset.pane,Number(b.dataset.step));return}
   if(b.dataset.result){e.preventDefault();e.stopImmediatePropagation();showMatch(b.closest('[data-pane]').dataset.pane,+b.dataset.result);return}
   if(b.dataset.beside)readAlong(b.dataset.beside,latestPreview||b);
+  if(b.dataset.lawBeside)openArticle(b.dataset.lawBeside);
   if(b.dataset.act==='cite')cite(b.dataset.key);
   if(b.dataset.act==='dismiss')restorePreview();
   if(b.matches('[data-law]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();preview(b)}
@@ -126,4 +129,13 @@ function events(){
  document.addEventListener('change',e=>{
   if(e.target.matches('[data-filter]'))runSearch(e.target.closest('[data-pane]').querySelector('[data-type=full]'))
  });
+}
+function openArticle(id){
+ if(!Object.values(euTargets).some(([key])=>key===id))return;
+ sideTrigger=latestPreview;closePreview();
+ const panel=$('#side');panel.hidden=false;
+ panel.innerHTML='<header><b>IRK · svensk text</b><button id="close-side">Stäng</button></header>'+
+ '<iframe title="IRK-läsaren" referrerpolicy="no-referrer" src="'+irk+'#'+id+'"></iframe>';
+ $('#close-side').onclick=closeSide;
+ $('#close-side').focus({preventScroll:true})
 }

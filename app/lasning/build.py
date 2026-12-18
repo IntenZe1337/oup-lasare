@@ -3,6 +3,7 @@
 __version__ = "2026.12.19"
 
 from pathlib import Path
+import re
 
 src = Path(__file__).parent
 root = src.parents[1]
@@ -19,10 +20,11 @@ if style in html:
     a = html.index(style)
     html = html[:a] + html[html.index("</style>", a) + 8 :]
 html = html.replace("</head>", style + "\n" + css + "</style></head>")
+html = re.sub(r"Byggversion: [0-9 :-]+ · ", "", html)
 if "Byggversion:" not in html:
     html = html.replace(
         "<footer><span>ÖUP-läsaren",
-        "<footer><span>Byggversion: 2026-12-19 00:42:00 · ÖUP-läsaren",
+        "<footer><span>Byggversion: 2026-12-19 00:54:10 · ÖUP-läsaren",
     )
 for filename in ("index.html", "offline.html"):
     (root / filename).write_text(html, "utf-8", newline="\n")

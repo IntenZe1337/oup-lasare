@@ -22,6 +22,7 @@ function prepareIndex(l){
     const next=matches.find((n,j)=>j>i&&!r.parts[j].startsWith(prefix));
    const part={r,sub,at:m.index,text:r.text.slice(m.index,next?.index).trimEnd()};
    if(r.id==='intro'&&sub==='2')part.text=part.text.split('\n\n')[0];
+   if(r.id==='av'&&sub==='d')part.text=part.text.split(/ (?=De behöriga myndigheterna får fastställa P2R|Competent authorities may set the P2R)/)[0];
    dict.set(r.id+'-'+sub,part);return part
   });
  }
@@ -43,7 +44,7 @@ function structured(l,q){
  const section=text.match(/^(?:(?:avsnitt|section)\s*)?(\d+(?:\.\d+)+)\.?$/);
  if(section)return hit('s'+section[1].replaceAll('.','-'));
  const types={bilaga:'a',annex:'a',avdelning:'t',title:'t',tabell:'tab',table:'tab',figur:'fig',diagram:'fig',figure:'fig',inledning:'intro-',intro:'intro-'};
- const named=text.match(/^([a-z]+)\s*(\d+|iv|i{1,3}|v)(?:\s+([2a-d-]+))?$/);
+ const named=text.match(/^([a-z]+)\s*(\d+|iv|i{1,3}|v)(?:\s+([2a-di-]+))?$/);
  if(named&&Object.hasOwn(types,named[1])){
    const prefix=types[named[1]],n=named[2];
    const num=prefix==='a'?([null,'i','ii','iii','iv','v'][n]||n):n;
@@ -113,4 +114,28 @@ function runSearch(input){
 function advance(l,delta){
  const s=sessions[l];if(!s?.results.length)return;
  showMatch(l,s.i===-1&&delta<0?-1:s.i+delta)
+}
+function combinedSearch(){
+ dialog('Sök i båda språkversionerna','<label>Sökord eller fras <input type="search" id="both" maxlength="180" placeholder="t.ex. P2R"></label>'+
+ '<label>Visa <select id="category"><option value="">All text</option><option value="point">Punkter</option><option value="visual">Tabeller och figurer</option><option value="annex">Bilagor</option></select></label>'+
+ '<div aria-live="polite" id="match-count"></div><div id="both-list"></div>');
+ const field=$('#both');
+ const update=()=>{
+   const q=field.value.trim(),filter=$('#category').value;
+   const items=['sv','en'].map(l=>{
+     const results=search(l,q,'full',filter);
+     highlight(l);
+     sessions[l]={i:-1,terms:searchTerms(q),results};
+     return results.map(([r,s,txt],i)=>'<article><a href="'+doclink(l,r.id)+'" data-both="'+l+'" data-at="'+i+'">'+langName[l]+' · '+esc(label(l,r))+'</a><p>'+esc(txt)+'</p></article>');
+   });
+   $('#match-count').textContent=q?'Svenska '+items[0].length+' · Engelska '+items[1].length:'';
+   $('#both-list').innerHTML=items.flat().join('')
+ };
+ field.oninput=update;$('#category').onchange=update;field.focus();
+ $('#both-list').onclick=e=>{
+   const a=e.target.closest('a');if(!a)return;
+   e.preventDefault();e.stopPropagation();dlg.close();
+   searchLang=a.dataset.both;
+   showMatch(searchLang,Number(a.dataset.at))
+ }
 }

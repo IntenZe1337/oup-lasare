@@ -19,6 +19,8 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
  background:var(--paper);color:var(--ink);padding:0 16px 16px}
 #side header{position:sticky;top:0;padding:12px 0;background:var(--paper);display:flex;justify-content:space-between;align-items:center}
 #side header b{overflow-wrap:anywhere}
+#side iframe{border:0;width:100%;height:62dvh}
+#side:has(iframe){width:min(720px,49vw)}
 .quiet #paneheads,.quiet .top,.quiet .oup-home,.quiet .view-extra>:not(#quiet),.quiet .readbar .view{display:none}
 .quiet #dock{top:0}.quiet .readbar{justify-content:flex-end}
 .quiet .cell{font-family:Georgia,serif;line-height:1.75}
@@ -29,6 +31,8 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
 }
 @media(max-width:900px){
  #side{width:calc(100vw - 20px);max-height:48dvh}
+ #side:has(iframe){width:calc(100vw - 20px)}
+ #side iframe{height:38dvh}
  .matchbar :is(select,button){padding:3px;max-width:50%}
 }
 @media(max-width:620px){
@@ -36,7 +40,13 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
  .top-actions button,.view-extra :is(button,a){font-size:.73rem;padding:4px}
  .view-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px}
  .view-extra a{text-align:center}.view-extra :is(a,button){white-space:normal;overflow-wrap:anywhere;line-height:1.2}
- .pane-label{flex-wrap:wrap;gap:1px}.matchbar select{width:50%}.matchbar button{width:20%;min-height:26px}
+ .pane-label{flex-direction:column;align-items:flex-start;gap:3px}.matchbar select{width:50%}.matchbar button{width:20%;min-height:26px}
+ .pane-label a{font-size:.68rem}
+ .searches label{font-size:.72rem}
+ .searches input{font-size:.81rem}
+ .matchbar{display:none}
+ .panehead:focus-within .matchbar,.matchbar:has(output:not(:empty)){display:flex}
+ .panehead{padding-bottom:8px}
  .matchbar output:not(:empty){position:absolute;right:5px;bottom:-18px;background:var(--paper)}
  .results{max-height:min(39dvh,230px);left:0;right:0;overflow-wrap:anywhere}
  .quiet .view-extra{display:flex;justify-content:flex-end}

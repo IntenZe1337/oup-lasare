@@ -17,6 +17,18 @@ pattern = (
 )
 
 
+def fragment(article, key):
+    """Välj bara den div som bär ledets id, inklusive dess egna underled."""
+    at = article.index(f' id="{key}"')
+    start = article.rindex("<div ", 0, at)
+    depth = 0
+    for token in re.finditer(r"</?div\b[^>]*>", article[start:]):
+        depth += -1 if token[0].startswith("</") else 1
+        if not depth:
+            return article[start : start + token.end()]
+    raise ValueError(f"Oavslutad artikel för {key}")
+
+
 def build(irk):
     raw = Path("index.html").read_text("utf-8").split("window.OUP_DATA=", 1)[1]
     data = json.JSONDecoder().raw_decode(raw)[0]
@@ -32,6 +44,8 @@ def build(irk):
     for law in ("crr", "dcrd"):
         files = sorted(irk.glob(law + ".gz*"))
         text = gzip.decompress(b"".join(x.read_bytes() for x in files)).decode()
+        version = "26.6.2026" if law == "crr" else "11.7.2026"
+        assert f"Konsoliderad version {version}" in text[:800]
         ids = set(re.findall(' id="([^"]+)"', text))
         articles = dict(
             re.findall(
@@ -45,10 +59,14 @@ def build(irk):
             if main not in articles:
                 continue
             article = articles[main]
+            if key != main:
+                article = fragment(article, key)
             article = re.sub(r'<a class="mod" .*?</a>', "", article, flags=re.S)
+            article = re.sub(r"<img\b[^>]*>", " [bild i originalet] ", article)
             article = re.sub(r"<[^>]*>", " ", article)
             clean = " ".join(html.unescape(article).split())
-            result[query] = [key, clean[:520] + (" …" if len(clean) > 520 else "")]
+            assert clean
+            result[query] = [key, clean[:900] + (" …" if len(clean) > 900 else "")]
     print("Mål", len(result), "av", len(matches))
     out = Path("app/lasning/eu.js")
     script = "const euTargets=" + json.dumps(result, ensure_ascii=False, indent=1) + ";"

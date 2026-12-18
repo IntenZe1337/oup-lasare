@@ -61,9 +61,9 @@ function go(l,id,{historyMode='push',scroll=true}={}){
 function defaultTarget(){return parts(selected)}
 function toggleToc(on){$('#sidebar').hidden=!on;$('#contents').setAttribute('aria-expanded',on)}
 function normalized(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function tokenMarkup(raw,l,r){
+function singleTokens(raw,l,r){
  const t=String(raw),out=[];let last=0;
- const pat=/(⟦(\d{1,2})⟧)|(\b(?:punkt(?:en|erna|er|erna)?|paragraphs?|p\.)\s+(\d+)\b(?:\s*\(([a-z])\)|\s+([a-hj-z])(?=[,.;:)\s]|$))?)|(\b(?:tabell(?:en|er)?|tables?|figurer?|figures?|diagram|bilaga|annex|avdelning|title|avsnitt|section)\s+(\d+(?:\.\d+)*|IV|III|II|I|V)\b)/gi;
+ const pat=/(⟦(\d{1,2})⟧)|(\b(?:punkt(?:en|erna|er)?|paragraphs?|p\.)\s+(\d+)\b(?:\s*\(([a-z])\)|\s+([a-hj-z])(?=[,.;:)\s]|$))?)|(\b(?:tabell(?:en|er)?|tables?|figur(?:er)?|figures?|diagram|bilaga|annex|avdelning|title|avsnitt|section)\s+(\d+(?:\.\d+)*|IV|III|II|I|V)\b)/gi;
  for(const m of t.matchAll(pat)){
   out.push(esc(t.slice(last,m.index)));last=m.index+m[0].length;
   let id='', note=m[2];
@@ -200,6 +200,12 @@ function preview(a){
  if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
  if(a.dataset.def){const d=DEF[l].defs[Number(a.dataset.def)];title=d?.term;body=d?.text;more='<a href="'+doclink(l,'p9')+'">Gå till definitionerna</a> <button data-beside="'+l+'-p9">Visa intill</button>'}
  if(a.dataset.ref){const [lang,id]=parts(a.dataset.ref),[r,sub]=route(lang,id);if(!r)return;title=reference(lang,r,sub);body=plain(units[lang].get(id).text)||label(lang,r);more='<a href="#'+esc(a.dataset.ref)+'">Gå till texten</a> <button data-beside="'+esc(a.dataset.ref)+'">Visa intill</button> <button data-act="pin" data-key="'+esc(lang+'-'+r.id)+'">Fäst</button>'}
+ if(a.dataset.range){
+   const targets=a.dataset.range.split(' '),items=targets.map(k=>route(...parts(k))[0]);
+   title=a.textContent;
+   body=items.map((r,i)=>label(targets[i].slice(0,2),r)).join('\n');
+   more=targets.map((k,i)=>'<a href="#'+k+'">'+esc(items[i].id.slice(1))+'</a>').join(' ')+more;
+ }
  if(!body)return;
  const box=$('#preview');box.innerHTML='<b>'+esc(title)+'</b><p>'+esc(plain(body))+'</p><div>'+more+'<button data-act="dismiss">Stäng</button></div>';
  box.hidden=false;const p=a.getBoundingClientRect(),x=Math.max(8,Math.min(p.left,innerWidth-box.offsetWidth-8)),below=p.bottom+8;
