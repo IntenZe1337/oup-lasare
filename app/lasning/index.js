@@ -2,7 +2,9 @@
 const units={sv:new Map(),en:new Map()}, searchIndex={}, edition='2026-06-26';
 const keyFor=(l,r,s='')=>l+'-'+r.id+(s?'-'+s:'');
 const plain=s=>s.replace(/⟦(\d+)⟧/g,'[$1]');
-const sourcePage=(l,r,sub)=>source(l,{page:r.partPages?.[sub]||r.page});
+const subLabel=(l,r,sub)=>units[l].get(r.id+'-'+sub)?.term||sub.replaceAll('-',' ');
+const pageNumber=(l,r,sub)=>units[l].get(r.id+'-'+sub)?.page||r.partPages?.[sub]||r.page;
+const sourcePage=(l,r,sub)=>source(l,{page:pageNumber(l,r,sub)});
 const canonical=(l,r,s='')=>location.protocol==='file:'?sourcePage(l,r,s):
   new URL(location.pathname+'#'+keyFor(l,r,s)+'@'+edition,location.origin).href;
 function prepareIndex(l){
@@ -11,6 +13,14 @@ function prepareIndex(l){
  for(const r of DATA[l].records){
   dict.set(r.id,{r,sub:'',text:r.text});
   searchIndex[l].set(r.id,normalized(plain(label(l,r)+' '+r.text).replace(/\s+/g,' ')));
+  if(r.id==='p9'){
+    r.ranges=DEF[l].defs.map(({id,text,term,page})=>{
+      const item={r,sub:id.slice(3),at:r.text.indexOf(text),term,text,page};
+      if(item.at<0)throw Error('Saknad term '+term);
+      dict.set(id,item);
+      return item
+    });
+  }
   if(!r.parts)continue;
   const markers=r.id==='intro'?/\b[1-4]\. (?=\p{Lu})/gu:
    /^(?:[a-z]|i{2,3}|iv)[.)] |^► (?:Kategori|Category) \d|(?<= )\(?i{1,3}\) |\bI{1,3}\. /gmu;
@@ -35,6 +45,10 @@ function route(l,id){
 function structured(l,q){
  const text=normalized(q.trim()).replace(/^(?:oup|srep|eba\/gl\/2026\/06)\s*/,'');
  const hit=id=>{const [r,s]=route(l,id);return r?[[r,s?'-'+s:'','']]:[]};
+ const term=normalized(q.trim()).replace(/^(?:definition(?:en)?(?: av| of)?|term)\s+/,'').replace(/\s+/g,' ').replace(/^(p2[rg])(?: |–|‑)lr$/,'$1-lr');
+ const name=DEF[l].lookup.get(term)||DEF[l].lookup.get(text);
+ if(name)return hit(name);
+ if(/^(?:termer|terminologi|terms|ordlista|definitions?)$/.test(term))return DEF[l].defs.flatMap(d=>hit(d.id));
  if(/^[a-z][a-z0-9-]+$/.test(text)&&units[l].has(text))return hit(text);
  const pattern=/^(?:(?:punkt(?:en)?|paragraph|p\.?)\s*)?(\d{1,3})\s*(?:[. -]?\s*\(?(ii|[a-z]|cat[1-4])\)?)?(?:\s*[-.]?\s*\(?(i{1,3}|iv)\)?)?$/;
  const point=text.replace(/kategori |category /,'cat').match(pattern);
@@ -108,7 +122,7 @@ function runSearch(input){
  }
  if(!q)return [];
  const missing=l==='sv'&&/^(?:oup\s*)?(?:punkt\s*)?12$/i.test(normalized(q));
- box.innerHTML=res.length?res.map(([r,s,txt],i)=>'<a '+(full?'data-result="'+i+'" ':'')+'href="'+doclink(l,r.id+s)+'"><b>'+esc(label(l,r)+s.replaceAll('-',' '))+'</b><small>'+esc(txt||plain(r.text).replace(/\s+/g,' ').slice(0,115))+'</small></a>').join(''):
+ box.innerHTML=res.length?res.map(([r,s,txt],i)=>'<a '+(full?'data-result="'+i+'" ':'')+'href="'+doclink(l,r.id+s)+'"><b>'+esc(label(l,r)+(s?' '+subLabel(l,r,s.slice(1)):''))+'</b><small>'+esc(txt||plain(units[l].get(r.id+s).text).replace(/\s+/g,' ').slice(0,115))+'</small></a>').join(''):
    '<p>'+(missing&&!full?'Nummer 12 saknas i den svenska utgåvan. Den engelska punkten 12 motsvaras av svenska 13.':'Ingen träff i '+(l==='sv'?'den svenska':'den engelska')+' utgåvan.')+'</p>';
  return res;
 }

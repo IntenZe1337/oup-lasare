@@ -26,7 +26,7 @@ function label(l,r){
 }
 function reference(l,r,sub=''){
  const section=l==='sv'&&r.n===73?', '+(r.id==='p73'?'avd. 4':'avd. 5'):'';
- return 'EBA/GL/2026/06, '+(r.kind==='point'?(l==='sv'?'punkt ':'paragraph ')+r.n+(sub?' '+sub.replaceAll('-',' '):'')+section:label(l,r)+(sub?' · '+sub:''))+', '+l.toUpperCase();
+ return 'EBA/GL/2026/06, '+(r.kind==='point'?(l==='sv'?'punkt ':'paragraph ')+r.n+(sub?' '+subLabel(l,r,sub):'')+section:label(l,r)+(sub?' · '+sub:''))+', '+l.toUpperCase();
 }
 function updateButtons(){
  A('[data-mode]',document.body).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
@@ -81,15 +81,7 @@ function singleTokens(raw,l,r){
  }
  out.push(esc(t.slice(last)));
  const html=linkEU(out.join(''));
- if(!prefs.defs||r.kind!=='point'||r.n===9||t.length<12)return html;
- return html.split(/(<a\b[^>]*>.*?<\/a>|<[^>]+>)/g).map((part,i)=>{
-   if(i%2||!part)return part;
-   return part.replace(DEF[l].regex,(word)=>{
-     const idx=DEF[l].map.get(word.toLowerCase());
-     if(idx==null)return word;
-     return '<a href="'+doclink(l,'p9')+'" data-def="'+idx+'" data-lang="'+l+'">'+word+'</a>'
-   })
- }).join('');
+ return definitionLinks(html,l,r);
 }
 function cell(l,r){
  if(!r)return '<section class="cell missing" lang="'+l+'">Ingen direkt motsvarighet i den andra språkversionen.</section>';
@@ -199,7 +191,11 @@ function preview(a){
  let title,body,more='',l=a.dataset.lang;
  if(a.dataset.law)({title,body,more}=externalPreview(a.dataset.law));
  if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
- if(a.dataset.def){const d=DEF[l].defs[Number(a.dataset.def)];title=d?.term;body=d?.text;more='<a href="'+doclink(l,'p9')+'">Gå till definitionerna</a> <button data-beside="'+l+'-p9">Visa intill</button>'}
+ if(a.dataset.def){
+   const d=DEF[l].defs[Number(a.dataset.def)];
+   title=d.term;body='EBA/GL/2026/06 · punkt 9 · '+l.toUpperCase()+' · s. '+d.page+'\n'+d.text;
+   more='<a href="'+doclink(l,d.id)+'">Gå till definitionen</a> <button data-beside="'+l+'-'+d.id+'">Visa intill</button> <a href="'+esc(source(l,d))+'" target="_blank" rel="noopener">PDF</a>'
+ }
  if(a.dataset.ref){const [lang,id]=parts(a.dataset.ref),[r,sub]=route(lang,id);if(!r)return;title=reference(lang,r,sub);body=plain(units[lang].get(id).text)||label(lang,r);more='<a href="#'+esc(a.dataset.ref)+'">Gå till texten</a> <button data-beside="'+esc(a.dataset.ref)+'">Visa intill</button> <button data-act="pin" data-key="'+esc(lang+'-'+r.id)+'">Fäst</button>'}
  if(a.dataset.range){
    const targets=a.dataset.range.split(' '),items=targets.map(k=>route(...parts(k))[0]);
@@ -214,7 +210,8 @@ function preview(a){
 }
 function about(){
  dialog('Om riktlinjerna','<p><strong>EBA/GL/2026/06</strong> · EBA:s riktlinjer om gemensamma förfaranden och metoder för översyns- och utvärderingsprocessen och stresstester för tillsynsändamål.</p>'+
- '<p>Huvuddatum är <strong>1 januari 2027</strong>. Avdelning 12 tillämpas från 11 januari 2027. De delar som anges i punkt 10 om risker kopplade till riktade ekonomiska sanktioner börjar tillämpas den 10 juli 2027.</p>'+
+  '<p>Huvuddatum är <strong>1 januari 2027</strong>. Avdelning 12 tillämpas från 11 januari 2027. De delar som anges i punkt 10 om risker kopplade till riktade ekonomiska sanktioner börjar tillämpas den 10 juli 2027.</p>'+
+  '<p>Sök ”termer” i punktsökningen för hela listan eller ange en term som P2R-LR för att öppna definitionen i punkt 9. Länkarna gäller riktlinjernas egna definitioner i denna utgåva. Ytterligare termer kan ha den betydelse som följer av <a href="#sv-p9">de rättsakter som punkt 9 hänvisar till</a>.</p>'+
  '<ul><li><a href="'+esc(source('sv'))+'" target="_blank" rel="noopener">Svensk rättad språkversion (SV COR)</a></li><li><a href="'+esc(source('en'))+'" target="_blank" rel="noopener">Engelsk slutrapport (riktlinjerna börjar på s. 23)</a></li></ul>'+
  '<p>Från avdelning 2 till slutet av avdelning 4 ligger de numrerade svenska punkterna ett steg före de engelska. Den svenska utgåvan har två punkter med nummer 73. Läsaren behåller båda numren och jämför innehåll, inte bara nummer. I avdelning 5 sammanfaller numreringen igen.</p>'+
  '<p>HTML-texten är ett läshjälpmedel. PDF-länken vid varje punkt visar sidan i källan. Kontrollera alltid tabeller, matematik och citerad lydelse mot EBA:s original. Figurer visar respektive originalsida.</p>'+

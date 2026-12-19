@@ -29,6 +29,7 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
 #dlg-body{overflow-wrap:anywhere}
 @media(min-width:1050px){
  body:has(#side:not([hidden])) .layout{margin-right:min(535px,46vw + 16px)}
+ body:has(#side iframe) .layout{margin-right:min(735px,49vw + 16px)}
 }
 @media(max-width:900px){
  #side{width:calc(100vw - 20px);max-height:48dvh}

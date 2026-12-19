@@ -1,6 +1,6 @@
 """Härled källindex ur ÖUP:s HTML och verifierade EBA-filer. Kör från projektroten."""
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.19.post2"
 
 import base64
 import hashlib
@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pymupdf
 from PIL import Image
+from definitioner import definitions
 
 HASHES = {
     "sv": "59257f9da315b103e54293c911b8d987a2fddb79e3f44f83d70976fa01e5a16b",
@@ -248,6 +249,8 @@ def build(source_dir):
             pages, notes = read_pdf(lang, doc)
             texts[lang] = pages
             correct(lang, source, notes)
+            p9 = next(r for r in source["records"] if r["id"] == "p9")
+            source["definitions"] = definitions(lang, p9, pages)
             # Kolumngeometri och bråkstreck får inte återskapas ur lösryckta ord.
             images = set()
             for r in source["records"]:

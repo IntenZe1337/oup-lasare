@@ -24,7 +24,7 @@ function quote(k){
  });
  // Förlorad tabellgeometri eller matematik ska aldrig följa med som en löpande mening.
  const literal=r.kind==='visual'||r.kind==='annex'&&r.id!=='av'?'':plain(text||r.title).replace(/𝑇[^\n]*/gu,'[formel på s. '+(r.page+1)+']');
- const pageLabel=sub?'från s. '+(r.partPages?.[sub]||r.page):'s. '+r.page+(r.end!==r.page?'–'+r.end:'');
+ const pageLabel=sub?'från s. '+pageNumber(l,r,sub):'s. '+r.page+(r.end!==r.page?'–'+r.end:'');
  const heading=reference(l,r,sub)+' · '+edition+(l==='sv'?' · SV COR':' · Final Report')+' · '+pageLabel;
  const body=[literal,...refs].filter(Boolean).join('\n\n');
  const links=[canonical(l,r,sub),sourcePage(l,r,sub)].filter((s,i,a)=>a.indexOf(s)===i);
@@ -51,7 +51,7 @@ function collect(){
 function cite(k){
  const [lang,id]=parts(k),[r]=route(lang,id);
  const choice=selected.startsWith(k+'-')&&units[lang].has(selected.slice(3))?selected:k;
- dialog('Citat ur riktlinjerna','<label>Nivå <select id="level">'+['',...(r.parts||[])].map(s=>'<option value="'+keyFor(lang,r,s)+'">'+esc(label(lang,r)+(s?' · '+s.replaceAll('-',' '):''))+'</option>').join('')+
+ dialog('Citat ur riktlinjerna','<label>Nivå <select id="level">'+['',...(r.ranges||[]).map(x=>x.sub)].map(s=>'<option value="'+keyFor(lang,r,s)+'">'+esc(label(lang,r)+(s?' · '+subLabel(lang,r,s):''))+'</option>').join('')+
  '</select></label><div class="quote-actions"><button id="copy-quote">Kopiera citat</button><button id="add-quote">Lägg till i citatsamling</button><button id="word-quote">Word</button><button id="collection">Visa samling</button></div><div id="quote-view"></div>');
  const level=$('#level');level.value=choice;
  level.onchange=()=>{$('#quote-view').innerHTML=quoteMarkup(level.value)};level.onchange();

@@ -1,6 +1,6 @@
 """Bygg läsaren och offlinekopian från samma inbäddade källdata."""
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 from pathlib import Path
 import re
@@ -24,7 +24,7 @@ html = re.sub(r"Byggversion: [0-9 :-]+ · ", "", html)
 if "Byggversion:" not in html:
     html = html.replace(
         "<footer><span>ÖUP-läsaren",
-        "<footer><span>Byggversion: 2026-12-19 01:05:44 · ÖUP-läsaren",
+        "<footer><span>Byggversion: 2026-12-19 01:19:20 · ÖUP-läsaren",
     )
 for filename in ("index.html", "offline.html"):
     (root / filename).write_text(html, "utf-8", newline="\n")

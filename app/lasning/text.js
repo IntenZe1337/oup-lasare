@@ -25,28 +25,49 @@ function correction(l,r){
 }
 function prepDefs(l){
  const rows=IDX[l].get('p9').text.split('\n').filter(t=>t.trim()).slice(1);
- const defs=rows.map(text=>{
-   const term=text.match(/^[^”‘]*[”‘](.*?)[”’](?=\s+(?:är|eller|or|means|mean)\b)/u)?.[1];
-   if(!term)throw Error('Definition saknar rubrik '+text.slice(0,40));
-   return {term,text}
+ const defs=DATA[l].definitions.map((d,i)=>({...d,text:rows[i]}));
+ if(rows.length!==defs.length)throw Error('Definitionerna i punkt 9 behöver kontrolleras.');
+ const map=new Map(),lookup=new Map();
+ defs.forEach(({text,term,aliases,id},i)=>{
+   if(!text.includes(term))throw Error('Fel term i punkt 9 · '+term);
+   for(const name of [term,...aliases]){
+     const key=normalized(name);
+     if(lookup.has(key)&&lookup.get(key)!==id)throw Error('Dubbel definition · '+name);
+     lookup.set(key,id);
+     map.set(esc(name).toLowerCase(),i)
+   }
  });
- const map=new Map();
- defs.forEach(({text,term},i)=>{
-   const names=[term,term.replace(/ \([^)]+\)$/,'')];
-   const short=text.match(/\(([A-Z]{2,6})\)[”’]|(?:eller|or) [”‘]?(P[12][RG](?:-LR)?)[”’]/);
-   if(short)names.push(short[1]||short[2]);
-   if(l==='sv'&&/risk$/.test(term))names.push(term+'en',term+'er',term+'erna');
-   if(l==='sv'&&term==='Kapitalbuffertkrav')names.push('kapitalbuffertkravet','kapitalbuffertkraven');
-   if(l==='en'&&term==='Pillar 2 requirement')names.push('Pillar 2 requirements');
-   for(const name of names)map.set(esc(name).toLowerCase(),i)
+ const terms=[...map.keys()].sort((a,b)=>b.length-a.length).map(k=>{
+   // I "bedömningen av ÖUP-delarna" är det ÖUP-delarna som definieras.
+   const end=k.endsWith(' av öup')?'(?!-)':k.endsWith('funding risk')?'(?!\\s+appetite\\b)':'';
+   return rx(k).replace(/ /g,'\\s+')+end
  });
- const terms=[...map.keys()].sort((a,b)=>b.length-a.length).map(rx);
- return {defs,map,regex:new RegExp('(?<![\\p{L}\\p{N}])(?:'+terms.join('|')+')(?![\\p{L}\\p{N}])','giu')};
+ return {defs,map,lookup,regex:new RegExp('(?<![\\p{L}\\p{N}])(?:'+terms.join('|')+')(?![\\p{L}\\p{N}])','giu')};
+}
+function definitionLinks(html,l,r){
+ // Punkt 9 är utgångspunkten. Rubriker är redan länkar i innehållsförteckningen.
+ if(!prefs.defs||r.id==='p9')return html;
+ const {regex,map,defs}=DEF[l];
+ return html.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/g).map((part,i)=>{
+   if(i%2||!part)return part;
+   return part.replace(regex,(word,at)=>{
+     const idx=map.get(word.toLowerCase().replace(/\s+/g,' '));
+     if(idx==null)return word;
+     const d=defs[idx],before=part.slice(0,at),after=part.slice(at+word.length);
+     // Digital operativ motståndskraft är DORA:s term. U-TREA är ett annat mått.
+     if(d.id==='p9-def16'&&/\bdigitala?\s+$/i.test(before))return word;
+     if(d.id==='p9-def34'&&(/\b(?:U-|unfloored\s+)$/i.test(before)||/^\s+före golv\b/i.test(after)))return word;
+     // Referensmått i likviditetsbedömningen avser inte kapitalbas enligt punkt 9.
+     if(d.id==='p9-def32'&&(r.section==='t8'||r.id==='p483'))return word;
+     if(d.id==='p9-def24'&&/^\s+(?:to (?:address|cover)|for) the risk of excessive leverage/i.test(after))return word;
+     return '<a href="'+doclink(l,d.id)+'" data-def="'+idx+'" data-lang="'+l+'">'+word+'</a>'
+   });
+ }).join('')
 }
 function contents(l,r,aside=false){
  const pagesHTML=pageViews(l,r);
  if(r.kind==='visual'||r.kind==='annex'&&r.id!=='av'){
-  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):linkEU(esc(plain(r.text)));
+  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):definitionLinks(linkEU(esc(plain(r.text))),l,r);
   return pagesHTML+(r.text?'<details><summary>Sökbart textutdrag · kontrollera kolumner mot originalet</summary><pre class="table" tabindex="0">'+excerpt+'</pre></details>':'');
  }
  if(!r.text)return '';

@@ -1,7 +1,7 @@
 (async()=>{
  try{
   DATA=window.OUP_DATA;
-  for(const l of ['sv','en']){IDX[l]=new Map(DATA[l].records.map(r=>[r.id,r]));prepareIndex(l);DEF[l]=prepDefs(l)}
+  for(const l of ['sv','en']){IDX[l]=new Map(DATA[l].records.map(r=>[r.id,r]));DEF[l]=prepDefs(l);prepareIndex(l)}
   makeGroups();events();draw();attach();
   $('#load-status').hidden=true;if(location.protocol==='file:' || location.pathname.endsWith('/offline.html'))$('#offline').hidden=true;
   openAddress();

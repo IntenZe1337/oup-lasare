@@ -14,3 +14,5 @@
 - Sökningar på saknade led ger besked och öppnar inte fel nivå.
 - Mellanrubriker ingår inte längre i föregående punkt. Avsnitt 6.5.2.2 och underleden i 414 g och 417 e har egna mål.
 - Avdelning 12 visar även hänvisade artiklar i 48-serien i CRD:s lydelse 2027-01-11 på svenska och engelska.
+- Samtliga 38 definitioner i punkt 9 kan slås upp, jämföras och citeras var för sig på båda språken. Datum visar tillgängliga språkfiler och länkar till tidigare riktlinjer.
+- Vid ombrytning av texten när panelen öppnas intill följer läsaren den ursprungliga hänvisningen.

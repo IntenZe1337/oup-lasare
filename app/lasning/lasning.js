@@ -24,9 +24,14 @@ function jumpList(){
  $('#share-view').onclick=shareView;
 }
 function timeline(){
- dialog('Utgåva och tillämpning','<p>EBA/GL/2026/06 · publicerad 2026-06-26. Svensk rättad text (SV COR) och engelsk slutrapport. Endast denna utgåva finns i läsaren.</p>'+
+ const historyURL='https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-and-pillar-2/guidelines-common-procedures-and-methodologies-supervisory-review-and-evaluation-process-srep-and';
+ const history=[[2022,'03'],[2018,'03'],[2014,'13']].map(([year,number])=>'<a target="_blank" rel="noopener" href="'+historyURL+'?version='+year+'#activity-versions">EBA/GL/'+year+'/'+number+'</a>').join(' · ');
+ dialog('Utgåva och tillämpning','<p>EBA/GL/2026/06 · publicerad 2026-06-26. '+
+ '<a target="_blank" rel="noopener" href="'+esc(source('sv'))+'">Svensk text (SV COR)</a> och <a target="_blank" rel="noopener" href="'+esc(source('en',{page:23}))+'">engelsk slutrapport</a>.</p>'+
  '<label>Kontrollera ett datum <input id="asof" type="date" value="2027-01-01"></label><p id="timing"></p>'+
- '<p><a href="#sv-p10">Punkt 10 · tillämpning</a> · <a href="#sv-p11">Punkt 11 · upphävanden</a></p><p>Det här är en läshjälp baserad på punkterna 10 och 11. Kontrollera eventuella senare ändringar hos <a href="https://eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-and-pillar-2/guidelines-common-procedures-and-methodologies-supervisory-review-and-evaluation-process-srep-and" target="_blank" rel="noopener">EBA</a>.</p>');
+ '<p><a href="#sv-p10">Punkt 10 · tillämpning</a> · <a href="#sv-p11">Punkt 11 · upphävanden</a></p>'+
+ '<p>Endast denna utgåva ingår. I <a href="'+historyURL+'" target="_blank" rel="noopener">EBA:s register</a> hittades 2026-12-19 ingen annan svensk eller engelsk lydelse av EBA/GL/2026/06 att jämföra med. Av den svenska filbeteckningen COR framgår inte vilka ändringar som gjorts. Kontrollera senare ändringar hos utgivaren.</p>'+
+ '<p>Tidigare riktlinjer hos EBA</p><p>'+history+'</p>');
  const el=$('#asof');
  el.oninput=()=>$('#timing').textContent=!el.value?'Välj datum.':el.value<'2027-01-01'?
  'Före huvudsaklig tillämpning. Tidigare riktlinjer EBA/GL/2022/03 och EBA/GL/2017/05 ingår inte.':
@@ -38,20 +43,50 @@ function restorePreview(){
  const trigger=latestPreview;closePreview();
  if(trigger?.isConnected){trigger.focus({preventScroll:true});closePreview()}
 }
+// WebKit behåller annars pixelpositionen vid ombrytning av alla tidigare rader.
+// Följ i stället samma länk eller läsrad, oberoende i de frikopplade rutorna.
+function sideLayout(open,trigger){
+ const panel=$('#side');
+ if(panel.hidden!==open)return panel;
+ const main=$('#text'),tracks=A('.track',main);
+ const top=()=>Math.max(0,$('#dock').getBoundingClientRect().bottom);
+ const places=(tracks.length?tracks:[main]).map(area=>{
+   const y=top(),rect=area.getBoundingClientRect();
+   const anchor=[trigger,document.getElementById(selected)].find(a=>{
+     if(!a||!area.contains(a))return false;
+     const box=a.getBoundingClientRect();return box.top>=y-1&&box.top<innerHeight
+   });
+   const visible=document.elementFromPoint(rect.left+rect.width/2,y+22)?.closest('.line,.cell');
+   const node=anchor||(visible&&area.contains(visible)?visible:null);
+   return node&&{area,node,gap:node.getBoundingClientRect().top-y}
+ }).filter(Boolean);
+ panel.hidden=!open;
+ const restore=()=>{
+   if(panel.hidden===open)return;
+   for(const {area,node,gap} of places){
+     if(!node.isConnected)continue;
+     const delta=node.getBoundingClientRect().top-top()-gap;
+     if(area===main)window.scrollBy(0,delta);
+     else area.scrollTop+=delta
+   }
+ };
+ restore();requestAnimationFrame(restore);
+ return panel;
+}
 function readAlong(k,trigger){
  const [l,id]=parts(k),unit=units[l]?.get(id);
  if(!unit)return;
  if(trigger&&!trigger.closest('#side'))sideTrigger=trigger;
  sideKey=k;closePreview();
- const panel=$('#side');panel.hidden=false;
+ const panel=sideLayout(true,sideTrigger);
  panel.innerHTML='<header><b>'+esc(reference(l,unit.r,unit.sub))+'</b> <button id="close-side">Stäng</button></header>'+
- '<p><a href="#'+k+'">Öppna i läsaren</a> · <a href="'+esc(source(l,unit.r))+'" target="_blank" rel="noopener">PDF</a></p>'+
+ '<p><a href="#'+k+'">Öppna i läsaren</a> · <a href="'+esc(sourcePage(l,unit.r,unit.sub))+'" target="_blank" rel="noopener">PDF</a></p>'+
  '<div class="sidebody" lang="'+l+'">'+(unit.sub?esc(plain(unit.text)):contents(l,unit.r,true))+'</div>';
  panel.scrollTop=0;$('#close-side').onclick=closeSide;
  $('#close-side').focus({preventScroll:true});
 }
 function closeSide(){
- $('#side').hidden=true;$('#side').replaceChildren();sideKey='';
+ sideLayout(false,sideTrigger).replaceChildren();sideKey='';
  sideTrigger?.focus({preventScroll:true});sideTrigger=null;closePreview()
 }
 function viewHash(){
@@ -144,7 +179,7 @@ function openArticle(id){
  const [title,[,body,lang,url]]=entry;
  sideTrigger=latestPreview;closePreview();
  sideKey='';
- const panel=$('#side');panel.hidden=false;
+ const panel=sideLayout(true,sideTrigger);
  panel.innerHTML=url?'<header><b>CRD · 2027-01-11 · '+lang.toUpperCase()+'</b><button id="close-side">Stäng</button></header>'+
  '<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+' · EUR-Lex</a></p>'+
  '<div class="sidebody" lang="'+lang+'">'+esc(body)+'</div>':
