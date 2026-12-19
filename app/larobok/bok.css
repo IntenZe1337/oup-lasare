@@ -175,3 +175,16 @@ html:has(#oup-book[open]){overflow:hidden}
  & .ob-history b{color:var(--accent);font-size:18px}
  & .ob-history p{margin:5px 0 0}
 }
+#oup-book .ob-origin{border-block:1px solid var(--hair);padding:20px 0 6px;margin:18px 0 24px}
+#oup-book .ob-origin h3{margin-top:5px}
+#oup-book .ob-cross{padding:9px 0}
+#oup-book .ob-cross a{color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:3px}
+#oup-book .ib-scene .ob-frame p:only-child{margin:0}
+#oup-book .ib-sources a{overflow-wrap:anywhere}
+#oup-book .ib-options button{white-space:normal;overflow-wrap:anywhere}
+#oup-book .ib-options{min-width:0}
+#oup-book #ib-lesson fieldset{min-width:0}
+#oup-book .ob-matrix{border-collapse:collapse;width:100%;margin:12px 0;font-size:clamp(.83rem,3vw,1rem);text-align:left}
+#oup-book .ob-matrix caption{text-align:left;font-weight:650;padding-bottom:6px}
+#oup-book .ob-matrix th,#oup-book .ob-matrix td{border-bottom:1px solid var(--hair);padding:9px 4px;overflow-wrap:anywhere;hyphens:auto;text-align:left}
+#oup-book .ob-matrix td{color:var(--accent);font-weight:680;white-space:nowrap}

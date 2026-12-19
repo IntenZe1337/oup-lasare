@@ -1,13 +1,13 @@
 (function(){
   'use strict';
   // Belopp i miljarder kronor. Enbart konstruerade övningsuppgifter.
-  const defaults={writedown:4,share:50,rate:2,cash:6,withdraw:8};
+  const defaults={writedown:2,share:50,rate:4,cash:6,withdraw:8};
   const s={...defaults,impact:0,pillar:1,view:0,role:0,part:0,evidence:0,control:0,layer:1,action:1,follow:0,answers:{}};
   const fmt=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:4});
   const pct=n=>fmt(n)+' %';
   const bn=n=>fmt(n)+' mdkr';
   const loss=()=>s.share*s.rate/100;
-  const ratio=()=>Number(((12-loss())/80*100).toFixed(4));
+  const ratio=()=>Number((14-loss()).toFixed(4));
   const intro=t=>`<p class="ib-lead">${t}</p>`;
   const note=t=>`<div class="ib-note">${t}</div>`;
   const more=(label,t)=>`<details><summary>${label}</summary>${t}</details>`;
@@ -66,6 +66,7 @@
   const icon=d=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
   function purpose(root){
     root.innerHTML=intro('Kapitalkrav ska göra det möjligt för en bank att bära förluster och ändå sköta betalningar och låna ut pengar. Genom översyns- och utvärderingsprocessen (ÖUP) prövar Finansinspektionen (FI) om bankens resurser och sätt att hantera risker räcker för just den banken.')+
+      `<p><b>Följ Åbanken i två böcker.</b> Här undersöker du varför FI kan behöva agera och vad ett besked betyder. I <a href="${overviewURL}" target="_blank" rel="noopener">kapitaltäckningsboken</a> räknar du på samma fiktiva bank. Börja med att skilja mellan ett bindande krav och den marginal FI anser att banken bör ha.</p>`+
       '<h3>Varför är det en fråga för samhället?</h3>'+
       '<p>Tänk dig en bank som har lånat ut mycket till fastighetsbolag i en och samma stad. En stor arbetsgivare flyttar. Lokaler blir tomma och flera fastighetsbolag får samtidigt svårt att betala sina lån. Vilka berörs om banken får stora förluster?</p>'+
       scene('Följ förlusten genom ekonomin',tabs('impact')+panel)+
@@ -84,39 +85,40 @@
     });
   }
   function balance(root){
-    root.innerHTML=intro('En bank har lånat ut 100 miljoner kronor. Den har finansierat lånen med 94 miljoner i skulder, bland annat till insättare, och 6 miljoner i eget kapital. Vad händer om lånen förlorar i värde?')+
+    root.innerHTML=intro('I den förenklade balansräkningen har Åbanken 100 miljarder kronor i lån, 86 miljarder i skulder och 14 miljarder i eget kapital. Här isolerar vi en kreditförlust. Senare gör vi en separat övning om betalningar. Vad händer om lånen förlorar i värde?')+
       '<p><b>Eget kapital</b> är skillnaden mellan värdet på tillgångarna och skulderna. Det kan komma från pengar som ägarna har satt in eller vinster som banken har behållit.</p>'+
-      scene('Förenklad balansräkning · miljoner kronor',
-        '<p>Ändra förlusten. Lägg märke till vilken post som ligger kvar på 94.</p>'+
-        range('writedown','Kreditförlust',0,8,1)+
+      scene('Förenklad balansräkning · miljarder kronor',
+        '<p>Ändra förlusten. Lägg märke till vilken post som ligger kvar på 86.</p>'+
+        range('writedown','Kreditförlust',0,16,1)+
         '<div id="ob-balance" role="status"></div><button data-reset>Återställ förlusten</button>')+
       note('Kapital är ingen särskild hög med pengar i ett kassavalv. I exemplet har banken använt hela finansieringen till lån. Om den kan få fram pengar för att betala i tid är en annan fråga. Den handlar om likviditet.')+
       '<h3>Hur hänger det ihop med ett kapitalkrav?</h3>'+
-      '<p>Anta att banken i stället hade börjat med 2 miljoner i eget kapital och 98 miljoner i skulder. En förlust på 4 miljoner hade då gjort det egna kapitalet negativt. Med 6 miljoner från början har banken 2 miljoner kvar efter samma förlust.</p>'+
+      '<p>Anta att banken i stället hade börjat med 1 miljard i eget kapital och 99 miljarder i skulder. En förlust på 2 miljarder hade då gjort det egna kapitalet negativt. Med 14 miljarder från början har banken 12 miljarder kvar efter samma förlust.</p>'+
       '<p>För att ge ett skydd måste det finnas en marginal redan innan förlusterna uppstår. Därför kan en bank underskrida ett kapitalkrav långt innan hela det egna kapitalet är förbrukat.</p>'+
-      more('Är eget kapital och kapitalbas samma sak?', '<p>Nej. Eget kapital är en redovisningspost. <b>Kapitalbas</b> är ett mått i tillsynsreglerna. Reglerna bestämmer vilka poster som får räknas med och vilka avdrag banken ska göra. Vissa efterställda lån kan också få räknas med. Kapitalbasen består av primärkapital och supplementärkapital.</p><p>Här visar vi bara hur en förlust påverkar det egna kapitalet, utan skatter, andra intäkter eller tidigare reserveringar. De 6 miljonerna är ett räkneexempel. För att pröva ett riskbaserat kapitalkrav behöver du också veta hur riskfyllda tillgångarna är.</p>');
-    sliders(root,[['writedown',v=>v+' mnkr']],()=>{
-      const v=s.writedown,assets=100-v,equity=6-v;
+      more('Är eget kapital och kapitalbas samma sak?', '<p>Nej. Eget kapital är en redovisningspost. <b>Kapitalbas</b> är ett mått i tillsynsreglerna. Reglerna bestämmer vilka poster som får räknas med och vilka avdrag banken ska göra. Vissa efterställda lån kan också få räknas med. Kapitalbasen består av primärkapital och supplementärkapital.</p><p>Här visar vi bara hur en förlust påverkar det egna kapitalet, utan skatter, andra intäkter eller tidigare reserveringar. De 14 miljarderna är ett räkneexempel. För att pröva ett riskbaserat kapitalkrav behöver du också veta hur riskfyllda tillgångarna är.</p>');
+    sliders(root,[['writedown',bn]],()=>{
+      const v=s.writedown,assets=100-v,equity=14-v;
       const line=(name,value)=>`<div><span>${name}</span><b>${value}</b></div>`;
       const bar=(label,amount,capital)=>`<div class="ob-ledger">
-        <div class="ib-between"><b>${label}</b><span>${amount} mnkr</span></div>
-        <div class="ob-rail" aria-hidden="true"><i style="width:${Math.min(amount,94)}%"></i>${capital>0?`<i style="width:${capital}%"></i>`:''}</div></div>`;
-      const outcome=equity>0?`Banken har ${equity} ${equity===1?'miljon':'miljoner'} kronor kvar i eget kapital.`:
+        <div class="ib-between"><b>${label}</b><span>${amount} mdkr</span></div>
+        <div class="ob-rail" aria-hidden="true"><i style="width:${Math.min(amount,86)}%"></i>${capital>0?`<i style="width:${capital}%"></i>`:''}</div></div>`;
+      const outcome=equity>0?`Banken har ${equity} ${equity===1?'miljard':'miljarder'} kronor kvar i eget kapital.`:
         equity===0?'Hela det egna kapitalet är förbrukat. Tillgångarna motsvarar precis skulderna.':
         'Skulderna är nu större än tillgångarna. En nedskrivning av lånen minskar inte vad banken är skyldig insättarna.';
-      root.querySelector('#ob-balance').innerHTML=bar('Tillgångar före förlust',100,6)+bar('Tillgångar efter förlust',assets,equity)+
+      root.querySelector('#ob-balance').innerHTML=bar('Tillgångar före förlust',100,14)+bar('Tillgångar efter förlust',assets,equity)+
         '<div class="ob-keys"><b>Tillgångar som täcker skulder</b><b>Eget kapital</b></div>'+
-        '<div class="ib-calculation">'+line('Tillgångar efter förlust',`100 − ${v} = ${assets}`)+line('Skulder','94')+line('Eget kapital',`${assets} − 94 = ${fmt(equity)}`)+'</div>'+
+        '<div class="ib-calculation">'+line('Tillgångar efter förlust',`100 − ${v} = ${assets}`)+line('Skulder','86')+line('Eget kapital',`${assets} − 86 = ${fmt(equity)}`)+'</div>'+
         `<p>${outcome}</p>`;
     });
   }
   function historyLesson(root){
     root.innerHTML=intro('Kapitalkrav fanns i enskilda länder innan det fanns gemensamma internationella regler. När banker arbetade över gränserna blev skillnaderna mellan ländernas krav ett gemensamt problem.')+
       '<p>Efter oron på valuta- och bankmarknaderna och den tyska banken Herstatts fall 1974 bildade centralbankscheferna i G10-länderna Baselkommittén för att förbättra samarbetet om banktillsyn.</p>'+
-      scene('Tre steg i utvecklingen',`<ol class="ob-history">
+      scene('Från gemensam miniminivå till två parallella krav',`<ol class="ob-history">
         <li><b>1988 · Basel I</b><p>Skuldkrisen i Latinamerika på 1980-talet väckte oro för att stora banker hade för lite kapital i förhållande till riskerna. Ett gemensamt minimikrav skulle stärka stabiliteten och minska konkurrensskillnaderna. Målet var 8 procent av de riskvägda tillgångarna, där mer riskfyllda tillgångar väger tyngre.</p></li>
         <li><b>2004 · Basel II</b><p>Bankernas verksamhet hade blivit mer komplex. De tidigare reglerna gjorde för liten skillnad mellan lån med olika risk. Dessutom kan två banker med liknande lån skilja sig åt i hur väl de upptäcker och hanterar risker. Basel II utvecklade riskberäkningen och gav tillsynsmyndighetens egen prövning en tydlig plats. I artikel 124 i EU:s kreditinstitutsdirektiv från 2006 fick tillsynsmyndigheten i uppgift att granska bankens styrning, risker och kapital.</p></li>
-        <li><b>2010 · Basel III</b><p>Finanskrisen 2007–2009 visade att många banker hade för stora skulder, för lite likvida tillgångar och brister i riskhanteringen. Basel III skärpte kraven på kapitalets kvalitet och mängd och införde gemensamma likviditetsstandarder.</p></li>
+        <li><b>2010 · Basel III</b><p>Finanskrisen 2007–2009 visade att många banker hade för stora skulder, för lite likvida tillgångar och brister i riskhanteringen. Basel III skärpte kraven på kapitalets kvalitet och mängd och införde gemensamma likviditetsstandarder. Banker hade kunnat bygga upp stora exponeringar trots till synes goda riskvägda kapitalrelationer. Därför kompletterades riskvägningen med ett mått utan vanliga riskvikter.</p></li>
+        <li><b>2019–2021 · EU och Sverige</b><p>EU:s bankpaket från 2019 förtydligade gränsen mellan bindande påslag och kapital som tillsynen bedömer lämpligt. I Sverige fick de två typerna av särskilda kapitalbaskrav och underrättelsen om lämpliga kapitalnivåer egna regler i 2 kap. tillsynslagen. Från 28 juni 2021 gällde också EU:s minimikrav på 3 procent för bruttosoliditet. Samma portfölj måste därför prövas med två mått.</p></li>
       </ol>`)+
       '<h3>Var hör ÖUP hemma?</h3><p>Basel II samlade reglerna i tre pelare. Välj en pelare för att se vilken fråga den besvarar.</p>'+
       scene('Tre pelare',tabs('pillar')+panel)+
@@ -135,8 +137,8 @@
       '<p>Växla mellan bankerna. Jämför först hur stor del av lånen som är beroende av hyresintäkter. Välj sedan <b>Båda i lågkonjunktur</b> för att se hur stor förlusten blir i respektive bank.</p>'+
       scene('Två fiktiva banker · 100 miljarder i lån per bank',tabs('view')+'<div id="ob-bank" class="ib-opening" role="status"></div>')+
       '<p>När många lån kan drabbas av samma händelse talar man om <b>koncentrationsrisk</b>. Företagen kan ha olika namn, olika ägare och olika adresser. Ändå är de beroende av samma hyresmarknad.</p>'+
-      note('Det är en av anledningarna till att FI behöver se vad som ligger bakom kapitalrelationen. I resten av modulen följer du Bank B. Du får pröva en kreditförlust, ett uttag av pengar och ett förslag till rekommendation.');
-    choices(root,'view',['Bank A','Bank B','Båda i lågkonjunktur'],()=>{
+      note('Det är en av anledningarna till att FI behöver se vad som ligger bakom kapitalrelationen. I resten av modulen följer du Åbanken. Du får pröva en kreditförlust, ett uttag av pengar och ett förslag till rekommendation.');
+    choices(root,'view',['Bank A','Åbanken','Båda i lågkonjunktur'],()=>{
       const amount=s.view===0?20:50;
       const buildings=Array.from({length:20},(_,i)=>{
         const office=i<amount/5;
@@ -144,13 +146,13 @@
           ${office?'<path fill-rule="evenodd" d="M3 30V2h23v28h-9v-7h-5v7z M8 7v4h4V7z M17 7v4h4V7z M8 15v4h4v-4z M17 15v4h4v-4z"/>':'<path d="M0 30V14l10-6v8l10-6v7h3V3h5l2 27z"/><path d="M5 23h4m3 0h4m3 0h4" stroke="var(--paper)" stroke-width="3"/>'}</g>`;
       }).join('');
       root.querySelector('#ob-bank').innerHTML=s.view===2?
-        `<div><h3>Om branschen tappar fart</h3><p>Anta att bankerna förlorar 4 % av sina hyresberoende lån och inget på övriga lån.</p></div><div>${bars([['Förlust A',.8,bn],['Förlust B',2,bn,true]],2)}Bank B förlorar <b>2,5 gånger</b> så mycket.</div>`:
+        `<div><h3>Om branschen tappar fart</h3><p>Anta att bankerna förlorar 4 % av sina hyresberoende lån och inget på övriga lån.</p></div><div>${bars([['Bank A',.8,bn],['Åbanken',2,bn,true]],2)}Åbanken förlorar <b>2,5 gånger</b> så mycket.</div>`:
         `<div>${svg(220,154,amount+' procent hyresberoende lån. Varje symbol är fem miljarder kronor.',buildings)}<div class="ob-keys"><b>Hyresberoende</b><b>Övriga</b></div></div>
-        <div><div class="ib-big">${amount}<small> %</small></div><h3>av lånen beror på hyresintäkter</h3><p>Varje symbol står för fem miljarder kronor. Båda bankerna har en total kapitalrelation på 15 %.</p></div>`;
+        <div><div class="ib-big">${amount}<small> %</small></div><h3>av lånen beror på hyresintäkter</h3><p>Varje symbol står för fem miljarder kronor. Båda bankerna har en total kapitalrelation på 14 %.</p></div>`;
     });
   }
   function roles(root){
-    root.innerHTML=intro('Bank B vill öka utlåningen till fastighetsbolag. Ledningen räknar med stabila hyror. Vem ska undersöka vad som händer om lokaler i stället blir stående tomma?')+
+    root.innerHTML=intro('Åbanken vill öka utlåningen till fastighetsbolag. Ledningen räknar med stabila hyror. Vem ska undersöka vad som händer om lokaler i stället blir stående tomma?')+
       scene('Samma fråga · olika ansvar',tabs('role')+panel)+
       `<p>Bankens interna kapital- och likviditetsutvärdering förkortas <strong>IKLU</strong>. Du möter också de engelska förkortningarna <b>ICAAP</b> för kapital och <b>ILAAP</b> för likviditet.</p>`+
       note('ÖUP pågår löpande. En ny risk kan behöva hanteras direkt, även om FI nyligen har kommunicerat sin samlade bedömning.')+
@@ -162,22 +164,22 @@
     ][s.role]));
   }
   function parts(root){
-    root.innerHTML=intro('När fler lokaler står tomma kan Bank B både förlora ränteintäkter och få svårare att låna upp pengar. Utforska hur samma händelse berör de fyra delarna av ÖUP.')+
+    root.innerHTML=intro('När fler lokaler står tomma kan Åbanken både förlora ränteintäkter och få svårare att låna upp pengar. Utforska hur samma händelse berör de fyra delarna av ÖUP.')+
       scene('Välj en del av bedömningen',tabs('part',true)+panel)+
       note('Kreditrisk är en risk som kan leda till förluster. Kapitaltäckning handlar om bankens förmåga att bära dessa förluster. Det är två olika bedömningar.');
     const data=[
       ['M3 27h26M5 22l7-9 5 5L28 5m-8 0h8v8','Affärsmodell','Hur tjänar banken pengar?','Räcker räntemarginalen när förlusterna ökar?','Banken finansierar lånen till en viss ränta och tar ut en högre ränta av kunderna. En liten marginal kan ätas upp av kreditförluster. EBA skiljer på avkastningen de kommande tolv månaderna och strategins hållbarhet på minst tre års sikt.'],
       ['M16 3l12 5v8q0 8-12 13Q4 24 4 16V8zM10 15l4 4 8-8','Styrning och kontroll','Vem ser och hanterar risken?','Når varningen styrelsen?','En kreditchef ser hur många hyresavtal som snart löper ut. Om styrelsen bara får totalsiffror kan den missa att problemen gäller flera stora låntagare. Granska rapporter, ansvarsfördelning och protokoll.'],
       ['M3 28h26M5 24V14h5v10zm9 0V4h5v20zm9 0V9h5v15z','Kapitaltäckning','Kan banken bära förluster?','Vad händer om flera kunder samtidigt slutar betala?','Analysera hur stora förluster som kan uppstå, hur väl risken fångas av befintliga krav och hur mycket kapital banken har kvar i ett ogynnsamt scenario.'],
-      ['M16 2C14 7 6 14 6 19a10 10 0 0 0 20 0c0-5-8-12-10-17zM11 19q0 5 5 5','Likviditet och finansiering','Kan banken betala i tid?','Vad händer när en stor skuld förfaller?','Bank B har lånat ut på fem år men behöver snart ersätta ett lån som finansierar utlåningen. Bedöm både tillgången till pengar på förfallodagen och möjligheten att behålla stabil finansiering över tid.']
+      ['M16 2C14 7 6 14 6 19a10 10 0 0 0 20 0c0-5-8-12-10-17zM11 19q0 5 5 5','Likviditet och finansiering','Kan banken betala i tid?','Vad händer när en stor skuld förfaller?','Åbanken har lånat ut på fem år men behöver snart ersätta ett lån som finansierar utlåningen. Bedöm både tillgången till pengar på förfallodagen och möjligheten att behålla stabil finansiering över tid.']
     ];
     choices(root,'part',data.map(([d,k,t])=>icon(d)+`<span>${k}<small>${t}</small></span>`),()=>{
       const a=data[s.part];put(root,`<h3>${a[3]}</h3><p>${a[4]}</p>`);
     });
   }
   function evidence(root){
-    root.innerHTML=intro('Bank B uppger att 30 % av lånen går till fastighetsbolag. FI:s genomgång visar att 50 % av lånen är beroende av hyror. Vilken siffra beskriver risken?')+
-      scene('Bank B · följ upp skillnaden',tabs('evidence')+panel)+
+    root.innerHTML=intro('Åbanken uppger att 30 % av lånen går till fastighetsbolag. FI:s genomgång visar att 50 % av lånen är beroende av hyror. Vilken siffra beskriver risken?')+
+      scene('Åbanken · följ upp skillnaden',tabs('evidence')+panel)+
       '<div id="ib-fact"></div>';
     choices(root,'evidence',['1. Rapport','2. Lånelista','3. Avstämning'],()=>{
       const details=[
@@ -206,43 +208,44 @@
   function capital(root){
     root.innerHTML=intro('Anta att en nedgång på hyresmarknaden leder till kreditförluster. Hur långt räcker bankens kapital? Ändra andelen lån som beror på hyror och hur mycket av dessa lån banken förlorar.')+
       scene('Stresstest · fiktivt och förenklat',
-        rows([['Utlåning','100 mdkr'],['Kapital före förlust','12 mdkr'],['Riskvägt belopp','80 mdkr']])+
+        rows([['Utlåning','100 mdkr'],['Kapital före förlust','14 mdkr'],['Riskvägt belopp','100 mdkr']])+
         range('share','Andel hyresberoende lån',10,80,5)+range('rate','Förlust på dessa lån',0,8,1)+reset+panel)+
-      `<p><b>Så läser du bilden.</b> Den totala kapitalrelationen är kapitalbasen delad med det totala riskvägda exponeringsbeloppet. Exponeringar väger olika tungt beroende på risk. Därför är nämnaren här 80 miljarder, trots att banken lånat ut 100.</p>`+
-      more('Hur räknar vi?',`<p>Före stress är kapitalrelationen 12 / 80 = 15 %. En miljard i ytterligare förlust minskar den med 1,25 procentenheter. Vi antar att hela nettoförlusten minskar kapitalet direkt och håller det riskvägda beloppet konstant. I verkligheten kan bland annat intjäning, reserveringar och riskvikter ändras.</p>`)+
+      `<p><b>Så läser du bilden.</b> Den totala kapitalrelationen är kapitalbasen delad med det totala riskvägda exponeringsbeloppet. Exponeringar väger olika tungt beroende på risk. Vi håller nämnaren på 100 miljarder i hela övningen. Att den här råkar vara lika stor som utlåningen är ett antagande. I en verklig bank ingår även andra risker.</p>`+
+      more('Hur räknar vi?',`<p>Före stress är kapitalrelationen 14 / 100 = 14 %. Varje miljard i ytterligare förlust minskar den med en procentenhet. Vi antar att hela nettoförlusten minskar kapitalet direkt och håller det riskvägda beloppet konstant. I verkligheten kan bland annat intjäning, reserveringar och riskvikter ändras.</p>`)+
       note('Reglagen visar alternativa scenarier. Det är samma bank i nästa steg, där du får jämföra utfallet med olika kapitalnivåer. Ett stresstest kan ge underlag för bedömningen men bestämmer inte i sig ett kapitalkrav.');
     sliders(root,[['share',pct],['rate',pct]],()=>{
-      put(root,`<h3>Kapitalrelation efter förlust</h3>${bars([['Före',15,pct],['Efter',ratio(),pct,true]],16)}
+      put(root,`<h3>Kapitalrelation efter förlust</h3>${bars([['Före',14,pct],['Efter',ratio(),pct,true]],16)}
       <div class="ib-calculation"><div><span>${bn(s.share)} × ${pct(s.rate)}</span><b>${bn(loss())} i förlust</b></div>
-      <div><span>Kapital som återstår</span><b>${bn(12-loss())}</b></div>
-      <div><span>${bn(12-loss())} / 80 mdkr</span><b>${pct(ratio())}</b></div></div>`);
+      <div><span>Kapital som återstår</span><b>${bn(14-loss())}</b></div>
+      <div><span>${bn(14-loss())} / 100 mdkr</span><b>${pct(ratio())}</b></div></div>`);
     });
   }
   const levels=[
     ['Minimikrav','Pelare 1 är här 8 % för total kapitalbas. Det finns också minimikrav för olika slag av kapital.'],
     ['Pelare 2-krav','Ett särskilt kapitalbaskrav (P2R) är bindande. Här antar vi att FI har beslutat om 2 procentenheter för risker som inte täcks tillräckligt av minimikravet. Totalt ÖUP-kapitalkrav (TSCR) blir 8 + 2 = 10 %.'],
-    ['Buffertar','Det kombinerade buffertkravet består av flera kapitalbuffertar och ska täckas med kärnprimärkapital. Här antar vi 4 procentenheter. Det samlade kapitalkravet (OCR) blir 10 + 4 = 14 %. Underskridande kan bl.a. begränsa utdelningar.'],
-    ['Vägledning','Pelare 2-vägledningen (P2G) uttrycker FI:s förväntan på ytterligare kapital för att möta påfrestningar. Här ger 1 procentenhet en nivå på 15 %. Ett underskridande är i sig ingen överträdelse av P2R. Det kan motivera dialog och en reviderad kapitalplan. Upprepade avvikelser kan få betydelse för ett särskilt kapitalbaskrav.']
+    ['Buffertar','Det kombinerade buffertkravet består av flera kapitalbuffertar och ska täckas med kärnprimärkapital. Här antar vi 3,5 procentenheter. Det samlade kapitalkravet (OCR) blir 10 + 3,5 = 13,5 %. Underskridande kan bl.a. begränsa utdelningar.'],
+    ['Vägledning','Pelare 2-vägledningen (P2G) uttrycker FI:s förväntan på ytterligare kapital för att möta påfrestningar. Vi väljer 1,5 procentenheter för att öva på gränsen 15 %. Det är inget standardsteg i FI:s metodtabell från 2023. Ett underskridande är i sig ingen överträdelse av P2R. Det kan motivera dialog och en reviderad kapitalplan. Upprepade avvikelser kan få betydelse för ett särskilt kapitalbaskrav.']
   ];
   function stack(root){
     const r=ratio();
-    const verdict=r<8?"Även minimikravet på 8 % underskrids.":r<10?'Under det totala ÖUP-kapitalkravet (TSCR).':r<14?'Det totala ÖUP-kapitalkravet (TSCR) är uppfyllt men kapitalet räcker inte till hela buffertkravet.':r<15?'Det samlade kapitalkravet är uppfyllt men banken når inte vägledningsnivån.':'Banken når även vägledningsnivån.';
-    const art=[['Pelare 1',8,8],['P2R',2,10],['Buffertar',4,14],['P2G',1,15]].map(([k,v,end],i)=>{
+    const verdict=r<8?"Även minimikravet på 8 % underskrids.":r<10?'Under det totala ÖUP-kapitalkravet (TSCR).':r<13.5?'Det totala ÖUP-kapitalkravet (TSCR) är uppfyllt men kapitalet räcker inte till hela buffertkravet.':r<15?'Det samlade kapitalkravet är uppfyllt men banken når inte vägledningsnivån.':'Banken når även vägledningsnivån.';
+    const art=[['Pelare 1',8,8],['P2R',2,10],['Buffertar',3.5,13.5],['P2G',1.5,15]].map(([k,v,end],i)=>{
       const y=212-12*end,h=12*v;
       return `<rect x="14" y="${y}" width="78" height="${h-1}" fill="${i===3?'none':'var(--ib-cool)'}" opacity="${[1,.76,.53,1][i]}" stroke="var(--ib-cool)" stroke-dasharray="${i===3?'4 3':'none'}"/>
       <path d="M92 ${y}h12" stroke="currentColor"/><text x="109" y="${y+4}" font-weight="650">${pct(end)}</text>`;
     }).join('');
-    root.innerHTML=intro('Bank B hade en total kapitalrelation på 15 % före stress. Det spelar roll vilken nivå den passerar när kapitalet minskar. Välj ett lager för att se varför.')+
+    root.innerHTML=intro('Åbanken har 14 % före stress. Det räcker till de bindande riskbaserade kraven inklusive buffertar men ligger en procentenhet under nivån med vägledning. Det spelar roll vilken nivå den passerar när kapitalet minskar. Välj ett lager för att se varför.')+
       scene('Riskbaserade kapitalnivåer · räkneexempel',
-      `<div class="ib-twin">${svg(328,238,'Nivåer på 8, 10, 14 och 15 procent. Stressutfall '+pct(r),art+
+      `<div class="ib-twin">${svg(328,238,'Nivåer på 8, 10, 13,5 och 15 procent. Stressutfall '+pct(r),art+
         `<rect x="220" y="${212-r*12}" width="78" height="${r*12}" fill="var(--ib-warm)" rx="2"/>
         <text x="259" y="${205-r*12}" font-weight="700" text-anchor="middle">${pct(r)}</text>
         <path stroke="currentColor" d="M8 212h300"/><text x="53" y="231" text-anchor="middle">Nivåer</text><text x="259" y="231" text-anchor="middle">Efter stress</text>`)}
       <div><h3>${pct(r)} efter stress</h3><p>${verdict}</p>${goto('kapital','Ändra förlusten')}</div></div>`+
       tabs('layer')+panel)+
-      note('Här jämför vi ett hypotetiskt utfall med dagens nivåer. Banken har fortfarande 15 % i utgångsläget. Det simulerade utfallet innebär alltså inte att ett krav faktiskt har underskridits.')+
-      more('Vilka förenklingar gör vi?',`<p>Endast den riskbaserade beräkningen visas. Allt kapital antas vara kärnprimärkapital, det kapital som först bär förluster. Bruttosoliditet prövas separat. P2R, buffertar och P2G är antagna nivåer. Övningen beräknar inte hur FI fastställer dem.</p>`);
-    choices(root,'layer',['8 % minimikrav','+ 2 % P2R','+ 4 % buffertar','+ 1 % P2G'],()=>{
+      note('Här jämför vi ett hypotetiskt utfall med dagens nivåer. Banken har fortfarande 14 % i utgångsläget. Det simulerade utfallet innebär alltså inte att ett krav faktiskt har underskridits.')+
+      '<p>För att pröva den andra gränsen dividerar du i stället kvarvarande primärkapital med 400 miljarder. '+fmt(14-loss())+' / 400 ger '+pct((14-loss())/4)+'. I grundfallet krävs 3 %, alltså 12 miljarder. I fördjupningen får du pröva särskilda påslag.</p>'+
+      more('Vilka förenklingar gör vi?',`<p>Staplarna visar den riskbaserade beräkningen. Allt kapital antas vara kärnprimärkapital, det kapital som först bär förluster. Bruttosoliditet prövas separat. P2R, buffertar och P2G är antagna nivåer. Övningen beräknar inte hur FI fastställer dem.</p>`);
+    choices(root,'layer',['8 % minimikrav','+ 2 % P2R','+ 3,5 % buffertar','+ 1,5 % P2G'],()=>{
       put(root,`<h3>${levels[s.layer][0]}</h3><p>${levels[s.layer][1]}</p>`);
     });
   }
@@ -302,20 +305,62 @@
       ][s.follow]+'</p>';
     });
   }
+  // Lägg alltid tillbaka samma val och svar när läsaren byter avsnitt i öppet dokument.
+  const deep = [...window.oupCapital, ...window.oupSupervision];
+  const overviewURL = 'https://intenze1337.github.io/Bankratt/larobok.html#kapital/uppbyggnad';
+  const mapOfOutcomes = `<table class="ob-matrix">
+    <caption>Två mått och två slags besked</caption>
+    <thead><tr><th scope="col">Mått</th><th scope="col">Krav</th><th scope="col">Vägledning</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Riskvägt</th><td>P2R</td><td>P2G</td></tr>
+      <tr><th scope="row">Bruttosoliditet</th><td>P2R-LR</td><td>P2G-LR</td></tr>
+    </tbody>
+  </table><p>R står för <i>requirement</i>, ett bindande krav. G står för <i>guidance</i>, en vägledning om vad banken bör hålla. Läs en rad i taget. Håll likviditet och styrning utanför tabellen.</p>`;
+  function deeper(root,lesson) {
+    const {key,lead,historyTitle,history,reason,body,task,cases,recall} = lesson;
+    const memory = 'case-' + key;
+    const question = 'question-' + key;
+    const paragraphs = texts => texts.map(p=>`<p>${p}</p>`).join('');
+    const [prompt,correct,a,b] = lesson.quiz;
+    const position = deep.indexOf(lesson) % 3;
+    const options = [a,b];
+    options.splice(position,0,correct);
+    const jump = ['utfall','p2r','p2r-lr','p2g','p2g-lr','underskridanden'].includes(key)
+      ? `<p class="ob-cross"><a href="${overviewURL}" target="_blank" rel="noopener">Räkna på båda måtten i kapitaltäckningsboken ↗</a></p>` : '';
+    root.innerHTML = intro(lead) +
+      `<section class="ob-origin"><div class="ib-kicker">Hur regeln växte fram</div>
+       <h3>${historyTitle}</h3>${paragraphs(history)}${note('<b>Syftet.</b> '+reason)}</section>
+       <h3>Så gör du bedömningen</h3>${key==='utfall'?mapOfOutcomes:''}${paragraphs(body)}` +
+      scene('Pröva olika fall','<p>'+task+'</p>'+tabs(memory)+panel) +
+      `<div id="ib-${question}" class="ib-scene"></div>` +
+      '<div class="ib-kicker">Återge med egna ord</div><h3>'+recall[0]+'</h3>'+
+      more('Jämför med modellsvar','<p>'+recall[1]+'</p>') + jump;
+    s[memory] ??= 0;
+    choices(root,memory,cases.map(c=>c[0]),()=>{
+      put(root,'<p>'+cases[s[memory]][1]+'</p>');
+    });
+    quiz(root,question,prompt,options,position);
+  }
+
+  function lesson(key){
+    const data=deep.find(item=>item.key===key);
+    return [key,data.label,data.title,root=>deeper(root,data),data.points,[]];
+  }
+
   function test(root){
     const tasks=[
-      ['Bankens lån minskar i värde med 4 miljoner. Skulderna är oförändrade. Vad händer med 6 miljoner i eget kapital?',[
-        ['2 miljoner återstår.','Tillgångarna minskar från 100 till 96. Efter avdrag för 94 i skulder återstår 2.'],
-        ['6 miljoner återstår tills insättarna tar ut sina pengar.','Förlusten minskar det egna kapitalet även om insättarna låter pengarna stå kvar.']
+      ['Åbankens lån minskar i värde med 2 miljarder. Skulderna är oförändrade. Vad händer med 14 miljarder i eget kapital?',[
+        ['12 miljarder återstår.','Tillgångarna minskar från 100 till 98. Efter avdrag för 86 i skulder återstår 12.'],
+        ['14 miljarder återstår tills insättarna tar ut sina pengar.','Förlusten minskar det egna kapitalet även om insättarna låter pengarna stå kvar.']
       ],0,'forluster'],
       ['Vad visar skillnaden mellan 30 och 50 %?',[
         ['En risk kan vara större än vad branschrapporten visar.','Flera låntagare kan ha samma inkomstkälla trots olika branschkoder.'],
         ['En överträdelse är bevisad.','Först behöver man identifiera skyldigheten och bedöma vad banken faktiskt har gjort.']
       ],0,'underlag'],
-      ['Anta att TSCR är 10 %, buffertkravet 4 procentenheter och P2G 1 procentenhet. Banken har 14,5 % i kärnprimärkapital. Vilken nivå når den inte?',[
-        ['Det totala ÖUP-kapitalkravet','14,5 % är högre än 10 %. Lägg först till buffertarna och jämför sedan med vägledningen.'],
-        ['Det samlade kapitalkravet','10 + 4 = 14 %. Vägledningen ligger ovanpå detta.'],
-        ['Nivån inklusive vägledning','14,5 % täcker 14 % men understiger 15 %. Underskridandet bör följas upp.']
+      ['Anta att TSCR är 10 %, buffertkravet 3,5 procentenheter och P2G 1,5 procentenheter. Banken har 14 % i kärnprimärkapital. Vilken nivå når den inte?',[
+        ['Det totala ÖUP-kapitalkravet','14 % är högre än 10 %. Lägg först till buffertarna och jämför sedan med vägledningen.'],
+        ['Det samlade kapitalkravet','10 + 3,5 = 13,5 %. Vägledningen ligger ovanpå detta.'],
+        ['Nivån inklusive vägledning','14 % täcker 13,5 % men understiger 15 %. Underskridandet bör följas upp.']
       ],2,'krav'],
       ['Banken kan bära förluster men saknar pengar i dag. Vad behöver du först veta?',[
         ['Vilket samlat ÖUP-betyg fick banken i fjol?','Ett tidigare betyg visar inte vilka betalningar som kan göras i dag.'],
@@ -324,9 +369,32 @@
       ['Måste FI alltid lämna en rekommendation före ett bindande krav?',[
         ['Ja, eftersom rekommendationer står före bindande krav i uppräkningen.','Punktens inledning anger uttryckligen att åtgärderna inte behöver följa en strikt ordning.'],
         ['Nej, FI måste pröva vilken åtgärd reglerna medger eller kräver.','EBA beskriver flera möjliga åtgärder. Rättsliga förutsättningar och omständigheterna i fallet avgör valet.']
-      ],1,'atgarder']
+      ],1,'atgarder'],
+      ['Före finanskrisen kunde en bank växa snabbt trots en stark riskvägd kvot. Vilken kontroll fångar just storleken?',[
+        ['Ett nytt branschurval i kreditportföljen.','Det kan synliggöra koncentration. Frågan gäller alla exponeringar, även lågriskposter.'],
+        ['Ett separat mått för bruttosoliditet.','Det kompletterar riskvägningen och motverkar att skuldsättningen blir för hög även vid låga riskvikter.'],
+        ['En extra avsättning för en enskild kund.','En kundförlust kan behöva bokföras men säger inte hur stor banken blivit i förhållande till sitt kapital.']
+      ],1,'historik'],
+      ['Efter en förlust återstår 12 miljarder i CET1. Det riskvägda beloppet är 100 och exponeringsmåttet 400. Vad visar grundfallet utan extra bruttosoliditetspåslag?',[
+        ['Hela bufferten är täckt och banken klarar båda måtten.','Det saknas 1,5 till 13,5 trots att bruttosoliditeten är precis 3 %.'],
+        ['Även det särskilda riskbaserade kravet underskrids.','Pelare 1 och det särskilda kravet kräver tillsammans 10.'],
+        ['Bufferten är delvis förbrukad. Bruttosoliditeten är precis 3 %.','12 täcker 10 och två av buffertens 3,5. Samtidigt är 12/400 lika med 3 %.']
+      ],2,'underskridanden'],
+      ['FI bedömer att bankens befintliga risker täcks, men att en svår nedgång kan försämra bruttosoliditeten. Vilken vägledning avser just det måttet?',[
+        ['P2G-LR.','LR anger bruttosoliditet och G anger vägledning. Det är en bedömning av den extra marginal som är lämplig.'],
+        ['P2R-LR.','Detta är ett bindande särskilt krav för risken för alltför låg bruttosoliditet.'],
+        ['Riskbaserad P2G.','Den bedömningen uttrycks i förhållande till det riskvägda beloppet.']
+      ],0,'p2g-lr'],
+      ['Ett stresstest visar en framtida förlust. Har banken därmed redan missat ett bindande krav?',[
+        ['Ja, om den simulerade förlusten är större än bufferten.','En framtidssimulering visar sårbarhet. Jämför dagens kapital med de nivåer som gäller i dag.'],
+        ['Nej, skilj det hypotetiska utfallet från dagens faktiska kapital.','Scenariot kan påverka vägledningen och kapitalplaneringen. Ett faktiskt underskridande behöver visas separat.']
+      ],1,'p2g'],
+      ['Vad behöver du veta för att avgöra vilken verkan ett brev från FI har?',[
+        ['Vilken befogenhet FI har använt och vad FI faktiskt har beslutat eller meddelat.','Rättsgrunden och innehållet hjälper dig att skilja ett särskilt krav från en underrättelse om vägledning.'],
+        ['Om beloppet står i kronor eller i procentenheter.','Enheten berättar hur beloppet uttrycks. Den avgör inte om FI ställer ett bindande krav.']
+      ],0,'beslut']
     ];
-    root.innerHTML=intro('Pröva bedömningen av Bank B. Du kan ändra dina svar och gå tillbaka till det avsnitt som förklarar varje fråga.')+
+    root.innerHTML=intro('Pröva bedömningen av Åbanken. Du kan ändra dina svar och gå tillbaka till det avsnitt som förklarar varje fråga.')+
       '<div id="ob-result" role="status"></div>'+tasks.map((t,i)=>`<div class="ib-scene" id="ib-q${i}"></div>`).join('')+
       '<button id="ob-retry">Gör om testet</button>';
     function update(){
@@ -346,28 +414,36 @@
 
   const steps=[
     ['start','Varför ÖUP?','Varför ställer samhället krav på banker?',purpose,[1,10,11,13,14,37,443,444],['bank','crr','law']],
+    lesson('utfall'),
     ['forluster','Kapitalets uppgift','Vem bär förlusten när ett lån tappar i värde?',balance,[292,333,'tab14'],['own','crr']],
-    ['historik','Kort historik','Hur växte dagens regler fram?',historyLesson,[1,13,14,37],['crr']],
+    ['historik','Från Basel till ÖUP','Hur växte dagens regler fram?',historyLesson,[1,13,14,37],['crr']],
     ['banker','Två banker','Samma kapitalrelation, samma risk?',opening,[35,153,443],['crr','law']],
     ['roller','Vem gör vad?','Vem prövar bankens antaganden?',roles,[8,9,14,19,25,43,'tab1',445],['bank']],
     ['delar','Fyra delar','Hur påverkar tomma lokaler banken?',parts,[37,57,74,153,292,372,384,443],[]],
     ['underlag','Från signal till fynd','Varför visar rapporterna olika siffror?',evidence,[14,20,51,53,56,153],['bank']],
     ['kapital','Kapital under stress','Vad händer när lån ger förluster?',capital,[35,292,297,340,342],['crr']],
     ['krav','Krav och vägledning','Vilken kapitalnivå passerar banken?',stack,[298,332,333,'tab14',337,342,448,449,451,452],['crr','law','buffer','fi']],
+    lesson('p2r'), lesson('p2r-lr'), lesson('p2g'), lesson('p2g-lr'),
     ['likviditet','Likviditet','Kan banken vänta till i morgon?',liquidity,[372,374,380,384,391],['liq']],
+    lesson('likviditetskrav'),
     ['betyg','Samlad bedömning','Hur bedömer FI bankens bärkraft?',rating,[15,30,31,34,37,38,39,443,444,445],[]],
     ['atgarder','Åtgärder och uppföljning','Vad behöver banken ändra?',measures,[20,21,22,23,24,25,27,447,448],['bank','law','liq','enforce']],
-    ['test','Kunskapstest','Fem frågor om kapital och ÖUP',test,[22,53,153,333,337,372,451],['law','enforce']]
+    lesson('beslut'), lesson('underskridanden'),
+    ['test','Kunskapstest','Tio frågor om kapital och ÖUP',test,[22,53,153,333,337,372,451],['law','enforce']]
   ].map(([key,label,title,render,points,rules])=>({key,label,title,render,points,rules}));
   const riks='https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/';
   const lbf='https://data.riksdagen.se/dokument/sfs-2004-297.html';
   const tl=riks+'lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/';
   const background={
-    start:['ecb','stability'],forluster:['ecb'],historik:['basel','former']
+    start:['ecb','stability'],krav:['metod'],forluster:['ecb'],historik:['basel','former','leverage','paket','startlr']
   };
   const refs={
     ecb:['https://www.bankingsupervision.europa.eu/about/banking-supervision-explained/html/hold_capital.sv.html','ECB, Varför behöver banker kapital? · särskilt avsnittet om hur kapitalet skyddar banken (svenska, uppdaterad 21 juli 2025)'],
     stability:['https://www.fi.se/contentassets/b3be81e0a14a4119817a1428870e0fd6/finansiell-stabilitet-beredskap-261124n2.pdf#page=31','FI, Finansiell stabilitet och beredskap, 24 november 2026, s. 31 · bankernas samhällsfunktioner och spridningsrisker'],
+    leverage:['https://www.bis.org/publications/fsi-summary-basel-iii-leverage-ratio-framework-executive-summary','BIS · Bankernas skuldsättning under finanskrisen'],
+    paket:['https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-i-regelverket-om-kapitaltackning_h80336/html/','Prop. 2020/21:36 · Ändringar i regelverket om kapitaltäckning'],
+    startlr:['https://www.fi.se/contentassets/41d3e2773cbb4fc2a5883cacd198b378/svenska-bankerns-kapitalkrav-2021-kv2n2.pdf#page=3','FI · Andra kvartalet 2021, s. 3'],
+    metod:['https://www.fi.se/contentassets/f0c66baa139849afbf41953d0eca752b/beslutspm-uppdaterad-p2g-metod.pdf#page=13','FI · Metoden för pelare 2-vägledning, 2023, tabell 1 och 2'],
     basel:['https://www.bis.org/committees/bcbs/history','Baselkommitténs historik · inledningen och avsnitten om Basel I, II och III (engelska)'],
     former:['https://eur-lex.europa.eu/legal-content/SV/ALL/?uri=oj%3AJOL_2006_177_R_0001_01','Tidigare EU-rätt · direktiv 2006/48/EG, artikel 124.1 och 124.3 (svenska, ursprunglig lydelse, upphävt)'],
     own:['https://eur-lex.europa.eu/eli/reg/2013/575/2026-06-26/swe/pdf#page=103','Tillsynsförordningen (EU) nr 575/2013, särskilt artiklarna 26, 63 och 72 · kapitalbasens sammansättning (svensk konsolidering 26 juni 2026)'],
@@ -384,6 +460,7 @@
   function sources(step){
     const link=(url,t)=>`<a href="${url}" target="_blank" rel="noopener">${t} ↗</a>`;
     const external=k=>link(...refs[k]);
+    const specific=deep.find(item=>item.key===step.key)?.links || [];
     const d=window.OUP_DATA;
     const points=step.points.map(n=>{
       const id=typeof n==='number'?'p'+n:n;
@@ -394,8 +471,9 @@
       return `<li class="ob-refs">${link('#sv-'+id,'SV '+label(sv))}${link('#en-'+en.id,'EN '+label(en))}${link(d.sv.pdf+'#page='+sv.page,'PDF s. '+sv.page+' (SV)')}${link(d.en.pdf+'#page='+en.page,'PDF s. '+en.page+' (EN)')}</li>`;
     }).join('');
     return more('Rättskällor till avsnittet',`<div class="ib-sources">
-      <p>Egen pedagogisk framställning, kontrollerad den 12 december 2026. Bankerna, räkneexemplen och förslagen till formuleringar är fiktiva. De beskriver inte FI:s interna arbetssätt.</p>
+      <p>Egen pedagogisk framställning, uppdaterad den 19 december 2026. Åbanken, Bank A, övningsbeloppen och förslagen till formuleringar är fiktiva. Historiska händelser och verkliga banker anges med källor. De beskriver inte FI:s interna arbetssätt.</p>
       ${background[step.key]?`<b>Bakgrund och fördjupning</b><ul>${background[step.key].map(k=>`<li>${external(k)}</li>`).join('')}</ul>`:''}
+      ${specific.length?`<b>Historik och rättsligt underlag för kapitlet</b><ul>${specific.map(([label,url])=>`<li>${link(url,label)}</li>`).join('')}</ul>`: ''}
       <b>Rättslig ram</b><ul>${['swe','crd',...step.rules.filter(k=>k!=='fi')].map(k=>`<li>${external(k)}</li>`).join('')}</ul>
       ${step.rules.includes('fi')?`<p><b>Myndighetsinformation</b> · ${external('fi')}</p>`:''}
       <b>EBA:s riktlinjer · EBA/GL/2026/06</b>

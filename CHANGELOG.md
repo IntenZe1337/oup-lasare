@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-19. Åtta nya avsnitt i ÖUP-boken förklarar hur särskilda krav och vägledningar växte fram. Fall om riskvägt kapital, bruttosoliditet, likviditet, prövning av FI:s besked och underskridanden följer Åbanken. Boken länkar till kapitaltäckningsbokens experiment. Kunskapstestet omfattar tio frågor.
+
 - Versionslänkar för en eller två rutor, direktuppslag på led, kombinerad fritextsökning och navigering mellan träffar.
 - Förhandsvisning av interna mål, definitioner och identifierade svenska CRR- och CRD-utdrag. Hänvisningar kan läsas intill.
 - Sidbilder för tabeller, figurer, bilagor och bråkstreck samt citatsamling med Word-export.
