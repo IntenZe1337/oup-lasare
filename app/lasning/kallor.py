@@ -1,6 +1,6 @@
 """Härled källindex ur ÖUP:s HTML och verifierade EBA-filer. Kör från projektroten."""
 
-__version__ = "2026.12.19.post2"
+__version__ = "2026.12.19.post3"
 
 import base64
 import hashlib
@@ -235,6 +235,24 @@ def read_pdf(lang, doc):
     return pages, footnotes
 
 
+def tables(lang, source, pages):
+    for r in source["records"]:
+        # I de två radbrutna rubrikerna låg slutet först i sökutdraget.
+        if r["id"] in {"tab5", "tab11"}:
+            first, rest = r["text"].split("\n", 1)
+            if not first.startswith("Potenti"):
+                r["title"] += " " + first
+                r["text"] = rest.lstrip()
+            assert compact(r["title"]) in compact(pages[r["page"]])
+            assert r["text"].startswith("Potenti")
+        if lang == "en" and r["id"] == "tab19":
+            # EBA återger siffrorna som raster. Citatet använder alltid sidbilden.
+            assert r["page"] == r["end"] == 150
+            file = Path(__file__).with_name("tabell19-en.txt")
+            r["text"] = file.read_text("utf-8").strip()
+            r["transcribed"] = True
+
+
 def build(source_dir):
     path = Path("index.html")
     html = path.read_text("utf-8")
@@ -249,6 +267,7 @@ def build(source_dir):
             pages, notes = read_pdf(lang, doc)
             texts[lang] = pages
             correct(lang, source, notes)
+            tables(lang, source, pages)
             p9 = next(r for r in source["records"] if r["id"] == "p9")
             source["definitions"] = definitions(lang, p9, pages)
             # Kolumngeometri och bråkstreck får inte återskapas ur lösryckta ord.
@@ -262,7 +281,11 @@ def build(source_dir):
                 pix = doc[number - 1].get_pixmap(dpi=128)
                 img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
                 buffer = io.BytesIO()
-                img.quantize(colors=16).save(buffer, "PNG", bits=4)
+                # Tabell 19 markerar negativa belopp i rött.
+                if (lang, number) in {("sv", 137), ("en", 150)}:
+                    img.save(buffer, "PNG")
+                else:
+                    img.quantize(colors=16).save(buffer, "PNG", bits=4)
                 raw_image = buffer.getvalue()
                 facsimiles[f"{lang}-{number}"] = (
                     "data:image/png;base64," + base64.b64encode(raw_image).decode()

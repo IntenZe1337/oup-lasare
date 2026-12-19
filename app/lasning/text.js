@@ -68,7 +68,8 @@ function contents(l,r,aside=false){
  const pagesHTML=pageViews(l,r);
  if(r.kind==='visual'||r.kind==='annex'&&r.id!=='av'){
   const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):definitionLinks(linkEU(esc(plain(r.text))),l,r);
-  return pagesHTML+(r.text?'<details><summary>Sökbart textutdrag · kontrollera kolumner mot originalet</summary><pre class="table" tabindex="0">'+excerpt+'</pre></details>':'');
+  const kind=r.transcribed?'Sökbar avskrift av bilden':'Sökbart textutdrag';
+  return pagesHTML+(r.text?'<details><summary>'+kind+' · kontrollera kolumner mot originalet</summary><pre class="table" tabindex="0">'+excerpt+'</pre></details>':'');
  }
  if(!r.text)return '';
  const ranges=new Map(r.ranges?.map(x=>[x.at,x.sub]));

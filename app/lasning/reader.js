@@ -87,7 +87,8 @@ function cell(l,r){
  if(!r)return '<section class="cell missing" lang="'+l+'">Ingen direkt motsvarighet i den andra språkversionen.</section>';
  const key=l+'-'+r.id,p=IDX[l==='sv'?'en':'sv'].get(r.pair);
  const delta=r.kind==='point'&&p&&(p.n!==r.n||(r.n===73&&l==='sv'))?'<span class="delta">Motsvarar '+esc(label(l==='sv'?'en':'sv',p))+'</span>':'';
- const main=['heading','title','annex','special','visual'].includes(r.kind)?'<'+(r.kind==='title'?'h2':'h3')+'>'+esc(label(l,r))+'</'+(r.kind==='title'?'h2':'h3')+'>':'<span class="entry-label">'+esc(label(l,r))+'</span>';
+ const title=esc(label(l,r)),heading=r.id.startsWith('tab')?definitionLinks(title,l,r):title;
+ const main=['heading','title','annex','special','visual'].includes(r.kind)?'<'+(r.kind==='title'?'h2':'h3')+'>'+heading+'</'+(r.kind==='title'?'h2':'h3')+'>':'<span class="entry-label">'+esc(label(l,r))+'</span>';
  const toolbar='<div class="tools"><button data-act="cite" data-key="'+key+'">Citat</button><button data-act="copy"  data-key="'+key+'" title="Kopiera hänvisning och direktlänk">Kopiera</button><button data-act="pin" data-key="'+key+'" '+(work[key]?.pinned?'class="current-pin"':'')+' aria-pressed="'+Boolean(work[key]?.pinned)+'">'+(work[key]?.pinned?'Fäst':'Fäst')+'</button><button data-act="note" data-key="'+key+'">'+(work[key]?.note?'Anteckning •':'Anteckna')+'</button><a title="Öppna originalets sida '+r.page+'" href="'+esc(source(l,r))+'" target="_blank" rel="noopener">PDF</a></div>';
  return '<section class="cell" lang="'+l+'" id="'+key+'"><div class="entry-head">'+main+toolbar+'</div>'+delta+contents(l,r)+'</section>';
 }
