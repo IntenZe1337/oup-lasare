@@ -107,7 +107,7 @@ function shareView(){
 }
 function openAddress(){
  const hash=location.hash;
- if(!hash){if(sideKey)closeSide();window.scrollTo(0,0);return}
+ if(!hash||hash==='#eba-gl-2026-06'){if(sideKey)closeSide();window.scrollTo(0,0);return}
  if(!/^#(?:sv|en)-/.test(hash))return;
  const [main,right]=hash.slice(1).split('~'),[key,day]=main.split('@');
  if(day&&day!==edition || !route(...parts(key))[0] || right&&!route(...parts(right))[0]){

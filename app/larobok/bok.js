@@ -1,16 +1,16 @@
 (function(){
   'use strict';
-  const base='larobok-oup', modules=[];
+  const base='larobok-oup', modules=[], documentTitle=document.title;
   const bookIcon=`<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/><path d="M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>`;
   const menu=document.createElement('nav');
   menu.id='oup-menu';
-  menu.setAttribute('aria-label','Sidomeny');
+  menu.setAttribute('aria-label','Fördjupning');
   menu.innerHTML=`<button type="button" aria-haspopup="dialog" aria-controls="oup-book">${bookIcon}Lärobok om ÖUP</button>`;
   const trigger=menu.firstElementChild;
   const book=document.createElement('dialog');
   book.id='oup-book';
   book.setAttribute('aria-labelledby','ib-title');
-  book.innerHTML=`<header><div id="ib-title">${bookIcon}Lärobok om ÖUP</div>
+  book.innerHTML=`<header><div class="ib-home"><a href="https://intenze1337.github.io/Bankratt/#book-oup" target="_top">← Läroböcker</a><div id="ib-title">Så fungerar ÖUP</div></div>
     <button type="button" id="ib-close">Stäng <span aria-hidden="true">×</span></button></header>
     <div class="ib-layout">
       <nav aria-label="Lärobokens innehåll"></nav>
@@ -45,7 +45,7 @@
       ${m.sources(step)}
       <footer>
         ${prev?`<button data-ib-prev aria-label="Föregående steg">← <span>${prev.label}</span></button>`:'<small>Fiktivt exempel</small>'}
-        <button class="ib-primary" data-ib-next>${next?`${next.label} →`:'Till startsidan'}</button>
+        <button class="ib-primary" data-ib-next>${next?`${next.label} →`:'Till riktlinjerna'}</button>
       </footer>`;
     step.render(q('#ib-lesson'));
     sheet.scrollTop=0;
@@ -63,6 +63,7 @@
     if(!modules.length)return false;
     const [m,i]=find(id);
     if(!book.open)book.showModal();
+    document.title='Så fungerar ÖUP · Läroböcker · Bankrätt';
     show(m,i);
     return true;
   }
@@ -73,6 +74,7 @@
   }
   trigger.onclick=()=>{returnHash=location.hash;location.hash=last||route(modules[0],0)};
   q('#ib-close').onclick=close;
+  book.addEventListener('close',()=>{if(!book.open)document.title=documentTitle});
   book.addEventListener('cancel',e=>{e.preventDefault();close()});
   book.addEventListener('keydown',e=>e.stopPropagation());
   window.addEventListener('hashchange',()=>{
@@ -95,7 +97,7 @@
     open,
     add(m){
       if(!modules.length){
-        document.querySelector('.oup-home').prepend(menu);
+        document.querySelector('.mast-actions').append(menu);
         document.body.append(book);
       }
       modules.push(m);

@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-19. Bankrätt öppnar EBA:s riktlinjer om ÖUP direkt med en kompakt dokumentrubrik och länkar tillbaka till portalen. Läroboken har en direktlänk till bokförteckningen. Äldre adresser, lokalt sparade uppgifter och offlinekopian fungerar som tidigare.
+
 - De 20 undervisningsavsnitten i ÖUP-boken börjar med en förklaring, bakgrund och syfte. Åbanken och räkneexemplen kommer därefter i både läsaren och offlinekopian.
 
 ### Tillagt

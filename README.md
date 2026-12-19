@@ -1,10 +1,10 @@
-# ÖUP-läsaren
+# Bankrätt · EBA:s riktlinjer om ÖUP
 
-Jämför EBA:s SREP-riktlinjer EBA/GL/2026/06 på svenska och engelska.
+Jämför [EBA:s riktlinjer om ÖUP](https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06) på svenska och engelska. [Bankrätt](https://intenze1337.github.io/Bankratt/) länkar direkt till riktlinjerna och lärobokens avsnitt. Den äldre rotadressen, punktlänkarna och de lokala lagringsnycklarna används fortfarande.
 
 ## Lärobok om ÖUP
 
-[Delmodul 1 – Så fungerar ÖUP](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-start) öppnas från sidomenyn. Övningsbankerna och deras belopp är fiktiva. Historiska exempel har egna källor. Svar och reglage finns bara i minnet och ingår inte i länkar eller anteckningar. Hänvisningar mellan svenska och engelska punkter följer läsarens befintliga mappning.
+[Delmodul 1 – Så fungerar ÖUP](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-start) öppnas från [Läroböcker](https://intenze1337.github.io/Bankratt/#book-oup) eller från riktlinjernas rubrikrad. Övningsbankerna och deras belopp är fiktiva. Historiska exempel har egna källor. Svar och reglage finns bara i minnet och ingår inte i länkar eller anteckningar. Hänvisningar mellan svenska och engelska punkter följer läsarens befintliga mappning.
 
 Börja i [ÖUP:s möjliga utfall](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-utfall) för att skilja mellan bindande krav och vägledning i den riskbaserade beräkningen och för bruttosoliditet. De 20 undervisningsavsnitten börjar med en introduktion, bakgrund och syfte. Därefter följer tillämpningen. I fördjupningarna ligger den allmänna introduktionen i `lead` och fallet i `scenario`. Avsnitt 21 är ett kunskapstest med tio frågor.
 

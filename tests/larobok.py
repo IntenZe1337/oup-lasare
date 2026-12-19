@@ -1,6 +1,6 @@
 """Kör med Playwright för Python och Chromium. CHROME kan ange egen binär."""
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.19.post2"
 
 import os
 from pathlib import Path
@@ -36,6 +36,12 @@ def run(browser, width, offline):
         ctx.set_offline(True)
     page.goto(base)
     q = page.locator
+    assert "Bankrätt" in page.title() and "ÖUP-läsaren" not in page.title()
+    assert q("h1").inner_text() == "EBA:s riktlinjer om ÖUP"
+    assert q(".brand").get_attribute("href") == "https://intenze1337.github.io/Bankratt/"
+    assert q(".top").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    page.goto(base + "#eba-gl-2026-06")
+    assert q("#eba-gl-2026-06").count() == 1
     assert q("#sv-p22").evaluate("e=>!!e.parentElement.querySelector('#en-p21')")
     if width == 390:
         q("#settings").click()
@@ -43,6 +49,7 @@ def run(browser, width, offline):
         q("#dlg-close").click()
     q("#oup-menu button").click()
     q("#oup-book[open]").wait_for()
+    assert q("#oup-book header a").get_attribute("href").endswith("/Bankratt/#book-oup")
     assert q(".ib-jump option").count() == len(keys)
     assert page.evaluate("window.oupCapital.length + window.oupSupervision.length") == 8
     for i, k in enumerate(keys):
@@ -167,6 +174,8 @@ def run(browser, width, offline):
     q("#sv-p22 [data-act=note]").click()
     q("#note-form textarea").fill("Syntetisk provtext")
     q("#note-form button").click()
+    page.reload()
+    q("#sv-p22").wait_for(state="attached")
     q("#notes").click()
     with page.expect_download() as dl:
         q("#word").click()

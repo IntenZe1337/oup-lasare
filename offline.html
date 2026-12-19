@@ -2,7 +2,7 @@
 <html lang="sv" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÖUP-läsaren | EBA/GL/2026/06</title>
+<title>EBA:s riktlinjer om ÖUP · EBA/GL/2026/06 · Bankrätt</title>
 <meta name="description" content="EBA:s nya ÖUP-riktlinjer på svenska och engelska. Sök och jämför punkt för punkt.">
 <style>:root{color-scheme:light;--bg:#f4f6f5;--paper:#fff;--ink:#172a2a;--muted:#506866;--hair:#dbe5e1;--accent:#176558;--accent2:#dceee7;--hero:#143a33;--hero-ink:#f6fbf8;--hero-muted:#b8d5cb;--gold:#e5c785;--focus:#147e6b;--shadow:0 12px 35px #0e31282a;--nav:65px;--head:138px;--reading-font:1.04rem;--measure:1320px}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121d1b;--paper:#192824;--ink:#e7f2eb;--muted:#adcbc1;--hair:#37534a;--accent:#88d5bd;--accent2:#254b40;--focus:#a9e3ca;--shadow:0 14px 40px #0008}
@@ -16,18 +16,32 @@ button:hover,.view-extra a:hover{background:var(--accent2)}button[aria-pressed=t
 .top{position:sticky;z-index:20;top:0;background:var(--paper);border-bottom:1px solid var(--hair)}
 .top-inner,.mast-inner,footer{max-width:var(--measure);margin:auto;padding-inline:clamp(16px,4vw,48px)}
 .top-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
-.brand{font-weight:730;text-decoration:none;font-size:1.03rem;color:var(--ink);display:flex;gap:10px;align-items:center;line-height:1.25}
-.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.055em;font-weight:580}
-.logo{display:grid;place-items:center;background:var(--hero);color:var(--gold);width:38px;height:38px;border-radius:10px;font:1.5rem Georgia,serif}
+.identity{flex:none}
+.brand{font-weight:800;text-decoration:none;font-size:1.42rem;color:var(--ink);display:flex;gap:7px;align-items:center;line-height:1.2;letter-spacing:-.05em}
+.brand svg{color:var(--accent)}
+.edition{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.045em;font-weight:600;text-align:right;text-decoration:none}
+.portal{display:flex;gap:4px;align-items:center}
+.portal a{font-size:.94rem;font-weight:670;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}
+.portal a:hover,.portal [aria-current]{background:var(--accent2);color:var(--accent)}
+.edition:hover{text-decoration:underline}
 .top-actions,.view-extra,.mast-actions{display:flex;gap:7px;flex-wrap:wrap}
-.masthead{color:var(--hero-ink);background:radial-gradient(ellipse at 86% 20%,#2a6456 0%,transparent 56%),var(--hero)}
-.mast-inner{padding-top:30px;padding-bottom:34px}
-.eyebrow{display:flex;flex-wrap:wrap;gap:5px 16px;color:var(--hero-muted);font-size:.875rem}
-.eyebrow span:first-child{color:var(--gold);letter-spacing:.08em;font-weight:700}
-.masthead h1{font:normal clamp(2.1rem,5.25vw,4.35rem)/1.01 Georgia,serif;letter-spacing:-.03em;margin:12px 0}
-.masthead p{color:var(--hero-muted);margin:0 0 18px;font-size:clamp(.95rem,2.1vw,1.08rem)}
-.mast-actions a{background:transparent;color:var(--hero-ink);border-color:#9bd1bd70}
-.mast-actions .primary{background:var(--gold);border-color:var(--gold);color:#182a1f;font-weight:750}
+.masthead{background:var(--paper);border-bottom:1px solid var(--hair)}
+.mast-inner{padding-block:20px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:.84rem}
+.eyebrow span:first-child{color:var(--accent);letter-spacing:.07em;font-weight:750}
+.masthead h1{font:bold clamp(1.6rem,3vw,2.25rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:7px 0}
+.masthead p{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.mast-actions{align-items:center;gap:4px 18px}
+.mast-actions a{padding:.35rem 0;border:0;background:transparent;color:var(--accent);font-weight:630;text-decoration:underline}
+@media(max-width:1060px){
+ .top-inner{padding-inline:14px}
+ .portal a{padding-inline:7px;font-size:.88rem}
+}
+@media(max-width:920px){
+ .top-inner{flex-wrap:wrap;gap:4px 10px}
+ .portal{order:1;width:100%;justify-content:space-between}
+ .portal a{padding:5px 6px}
+}
 .layout{max-width:var(--measure);margin:auto;display:flex;gap:14px;padding:14px clamp(10px,2.5vw,36px) 25px;align-items:flex-start;scroll-margin-top:var(--nav)}
 .workspace{flex:1;min-width:0;background:var(--paper);border:1px solid var(--hair);border-radius:13px}
 #sidebar{position:sticky;top:calc(var(--nav) + 10px);width:240px;flex:none;max-height:calc(100dvh - var(--nav) - 25px);overflow:auto;background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:13px;font-size:.875rem}
@@ -84,25 +98,18 @@ dialog::backdrop{background:#10291e88}.dialog-head{display:flex;align-items:cent
 @media(max-width:900px){#sidebar{position:fixed;top:var(--nav);left:7px;z-index:22;box-shadow:var(--shadow);width:min(310px,88vw)}}
 @media(max-width:620px){
 .top-inner{align-items:flex-start;gap:8px}.top-actions{justify-content:flex-end;gap:4px}.top-actions button,.view-extra button,.view-extra a{font-size:.78rem;padding:5px 7px}
-.mast-inner{padding-top:24px;padding-bottom:24px}.brand{min-width:max-content}.logo{width:32px;height:32px}
+.mast-inner{padding:14px 16px}.brand{min-width:max-content}.brand svg{width:24px;height:24px}
+.portal{display:none}.mast-actions{gap:4px 12px}.mast-actions a{font-size:.8rem}
 .row{grid-template-columns:minmax(0,1fr)}.row .cell:nth-child(2){border-left:0;border-top:1px dashed var(--hair);background:var(--bg)}.row .cell.missing{display:none}.panehead{padding:6px}.searches{grid-template-columns:minmax(0,1fr);gap:3px}.searches label{font-size:.78rem}.searches input{padding:4px 5px}.pane-label a{font-size:.73rem}.pane-label{margin-bottom:3px}#independent{display:none!important}
 }
 @media print{.top,.masthead,#sidebar,.readbar,#paneheads,.tools,footer{display:none!important}.layout{display:block}.row{display:block;break-inside:avoid;content-visibility:visible}.cell{border:none!important}}
 
-@media (max-width:620px){.readbar{padding:7px}.pane-label{line-height:1.15}.masthead h1 br{display:none}.masthead h1 br::after{content:' '}.masthead h1{max-width:550px}}
+@media (max-width:620px){.readbar{padding:7px}.pane-label{line-height:1.15}.masthead h1{font-size:1.6rem}}
 </style>
 
 <style data-oup-book>
-/* Fristående sidomeny intill inledningen, utanför läsytan. */
-.oup-home{display:grid;grid-template-columns:minmax(238px,calc((100% - 1040px)/2)) 1fr;background:var(--hero)}
-.oup-home .mast-inner{margin:0;padding-left:clamp(20px,3vw,52px)}
-#oup-menu{display:flex;align-items:flex-start;justify-content:flex-end;padding:28px 20px 20px;background:var(--bg);border-bottom:1px solid var(--hair)}
-#oup-menu button{display:flex;gap:9px;align-items:center;color:var(--accent);font-weight:650;font-size:15px;min-height:48px;white-space:nowrap}
-@media(max-width:900px){
- .oup-home{display:flex;flex-direction:column}
- #oup-menu{justify-content:flex-start;padding:10px clamp(16px,3vw,28px);order:1}
- #oup-menu button{min-height:44px}
-}
+#oup-menu button{display:flex;gap:7px;align-items:center;color:var(--accent);font-weight:650;min-height:40px;background:var(--accent2);border-color:transparent}
+#oup-menu button:hover{text-decoration:underline}
 @media print{.oup-home{display:none}}
 #oup-book{
  --font:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,serif;
@@ -125,7 +132,9 @@ html:has(#oup-book[open]){overflow:hidden}
     display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;
   }
   & header{padding:10px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
-  & #ib-title{display:flex;align-items:center;gap:11px;font:700 22px/1.12 var(--serif);color:var(--accent)}
+  & #ib-title{font:700 22px/1.12 var(--serif);color:var(--accent)}
+  & .ib-home{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  & .ib-home a{font-size:.9rem;font-weight:650}
   & #ib-close{display:flex;align-items:center;gap:8px;padding:5px 12px;background:transparent}
   & #ib-close span{font-size:23px;line-height:1;font-weight:400}
   & .ib-layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:0;flex:1}
@@ -200,7 +209,8 @@ html:has(#oup-book[open]){overflow:hidden}
 @media(max-width:660px){
   #oup-book{width:100%;height:100dvh;border:0;border-radius:0;--ib-pad:16px;
     & header{padding:8px 14px}
-    & #ib-title{font-size:19px;gap:7px}
+    & #ib-title{font-size:19px}
+    & .ib-home{display:grid;gap:3px}
     & #ib-close{font-size:14px;padding:4px 9px}
     & #ib-sheet{scrollbar-gutter:auto}
     & .ib-scene{padding:15px}
@@ -328,7 +338,7 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
  .matchbar :is(select,button){padding:3px;max-width:50%}
 }
 @media(max-width:620px){
- .top-inner{padding:7px}.brand{font-size:.91rem;gap:4px}.brand small{font-size:.65rem}
+ .top-inner{padding:7px;flex-wrap:nowrap}.brand{font-size:1.04rem;gap:4px}.edition{font-size:.65rem}
  .top-actions button,.view-extra :is(button,a){font-size:.73rem;padding:4px}
  .view-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px}
  .view-extra a{text-align:center}.view-extra :is(a,button){white-space:normal;overflow-wrap:anywhere;line-height:1.2}
@@ -346,11 +356,20 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
 }
 @media(max-height:650px){.top{position:static}#dock{position:static}.results{max-height:50dvh}}
 </style></head>
-<body>
+<body id="eba-gl-2026-06">
 <a class="skip" href="#reading">Till läsningen</a>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="#" title="ÖUP-läsarens startsida"><span class="logo" aria-hidden="true">Ö</span><span>ÖUP-läsaren<small>EBA/GL/2026/06</small></span></a>
+    <div class="identity">
+      <a class="brand" href="https://intenze1337.github.io/Bankratt/" target="_top"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M5 3h16c14 0 17 11 9 16 11 5 7 18-7 18H5V3Zm9 7v7h7c6 0 6-7 0-7Zm0 13v7h9c6 0 6-7 0-7Z"/><path fill="#59b9a2" d="M5 37V22h9v8Z"/></svg>Bankrätt</a>
+      <a class="edition" href="#eba-gl-2026-06" title="Till riktlinjernas början">EBA/GL/2026/06</a>
+    </div>
+    <nav class="portal" aria-label="Huvudmeny">
+      <a href="https://intenze1337.github.io/Bankratt/#rattskallor" target="_top" aria-current="location">Rättskällor</a>
+      <a href="https://intenze1337.github.io/Bankratt/#amnesomraden" target="_top">Ämnesområden</a>
+      <a href="https://intenze1337.github.io/Bankratt/#larobocker" target="_top">Läroböcker</a>
+      <a href="https://intenze1337.github.io/Bankratt/#faq-oup" target="_top">FAQ</a>
+    </nav>
     <div class="top-actions">
       <button id="contents" type="button" aria-expanded="false" aria-controls="sidebar">Innehåll</button>
       <button id="notes" type="button">Fästa &amp; anteckningar</button>
@@ -362,9 +381,9 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
 <section class="masthead">
   <div class="mast-inner">
     <div class="eyebrow"><span>EBA/GL/2026/06</span><span>Huvudsaklig tillämpning från 1 januari 2027</span></div>
-    <h1>Översyns- och<br> utvärderingsprocessen</h1>
-    <p>EBA:s nya ÖUP-riktlinjer på svenska och engelska, punkt för punkt.</p>
-    <div class="mast-actions"><a class="start primary" href="#sv-t1">Börja läsa</a><a href="#sv-p22">Tillsynsåtgärder</a><a href="#sv-p448">Kommunicera ÖUP-resultatet</a></div>
+    <h1>EBA:s riktlinjer om ÖUP</h1>
+    <p>Översyns- och utvärderingsprocessen på svenska och engelska, punkt för punkt.</p>
+    <div class="mast-actions"><a href="#sv-t1">Första avsnittet</a><a href="#sv-p22">Tillsynsåtgärder</a><a href="#sv-p448">Kommunicera ÖUP-resultatet</a></div>
   </div>
 </section>
 </div>
@@ -391,7 +410,7 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
     <div id="text" aria-label="Riktlinjernas text"></div>
   </div>
 </main>
-<footer><span>Byggversion: 2026-12-19 23:18:19 · ÖUP-läsaren · EBA/GL/2026/06</span><a href="#">Till startsidan</a></footer>
+<footer><span>Byggversion: 2026-12-19 23:32:21 · Bankrätt · EBA/GL/2026/06</span><a href="#eba-gl-2026-06">Till riktlinjernas början</a></footer>
 <dialog id="dialog"><div class="dialog-head"><h2 id="dlg-title"></h2><button id="dlg-close" type="button">Stäng</button></div><div id="dlg-body"></div></dialog>
 <div id="preview" hidden role="region" aria-label="Förhandsvisning"></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
@@ -2065,7 +2084,7 @@ function shareView(){
 }
 function openAddress(){
  const hash=location.hash;
- if(!hash){if(sideKey)closeSide();window.scrollTo(0,0);return}
+ if(!hash||hash==='#eba-gl-2026-06'){if(sideKey)closeSide();window.scrollTo(0,0);return}
  if(!/^#(?:sv|en)-/.test(hash))return;
  const [main,right]=hash.slice(1).split('~'),[key,day]=main.split('@');
  if(day&&day!==edition || !route(...parts(key))[0] || right&&!route(...parts(right))[0]){
@@ -2161,17 +2180,17 @@ function openArticle(id){
 </script><script data-oup-book>
 (function(){
   'use strict';
-  const base='larobok-oup', modules=[];
+  const base='larobok-oup', modules=[], documentTitle=document.title;
   const bookIcon=`<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/><path d="M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>`;
   const menu=document.createElement('nav');
   menu.id='oup-menu';
-  menu.setAttribute('aria-label','Sidomeny');
+  menu.setAttribute('aria-label','Fördjupning');
   menu.innerHTML=`<button type="button" aria-haspopup="dialog" aria-controls="oup-book">${bookIcon}Lärobok om ÖUP</button>`;
   const trigger=menu.firstElementChild;
   const book=document.createElement('dialog');
   book.id='oup-book';
   book.setAttribute('aria-labelledby','ib-title');
-  book.innerHTML=`<header><div id="ib-title">${bookIcon}Lärobok om ÖUP</div>
+  book.innerHTML=`<header><div class="ib-home"><a href="https://intenze1337.github.io/Bankratt/#book-oup" target="_top">← Läroböcker</a><div id="ib-title">Så fungerar ÖUP</div></div>
     <button type="button" id="ib-close">Stäng <span aria-hidden="true">×</span></button></header>
     <div class="ib-layout">
       <nav aria-label="Lärobokens innehåll"></nav>
@@ -2206,7 +2225,7 @@ function openArticle(id){
       ${m.sources(step)}
       <footer>
         ${prev?`<button data-ib-prev aria-label="Föregående steg">← <span>${prev.label}</span></button>`:'<small>Fiktivt exempel</small>'}
-        <button class="ib-primary" data-ib-next>${next?`${next.label} →`:'Till startsidan'}</button>
+        <button class="ib-primary" data-ib-next>${next?`${next.label} →`:'Till riktlinjerna'}</button>
       </footer>`;
     step.render(q('#ib-lesson'));
     sheet.scrollTop=0;
@@ -2224,6 +2243,7 @@ function openArticle(id){
     if(!modules.length)return false;
     const [m,i]=find(id);
     if(!book.open)book.showModal();
+    document.title='Så fungerar ÖUP · Läroböcker · Bankrätt';
     show(m,i);
     return true;
   }
@@ -2234,6 +2254,7 @@ function openArticle(id){
   }
   trigger.onclick=()=>{returnHash=location.hash;location.hash=last||route(modules[0],0)};
   q('#ib-close').onclick=close;
+  book.addEventListener('close',()=>{if(!book.open)document.title=documentTitle});
   book.addEventListener('cancel',e=>{e.preventDefault();close()});
   book.addEventListener('keydown',e=>e.stopPropagation());
   window.addEventListener('hashchange',()=>{
@@ -2256,7 +2277,7 @@ function openArticle(id){
     open,
     add(m){
       if(!modules.length){
-        document.querySelector('.oup-home').prepend(menu);
+        document.querySelector('.mast-actions').append(menu);
         document.body.append(book);
       }
       modules.push(m);

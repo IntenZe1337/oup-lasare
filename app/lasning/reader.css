@@ -38,7 +38,7 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
  .matchbar :is(select,button){padding:3px;max-width:50%}
 }
 @media(max-width:620px){
- .top-inner{padding:7px}.brand{font-size:.91rem;gap:4px}.brand small{font-size:.65rem}
+ .top-inner{padding:7px;flex-wrap:nowrap}.brand{font-size:1.04rem;gap:4px}.edition{font-size:.65rem}
  .top-actions button,.view-extra :is(button,a){font-size:.73rem;padding:4px}
  .view-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px}
  .view-extra a{text-align:center}.view-extra :is(a,button){white-space:normal;overflow-wrap:anywhere;line-height:1.2}
