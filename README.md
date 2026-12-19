@@ -6,7 +6,7 @@ Jämför EBA:s SREP-riktlinjer EBA/GL/2026/06 på svenska och engelska.
 
 [Delmodul 1 – Så fungerar ÖUP](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-start) öppnas från sidomenyn. Övningsbankerna och deras belopp är fiktiva. Historiska exempel har egna källor. Svar och reglage finns bara i minnet och ingår inte i länkar eller anteckningar. Hänvisningar mellan svenska och engelska punkter följer läsarens befintliga mappning.
 
-Börja i [ÖUP:s möjliga utfall](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-utfall) för att skilja mellan bindande krav och vägledning i den riskbaserade beräkningen och för bruttosoliditet. Bokens 21 avsnitt omfattar åtta fördjupningar med historisk bakgrund, syfte, fall, återkoppling och återkallning. Kunskapstestet har tio frågor.
+Börja i [ÖUP:s möjliga utfall](https://intenze1337.github.io/oup-lasare/#larobok-oup-1-utfall) för att skilja mellan bindande krav och vägledning i den riskbaserade beräkningen och för bruttosoliditet. De 20 undervisningsavsnitten börjar med en introduktion, bakgrund och syfte. Därefter följer tillämpningen. I fördjupningarna ligger den allmänna introduktionen i `lead` och fallet i `scenario`. Avsnitt 21 är ett kunskapstest med tio frågor.
 
 [Kapitaltäckningsboken](https://intenze1337.github.io/Bankratt/larobok.html#kapital/uppbyggnad) använder samma Åbank. Grundfallet räknar med 14 miljarder kronor i kärnprimärkapital, ett riskvägt belopp på 100 och ett exponeringsmått på 400. Vi antar 1,5 procentenheter i riskbaserad vägledning för att visa gränsen vid 15 procent. Det är inget standardsteg i FI:s tabell 1 från 2023. I fördjupningen tillkommer separata antaganden om 0,25 procentenheter i P2R-LR och 0,5 i P2G-LR.
 

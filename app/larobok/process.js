@@ -9,6 +9,15 @@
   const loss=()=>s.share*s.rate/100;
   const ratio=()=>Number((14-loss()).toFixed(4));
   const intro=t=>`<p class="ib-lead">${t}</p>`;
+  function backgroundSection(lead,title,history,purpose) {
+    return `<section class="ob-background">
+      ${intro(lead)}
+      <div class="ib-kicker">Bakgrund</div><h3>${title}</h3>
+      ${history.map(p=>'<p>'+p+'</p>').join('')}
+      <div class="ib-note ob-purpose"><div class="ib-kicker">Syfte</div>${purpose}</div>
+    </section>`;
+  }
+  const example=t=>`<section class="ob-case"><div class="ib-kicker">Fallet Åbanken</div><p>${t}</p></section>`;
   const note=t=>`<div class="ib-note">${t}</div>`;
   const more=(label,t)=>`<details><summary>${label}</summary>${t}</details>`;
   const goto=(key,t)=>`<button class="ib-text" data-ib-to="larobok-oup-1-${key}">${t}</button>`;
@@ -65,15 +74,18 @@
   const svg=(w,h,label,art)=>`<svg class="ob-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" fill="currentColor" font-size="14">${art}</svg>`;
   const icon=d=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
   function purpose(root){
-    root.innerHTML=intro('Kapitalkrav ska göra det möjligt för en bank att bära förluster och ändå sköta betalningar och låna ut pengar. Genom översyns- och utvärderingsprocessen (ÖUP) prövar Finansinspektionen (FI) om bankens resurser och sätt att hantera risker räcker för just den banken.')+
-      `<p><b>Följ Åbanken i två böcker.</b> Här undersöker du varför FI kan behöva agera och vad ett besked betyder. I <a href="${overviewURL}" target="_blank" rel="noopener">kapitaltäckningsboken</a> räknar du på samma fiktiva bank. Börja med att skilja mellan ett bindande krav och den marginal FI anser att banken bör ha.</p>`+
-      '<h3>Varför är det en fråga för samhället?</h3>'+
-      '<p>Tänk dig en bank som har lånat ut mycket till fastighetsbolag i en och samma stad. En stor arbetsgivare flyttar. Lokaler blir tomma och flera fastighetsbolag får samtidigt svårt att betala sina lån. Vilka berörs om banken får stora förluster?</p>'+
+    root.innerHTML=backgroundSection(
+      'En bank håller ihop människors betalningar och företagens tillgång till lån. Om banken får problem kan även den som aldrig har varit kund drabbas. Den risken för spridning förklarar varför samhället har ett intresse av hur enskilda banker sköts.',
+      'Varför behövs tillsyn utöver gemensamma regler?',
+      ['De internationella reglerna om hur mycket kapital banker ska ha gav länderna en gemensam utgångspunkt. Men en gemensam gräns säger lite om hur en enskild bank upptäcker risker eller klarar en nedgång. I Basel II från 2004 fick den individuella granskningen en egen plats. I Sverige gör Finansinspektionen (FI) den genom översyns- och utvärderingsprocessen (ÖUP).'],
+      'FI ska upptäcka sårbarheter medan banken ännu kan rätta dem. Det skyddar möjligheten att betala, spara och låna även när ekonomin försämras.'
+    )+
+      '<h3>Hur skyddas betalningar och lån?</h3>'+
+      '<p>Om en bank tar stora risker kan vinsten tillfalla ägarna medan en del av kostnaderna vid en kris drabbar andra. Kapitalkraven anger hur mycket kapital banken minst måste ha och vilken typ av kapital som får räknas med. I översynen granskar FI också hur banken styr sina risker och om den kan betala i tid.</p>'+
+      example('I den här boken följer vi den fiktiva Åbanken. Den har lånat ut mycket till fastighetsbolag i en och samma stad. En stor arbetsgivare flyttar, lokaler blir tomma och flera fastighetsbolag får samtidigt svårt att betala sina lån. Vilka berörs om banken får stora förluster?')+
       scene('Följ förlusten genom ekonomin',tabs('impact')+panel)+
-      '<h3>Varför behövs både regler och tillsyn?</h3>'+
-      '<p>Ett mål med reglerna är <b>finansiell stabilitet</b>. Hushåll och företag ska kunna betala, spara och låna även när ekonomin försämras.</p><p>Om en bank tar stora risker kan vinsten tillfalla ägarna medan en del av kostnaderna vid en kris drabbar andra. Det ger samhället skäl att kräva en viss motståndskraft hos alla banker.</p><p><b>Kapitalkraven</b> anger hur mycket kapital banken minst måste ha och vilken typ av kapital som får räknas med. Det ger ett skydd redan innan någon vet vilka lån som kommer att orsaka förluster.</p>'+
-      '<p><b>ÖUP</b> är FI:s löpande bedömning av bankens förmåga att klara sina risker, nu och framöver. FI kan till exempel upptäcka att många lån är beroende av samma arbetsgivare, trots att banken uppfyller minimikraven. Då behöver FI undersöka hur banken styr utlåningen och om den har tillräckligt kapital och kan betala sina skulder i tid.</p>'+
-      note('Målet är att upptäcka problem medan det fortfarande går att göra något åt dem. Om styrelsen inte känner till beroendet kan bättre rapportering behövas. Om banken underskattar möjliga förluster behöver FI också pröva om kapitalet räcker.')+
+      note('Om styrelsen saknar uppgifter om beroendet kan bättre rapportering behövas. Om banken underskattar möjliga förluster behöver FI också pröva om kapitalet räcker.')+
+      `<p>I <a href="${overviewURL}" target="_blank" rel="noopener">kapitaltäckningsboken</a> räknar du på samma bank. Här undersöker du varför FI kan behöva agera och vad ett besked betyder.</p>`+
       more('Vad betyder SREP och vilka riktlinjer används?', '<p>SREP står för <i>Supervisory Review and Evaluation Process</i>. På svenska används ÖUP. Här följer vi en svensk bank. Modulen utgår från Europeiska bankmyndighetens (EBA) riktlinjer EBA/GL/2026/06, som i huvudsak börjar tillämpas den 1 januari 2027.</p>');
     choices(root,'impact',['Banken','Kunderna','Andra banker'],()=>{
       const [title,copy]=[
@@ -85,8 +97,13 @@
     });
   }
   function balance(root){
-    root.innerHTML=intro('I den förenklade balansräkningen har Åbanken 100 miljarder kronor i lån, 86 miljarder i skulder och 14 miljarder i eget kapital. Här isolerar vi en kreditförlust. Senare gör vi en separat övning om betalningar. Vad händer om lånen förlorar i värde?')+
-      '<p><b>Eget kapital</b> är skillnaden mellan värdet på tillgångarna och skulderna. Det kan komma från pengar som ägarna har satt in eller vinster som banken har behållit.</p>'+
+    root.innerHTML=backgroundSection(
+      'Det egna kapitalet är skillnaden mellan vad bankens tillgångar är värda och vad banken är skyldig andra. Det byggs bland annat upp av pengar som ägarna satt in och vinster som fått stå kvar.',
+      'Varför ägarna får bära den första förlusten',
+      ['En kreditförlust gör att värdet på bankens fordringar sjunker. Spararna har fortfarande rätt till sina pengar. Det är därför skillnaden mellan tillgångar och skulder som minskar först. Erfarenheterna från finanskrisen 2007–2009 gjorde frågan om vilket kapital som verkligen kan bära förluster särskilt viktig.'],
+      'En marginal av eget kapital gör det möjligt att bära en förlust och ändå stå för skulderna till andra.'
+    )+
+      example('I den förenklade balansräkningen har Åbanken 100 miljarder kronor i lån, 86 miljarder i skulder och 14 miljarder i eget kapital. Här isolerar vi en kreditförlust. Senare gör vi en separat övning om betalningar. Vad händer om lånen förlorar i värde?')+
       scene('Förenklad balansräkning · miljarder kronor',
         '<p>Ändra förlusten. Lägg märke till vilken post som ligger kvar på 86.</p>'+
         range('writedown','Kreditförlust',0,16,1)+
@@ -112,8 +129,12 @@
     });
   }
   function historyLesson(root){
-    root.innerHTML=intro('Kapitalkrav fanns i enskilda länder innan det fanns gemensamma internationella regler. När banker arbetade över gränserna blev skillnaderna mellan ländernas krav ett gemensamt problem.')+
-      '<p>Efter oron på valuta- och bankmarknaderna och den tyska banken Herstatts fall 1974 bildade centralbankscheferna i G10-länderna Baselkommittén för att förbättra samarbetet om banktillsyn.</p>'+
+    root.innerHTML=backgroundSection(
+      'Banker lånar av varandra och verkar i flera länder. Problem i ett land kan därför få följder i ett annat. När tillsynen stannade vid nationsgränsen blev det svårt att få en samlad bild av riskerna.',
+      'Varför länderna började samarbeta',
+      ['Efter oron på valuta- och bankmarknaderna och den tyska banken Herstatts fall 1974 bildade centralbankscheferna i G10-länderna Baselkommittén. Ett tidigt problem var att avgöra vem som skulle granska en bank med verksamhet i flera länder.'],
+      'Samarbetet skulle minska luckorna i tillsynen. Gemensamma mått skulle också göra det lättare att jämföra hur väl banker kunde bära förluster.'
+    )+
       scene('Från gemensam miniminivå till två parallella krav',`<ol class="ob-history">
         <li><b>1988 · Basel I</b><p>Skuldkrisen i Latinamerika på 1980-talet väckte oro för att stora banker hade för lite kapital i förhållande till riskerna. Ett gemensamt minimikrav skulle stärka stabiliteten och minska konkurrensskillnaderna. Målet var 8 procent av de riskvägda tillgångarna, där mer riskfyllda tillgångar väger tyngre.</p></li>
         <li><b>2004 · Basel II</b><p>Bankernas verksamhet hade blivit mer komplex. De tidigare reglerna gjorde för liten skillnad mellan lån med olika risk. Dessutom kan två banker med liknande lån skilja sig åt i hur väl de upptäcker och hanterar risker. Basel II utvecklade riskberäkningen och gav tillsynsmyndighetens egen prövning en tydlig plats. I artikel 124 i EU:s kreditinstitutsdirektiv från 2006 fick tillsynsmyndigheten i uppgift att granska bankens styrning, risker och kapital.</p></li>
@@ -133,7 +154,13 @@
     });
   }
   function opening(root){
-    root.innerHTML=intro('Två banker har samma totala kapitalrelation. Det betyder att de har lika mycket kapital i förhållande till sina riskvägda tillgångar. Ändå kan samma lågkonjunktur slå mycket hårdare mot den ena. Varför?')+
+    root.innerHTML=backgroundSection(
+      'En kapitalrelation jämför bankens kapital med ett belopp som tar hänsyn till riskerna i verksamheten. Måttet gör det lättare att jämföra banker av olika storlek. Men det kan dölja hur nära låntagarnas inkomster hänger ihop.',
+      'När många kunder är sårbara för samma sak',
+      ['Den svenska fastighetskrisen i början av 1990-talet visade hur kreditförluster kunde uppstå samtidigt på många håll. Om en stor del av utlåningen är beroende av samma marknad har banken en koncentrationsrisk. Den blir tydligare först när man ser vilka intäkter som ska betala lånen.'],
+      'En jämförelse mellan banker ska visa vilka gemensamma beroenden som kan göra den ena känsligare för en nedgång.'
+    )+
+      example('Två banker har samma totala kapitalrelation. Det betyder att de har lika mycket kapital i förhållande till sina riskvägda tillgångar. Ändå kan samma lågkonjunktur slå mycket hårdare mot den ena. Varför?')+
       '<p>Växla mellan bankerna. Jämför först hur stor del av lånen som är beroende av hyresintäkter. Välj sedan <b>Båda i lågkonjunktur</b> för att se hur stor förlusten blir i respektive bank.</p>'+
       scene('Två fiktiva banker · 100 miljarder i lån per bank',tabs('view')+'<div id="ob-bank" class="ib-opening" role="status"></div>')+
       '<p>När många lån kan drabbas av samma händelse talar man om <b>koncentrationsrisk</b>. Företagen kan ha olika namn, olika ägare och olika adresser. Ändå är de beroende av samma hyresmarknad.</p>'+
@@ -152,7 +179,13 @@
     });
   }
   function roles(root){
-    root.innerHTML=intro('Åbanken vill öka utlåningen till fastighetsbolag. Ledningen räknar med stabila hyror. Vem ska undersöka vad som händer om lokaler i stället blir stående tomma?')+
+    root.innerHTML=backgroundSection(
+      'Banken känner sina kunder och ser de egna besluten på nära håll. En tillsynsmyndighet kan jämföra flera banker och upptäcka antaganden som många har tagit för givna. De två perspektiven fyller olika funktioner.',
+      'Varför banken måste göra en egen bedömning',
+      ['I Basel II fick bankens egen bedömning av sitt kapitalbehov och myndighetens granskning var sin uppgift. I Sverige granskar Finansinspektionen (FI) bankens bedömning. Europeiska bankmyndigheten (EBA) ger vägledning för att tillsynsmyndigheternas arbete ska bli jämförbart i EU.'],
+      'Banken ska ta ansvar för sina risker och kunna förklara sina antaganden. Tillsynen ska pröva om de håller.'
+    )+
+      example('Åbanken vill öka utlåningen till fastighetsbolag. Ledningen räknar med stabila hyror. Vem ska undersöka vad som händer om lokaler i stället blir stående tomma?')+
       scene('Samma fråga · olika ansvar',tabs('role')+panel)+
       `<p>Bankens interna kapital- och likviditetsutvärdering förkortas <strong>IKLU</strong>. Du möter också de engelska förkortningarna <b>ICAAP</b> för kapital och <b>ILAAP</b> för likviditet.</p>`+
       note('ÖUP pågår löpande. En ny risk kan behöva hanteras direkt, även om FI nyligen har kommunicerat sin samlade bedömning.')+
@@ -164,7 +197,13 @@
     ][s.role]));
   }
   function parts(root){
-    root.innerHTML=intro('När fler lokaler står tomma kan Åbanken både förlora ränteintäkter och få svårare att låna upp pengar. Utforska hur samma händelse berör de fyra delarna av ÖUP.')+
+    root.innerHTML=backgroundSection(
+      'För att en bank ska klara sig över tid behöver den tjäna pengar, fatta genomtänkta beslut, tåla förluster och kunna betala i tid. Problem med någon av de förmågorna kan snabbt försvaga de andra.',
+      'Varför granskningen omfattar fyra delar',
+      ['Finanskrisen 2007–2009 visade hur snabbt banker kunde få svårt att finansiera sig när förtroendet för dem föll. I dagens översyn granskas därför flera sidor av verksamheten tillsammans. De fyra delarna är affärsmodell, styrning och kontroll, kapitaltäckning samt likviditet och finansiering.'],
+      'Genom att följa en risk genom hela banken går det att skilja orsaken till ett problem från dess följder.'
+    )+
+      example('När fler lokaler står tomma kan Åbanken både förlora ränteintäkter och få svårare att låna upp pengar. Utforska hur samma händelse berör de fyra delarna av ÖUP.')+
       scene('Välj en del av bedömningen',tabs('part',true)+panel)+
       note('Kreditrisk är en risk som kan leda till förluster. Kapitaltäckning handlar om bankens förmåga att bära dessa förluster. Det är två olika bedömningar.');
     const data=[
@@ -178,7 +217,13 @@
     });
   }
   function evidence(root){
-    root.innerHTML=intro('Åbanken uppger att 30 % av lånen går till fastighetsbolag. FI:s genomgång visar att 50 % av lånen är beroende av hyror. Vilken siffra beskriver risken?')+
+    root.innerHTML=backgroundSection(
+      'En rapport är ett urval av verkligheten. Den som sammanställer den måste bestämma vilka uppgifter som hör ihop och vilka som ska räknas med. Två korrekta rapporter kan därför ge olika svar.',
+      'Från uppgift till belagd risk',
+      ['Efter finanskrisen uppmärksammades hur svårt stora banker hade att snabbt föra samman information från olika delar av verksamheten. En avvikelse mellan rapporter är en signal att undersöka. Först när man har jämfört definitioner och kontrollerat vilka uppgifter som ligger bakom går det att bedöma vad avvikelsen betyder.'],
+      'Tillsynen behöver ett underlag som visar vad banken faktiskt är utsatt för och vad som ännu är osäkert.'
+    )+
+      example('Åbanken uppger att 30 % av lånen går till fastighetsbolag. FI:s genomgång visar att 50 % av lånen är beroende av hyror. Vilken siffra beskriver risken?')+
       scene('Åbanken · följ upp skillnaden',tabs('evidence')+panel)+
       '<div id="ib-fact"></div>';
     choices(root,'evidence',['1. Rapport','2. Lånelista','3. Avstämning'],()=>{
@@ -206,7 +251,13 @@
   }
   const reset='<button data-reset>Återställ reglagen</button>';
   function capital(root){
-    root.innerHTML=intro('Anta att en nedgång på hyresmarknaden leder till kreditförluster. Hur långt räcker bankens kapital? Ändra andelen lån som beror på hyror och hur mycket av dessa lån banken förlorar.')+
+    root.innerHTML=backgroundSection(
+      'Bankens senaste bokslut berättar vad som redan har hänt. För att hinna förbereda sig inför en nedgång behöver banken också bedöma hur stora förluster som kan uppstå framöver.',
+      'Varför tillsynen använder stresstester',
+      ['Ett stresstest visar vad som skulle hända under vissa antaganden om ekonomin. I de europeiska stresstesterna har fokus med tiden flyttats från en gemensam gräns för godkänt till hur känslig varje bank är. Både andelen lån som berörs och förlusten på dessa lån påverkar resultatet.'],
+      'Stresstestet hjälper banken att bedöma hur mycket kapital som skulle återstå och om den behöver stärka sin beredskap.'
+    )+
+      example('Anta att en nedgång på hyresmarknaden leder till kreditförluster. Hur långt räcker bankens kapital? Ändra andelen lån som beror på hyror och hur mycket av dessa lån banken förlorar.')+
       scene('Stresstest · fiktivt och förenklat',
         rows([['Utlåning','100 mdkr'],['Kapital före förlust','14 mdkr'],['Riskvägt belopp','100 mdkr']])+
         range('share','Andel hyresberoende lån',10,80,5)+range('rate','Förlust på dessa lån',0,8,1)+reset+panel)+
@@ -234,7 +285,13 @@
       return `<rect x="14" y="${y}" width="78" height="${h-1}" fill="${i===3?'none':'var(--ib-cool)'}" opacity="${[1,.76,.53,1][i]}" stroke="var(--ib-cool)" stroke-dasharray="${i===3?'4 3':'none'}"/>
       <path d="M92 ${y}h12" stroke="currentColor"/><text x="109" y="${y+4}" font-weight="650">${pct(end)}</text>`;
     }).join('');
-    root.innerHTML=intro('Åbanken har 14 % före stress. Det räcker till de bindande riskbaserade kraven inklusive buffertar men ligger en procentenhet under nivån med vägledning. Det spelar roll vilken nivå den passerar när kapitalet minskar. Välj ett lager för att se varför.')+
+    root.innerHTML=backgroundSection(
+      'Kapitalet i en bank behöver fylla flera uppgifter. En del ska täcka risker som banken redan tar. En extra marginal ska göra det möjligt att hantera en nedgång. Skillnaden spelar roll för vad som händer om kapitalet minskar.',
+      'Varför ett besked från FI kan ha olika verkan',
+      ['EU:s bankpaket från 2019 förtydligade gränsen mellan ett bindande särskilt krav och tillsynens vägledning om en lämplig kapitalnivå. I Sverige ersatte vägledningen den tidigare kapitalplaneringsbufferten. Lagstadgade buffertar har egna regler om vad som händer när de tas i anspråk.'],
+      'Genom att hålla isär nivåerna kan man avgöra om banken behöver se över sin planering, begränsa utdelningar eller hantera ett krav som den inte längre uppfyller.'
+    )+
+      example('Åbanken har 14 % före stress. Det räcker till de bindande riskbaserade kraven inklusive buffertar men ligger en procentenhet under nivån med vägledning. Det spelar roll vilken nivå den passerar när kapitalet minskar. Välj ett lager för att se varför.')+
       scene('Riskbaserade kapitalnivåer · räkneexempel',
       `<div class="ib-twin">${svg(328,238,'Nivåer på 8, 10, 13,5 och 15 procent. Stressutfall '+pct(r),art+
         `<rect x="220" y="${212-r*12}" width="78" height="${r*12}" fill="var(--ib-warm)" rx="2"/>
@@ -250,7 +307,13 @@
     });
   }
   function liquidity(root){
-    root.innerHTML=intro('Nu är det måndag. En stor insättare vill ta ut pengar i dag. Banken får tillbaka ett lån på fyra miljarder på tisdag. Kan banken betala i tid?')+
+    root.innerHTML=backgroundSection(
+      'Utlåning kan ge banken inkomster i många år. Den som satt in pengar kan däremot ha rätt att få ut dem med kort varsel. Skillnaden i tid gör att en bank kan äga mer än den är skyldig och ändå få svårt att betala.',
+      'Varför förfallodagen spelar roll',
+      ['Under finanskrisen 2008 fick även svenska banker svårt att förnya delar av sin kortfristiga upplåning. Då blev det avgörande vilka tillgångar som snabbt gick att omvandla till pengar. Den förmågan att klara betalningarna när de förfaller kallas likviditet.'],
+      'Likviditetsbedömningen ska visa om pengarna finns tillgängliga i tid, även när banken får svårt att låna nytt.'
+    )+
+      example('Nu är det måndag. En stor insättare vill ta ut pengar i dag. Banken får tillbaka ett lån på fyra miljarder på tisdag. Kan banken betala i tid?')+
       scene('Samma bank · ett separat likviditetsscenario',
         range('cash','Tillgängligt måndag morgon',2,12,1)+range('withdraw','Uttag på måndagen',1,12,1)+reset+panel)+
       note('Kapital beskriver förmågan att bära förluster. Likviditet beskriver förmågan att betala när skulder förfaller. En bank kan ha gott om kapital och ändå behöva låna pengar före dagens slut.')+
@@ -268,7 +331,13 @@
   }
 
   function rating(root){
-    root.innerHTML=intro('Anta att hälften av utlåningen är beroende av hyror. I två versioner av fallet är lånen identiska. Det som skiljer dem åt är hur banken styr risken.')+
+    root.innerHTML=backgroundSection(
+      'En bank kan ha starka finanser men en svag förmåga att upptäcka nya risker. Andra banker kan ha identifierat riskerna men sakna tillräckliga marginaler. En samlad bedömning behöver väga in både nuläget och förmågan att hantera en försämring.',
+      'Vad ett samlat betyg ska förmedla',
+      ['Den individuella tillsynsprövning som fick en egen plats i Basel II kräver ett omdöme om banken som helhet. Bedömningen väger samman hur verksamheten fungerar, hur banken styr riskerna och vilka resurser den har. Allvarliga svagheter kan väga tyngre än flera goda delresultat.'],
+      'Betyget ska sammanfatta bankens förutsättningar att fortsätta sin verksamhet och hjälpa tillsynen att prioritera rätt frågor.'
+    )+
+      example('Anta att hälften av utlåningen är beroende av hyror. I två versioner av fallet är lånen identiska. Det som skiljer dem åt är hur banken styr risken.')+
       scene('Pröva betydelsen av styrning',tabs('control')+panel)+
       `<h3>Tre olika nivåer av betyg</h3>
       <p><b>Riskbetyget</b> visar exempelvis hur sannolikt det är att kreditrisken får stor påverkan på banken, med hänsyn till riskhanteringen. <b>Delbetyget</b> för kapitaltäckning väger också in vilka resurser som finns för att bära riskerna.</p>
@@ -283,7 +352,13 @@
     });
   }
   function measures(root){
-    root.innerHTML=intro('FI har nu kontrollerat att styrelsen saknar en samlad bild av hyresberoendet. Målet är att styrelsen ska kunna upptäcka och hantera koncentrationen i tid. Hur kan FI gå vidare?')+
+    root.innerHTML=backgroundSection(
+      'Att upptäcka en brist är bara början. För att skydda banken och dess kunder behöver tillsynen förstå varför problemet uppstod, hur allvarligt det är och vad som kan hindra att det upprepas.',
+      'Från bedömning till åtgärd',
+      ['Den individuella tillsynen har utvecklats för att fånga även svagheter som inte syns i ett kapitalkrav. Brister i information eller ansvarsfördelning kan finnas kvar även om banken skaffar mer kapital. Myndigheten behöver därför både förstå orsaken och avgöra vilket rättsligt stöd den har för att agera.'],
+      'Åtgärden ska kunna minska den konstaterade risken. Uppföljningen ska visa om den fått avsedd effekt i bankens vardag.'
+    )+
+      example('FI har nu kontrollerat att styrelsen saknar en samlad bild av hyresberoendet. Målet är att styrelsen ska kunna upptäcka och hantera koncentrationen i tid. Hur kan FI gå vidare?')+
       scene('EBA · svensk punkt 22 och engelsk punkt 21',tabs('action')+panel)+
       note('Åtgärderna har ingen tvingande ordningsföljd. Bedöm hur allvarlig bristen är, hur snabbt den behöver rättas, vad banken redan gör och om ett mindre betungande alternativ är lika effektivt. Pröva rättsligt stöd och eventuella skyldigheter att ingripa för sig. Vid en konstaterad överträdelse som omfattas av 15 kap. 1 § lagen om bank- och finansieringsrörelse är huvudregeln att FI ska ingripa. I 1 b § finns undantag.')+
       `<h3>Vad får banken veta?</h3><p>Enligt EBA bör FI skriftligen informera bankens ledningsorgan om resultatet. Dit hör bland annat bedömningens datum och omfattning, väsentliga iakttagelser, samlat betyg, kapital- och likviditetsbedömning samt aktuella åtgärder. Krav och vägledning behöver framgå var för sig.</p>`+
@@ -317,7 +392,7 @@
     </tbody>
   </table><p>R står för <i>requirement</i>, ett bindande krav. G står för <i>guidance</i>, en vägledning om vad banken bör hålla. Läs en rad i taget. Håll likviditet och styrning utanför tabellen.</p>`;
   function deeper(root,lesson) {
-    const {key,lead,historyTitle,history,reason,body,task,cases,recall} = lesson;
+    const {key,lead,historyTitle,history,reason,scenario,body,task,cases,recall} = lesson;
     const memory = 'case-' + key;
     const question = 'question-' + key;
     const paragraphs = texts => texts.map(p=>`<p>${p}</p>`).join('');
@@ -327,10 +402,9 @@
     options.splice(position,0,correct);
     const jump = ['utfall','p2r','p2r-lr','p2g','p2g-lr','underskridanden'].includes(key)
       ? `<p class="ob-cross"><a href="${overviewURL}" target="_blank" rel="noopener">Räkna på båda måtten i kapitaltäckningsboken ↗</a></p>` : '';
-    root.innerHTML = intro(lead) +
-      `<section class="ob-origin"><div class="ib-kicker">Hur regeln växte fram</div>
-       <h3>${historyTitle}</h3>${paragraphs(history)}${note('<b>Syftet.</b> '+reason)}</section>
-       <h3>Så gör du bedömningen</h3>${key==='utfall'?mapOfOutcomes:''}${paragraphs(body)}` +
+    root.innerHTML = backgroundSection(lead,historyTitle,history,reason) +
+      (key==='utfall'?mapOfOutcomes:'') + example(scenario) +
+      '<h3>Så gör du bedömningen</h3>' + paragraphs(body) +
       scene('Pröva olika fall','<p>'+task+'</p>'+tabs(memory)+panel) +
       `<div id="ib-${question}" class="ib-scene"></div>` +
       '<div class="ib-kicker">Återge med egna ord</div><h3>'+recall[0]+'</h3>'+
@@ -419,15 +493,15 @@
     ['historik','Från Basel till ÖUP','Hur växte dagens regler fram?',historyLesson,[1,13,14,37],['crr']],
     ['banker','Två banker','Samma kapitalrelation, samma risk?',opening,[35,153,443],['crr','law']],
     ['roller','Vem gör vad?','Vem prövar bankens antaganden?',roles,[8,9,14,19,25,43,'tab1',445],['bank']],
-    ['delar','Fyra delar','Hur påverkar tomma lokaler banken?',parts,[37,57,74,153,292,372,384,443],[]],
+    ['delar','Fyra delar','Hur hänger de fyra delarna av ÖUP ihop?',parts,[37,57,74,153,292,372,384,443],[]],
     ['underlag','Från signal till fynd','Varför visar rapporterna olika siffror?',evidence,[14,20,51,53,56,153],['bank']],
     ['kapital','Kapital under stress','Vad händer när lån ger förluster?',capital,[35,292,297,340,342],['crr']],
-    ['krav','Krav och vägledning','Vilken kapitalnivå passerar banken?',stack,[298,332,333,'tab14',337,342,448,449,451,452],['crr','law','buffer','fi']],
+    ['krav','Krav och vägledning','Varför finns det flera kapitalnivåer?',stack,[298,332,333,'tab14',337,342,448,449,451,452],['crr','law','buffer','fi']],
     lesson('p2r'), lesson('p2r-lr'), lesson('p2g'), lesson('p2g-lr'),
-    ['likviditet','Likviditet','Kan banken vänta till i morgon?',liquidity,[372,374,380,384,391],['liq']],
+    ['likviditet','Likviditet','Vad innebär det att kunna betala i tid?',liquidity,[372,374,380,384,391],['liq']],
     lesson('likviditetskrav'),
-    ['betyg','Samlad bedömning','Hur bedömer FI bankens bärkraft?',rating,[15,30,31,34,37,38,39,443,444,445],[]],
-    ['atgarder','Åtgärder och uppföljning','Vad behöver banken ändra?',measures,[20,21,22,23,24,25,27,447,448],['bank','law','liq','enforce']],
+    ['betyg','Samlad bedömning','Hur bedömer FI bankens förmåga att klara sig över tid?',rating,[15,30,31,34,37,38,39,443,444,445],[]],
+    ['atgarder','Åtgärder och uppföljning','Hur avgör FI vad banken behöver ändra?',measures,[20,21,22,23,24,25,27,447,448],['bank','law','liq','enforce']],
     lesson('beslut'), lesson('underskridanden'),
     ['test','Kunskapstest','Tio frågor om kapital och ÖUP',test,[22,53,153,333,337,372,451],['law','enforce']]
   ].map(([key,label,title,render,points,rules])=>({key,label,title,render,points,rules}));
@@ -435,9 +509,18 @@
   const lbf='https://data.riksdagen.se/dokument/sfs-2004-297.html';
   const tl=riks+'lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/';
   const background={
-    start:['ecb','stability'],krav:['metod'],forluster:['ecb'],historik:['basel','former','leverage','paket','startlr']
+    start:['basel','ecb','stability'], forluster:['ecb','leverage'],
+    historik:['basel','former','leverage','paket','startlr'],
+    banker:['fastigheter'], roller:['basel','former'], delar:['leverage'],
+    underlag:['kontroll'], kapital:['stress2014','stress2016'], krav:['paket','metod'],
+    likviditet:['riksbanken'], betyg:['basel'], atgarder:['former']
   };
   const refs={
+    fastigheter:['https://www.riksbank.se/globalassets/media/rapporter/fsr/fordjupningar/svenska/2017/kommersiella-fastigheter-och-finansiell-stabilitet-fordjupning-i-finansiell-stabilitetsrapport-maj-2017.pdf','Riksbanken · Kommersiella fastigheter och finansiell stabilitet, 2017'],
+    kontroll:['https://www.fi.se/contentassets/6137dfb48719461d91ca23f569a14948/beslutspm-fffs-2014-1.pdf','FI · Nya regler om styrning, riskhantering och kontroll i kreditinstitut, 2014'],
+    stress2014:['https://www.eba.europa.eu/sites/default/files/documents/10180/669262/0322dcfa-9f84-4430-b275-98388906676e/Methodological%20Note.pdf#page=10','EBA · Metoden för 2014 års stresstest, punkt 20'],
+    stress2016:['https://www.eba.europa.eu/sites/default/files/documents/10180/1532819/e172dd14-4529-4da7-8ea3-46eaefa0d83f/2016-EU-wide-stress-test-FAQ.pdf#page=5','EBA · Frågor och svar om 2016 års stresstest, s. 5–6'],
+    riksbanken:['https://www.riksbank.se/globalassets/media/avdelningar/svenska/afs/finanskrisen-2007-2009/rap_pov_artikel_1_121017_sve.pdf#page=3','Riksbanken · Riksbankens penningpolitiska åtgärder under finanskrisen, 2012'],
     ecb:['https://www.bankingsupervision.europa.eu/about/banking-supervision-explained/html/hold_capital.sv.html','ECB, Varför behöver banker kapital? · särskilt avsnittet om hur kapitalet skyddar banken (svenska, uppdaterad 21 juli 2025)'],
     stability:['https://www.fi.se/contentassets/b3be81e0a14a4119817a1428870e0fd6/finansiell-stabilitet-beredskap-261124n2.pdf#page=31','FI, Finansiell stabilitet och beredskap, 24 november 2026, s. 31 · bankernas samhällsfunktioner och spridningsrisker'],
     leverage:['https://www.bis.org/publications/fsi-summary-basel-iii-leverage-ratio-framework-executive-summary','BIS · Bankernas skuldsättning under finanskrisen'],

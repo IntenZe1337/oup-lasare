@@ -10,11 +10,12 @@
       key: 'p2r',
       label: 'Riskbaserat P2R',
       title: 'Vad missar banken när den granskar ett lån i taget?',
-      lead: 'Åbankens låntagare har olika namn och olika fastigheter som säkerhet. Ändå är nästan alla beroende av samma stad. Vad händer med värdet på säkerheterna den dag stadens största arbetsgivare flyttar?',
+      lead: 'Risken i en låneportfölj beror både på hur sannolikt det är att varje låntagare får problem och på hur ofta flera av dem får problem samtidigt. Det senare är svårare att upptäcka i en granskning av enskilda lån.',
+      scenario: 'Åbankens låntagare har olika namn och olika fastigheter som säkerhet. Ändå är nästan alla beroende av samma stad. Vad händer med värdet på säkerheterna den dag stadens största arbetsgivare flyttar?',
       historyTitle: '1990 · När fastighetslånen föll tillsammans',
       history: [
         'Den 3 oktober 1990 ställde finansbolaget Nyckeln in sina betalningar. När den svenska fastighetsmarknaden föll drabbades också bankerna. Riksbanken beskriver hur varje fastighetslån hade bedömts för sig. Det var svårare att upptäcka hur mycket av bankens samlade utlåning som nu berodde på en enda marknad. Under 1990–1993 motsvarade Gota Banks förluster 37 procent av bankens totala utlåning.',
-        'Åbankens säkerheter kan sjunka i värde just när kunderna får svårt att betala. Många lån sprider risken dåligt om samma händelse kan fälla dem alla. Det kallas koncentrationsrisk.',
+        'Under en nedgång kan säkerheterna sjunka i värde just när låntagarna får svårt att betala. Många lån sprider risken dåligt om samma händelse kan fälla dem alla. Det kallas koncentrationsrisk.',
         'I Basel II från 2004 behandlade Baselkommittén sådana koncentrationer i pelare 2. Gemensamma beräkningar ger jämförbara minimikrav, men de kan förutsätta bättre riskspridning än banken faktiskt har. FI utvecklade svenska metoder för bland annat branschkoncentration. I samband med EU:s bankpaket 2020–2021 gick FI över till att regelmässigt fatta formella beslut om bankernas särskilda krav.'
       ],
       reason: 'Ett bindande tillägg kan täcka den del av en banks risk som de gemensamma reglerna lämnar otillräckligt täckt.',
@@ -51,7 +52,8 @@
       key: 'p2r-lr',
       label: 'P2R-LR',
       title: 'Kan en bank växa sig för stor för sitt kapital?',
-      lead: 'Åbanken lånar ut pengar med värdepapper som säkerhet. Strax före kvartalsskiftet låter den många lån löpa ut. Veckan därpå är affärerna tillbaka. Vilken vecka visar bäst hur stora åtaganden banken normalt har?',
+      lead: 'Banken kan finansiera sin tillväxt genom att själv låna mer. Då får den större skulder utan att ägarnas kapital växer i samma takt. Till slut kan små förluster på en stor mängd tillgångar hota bankens förmåga att klara sina åtaganden.',
+      scenario: 'Åbanken lånar ut pengar med värdepapper som säkerhet. Strax före kvartalsskiftet låter den många lån löpa ut. Veckan därpå är affärerna tillbaka. Vilken vecka visar bäst hur stora åtaganden banken normalt har?',
       historyTitle: '2007–2009 · När många banker behövde sälja samtidigt',
       history: [
         'Inför den globala finanskrisen kunde banker låna för att köpa stora mängder tillgångar med låga riskvikter. Den riskvägda kapitalrelationen såg fortfarande stark ut. Men en liten värdeminskning på mycket stora innehav kunde förbruka en stor del av ägarnas kapital.',
@@ -92,16 +94,18 @@
       key: 'p2g',
       label: 'Riskbaserad P2G',
       title: 'Hur kan banken fortsätta låna ut genom en kris?',
-      lead: 'Åbanken uppfyller sina riskbaserade krav. Samtidigt räknar styrelsen med att flera fastighetskunder kan förlora hyresintäkter. Kan banken bära förlusterna och ändå finansiera livskraftiga företag genom nedgången?',
+      lead: 'I en lågkonjunktur får fler kunder svårt att betala samtidigt som andra kan behöva nya lån. Om banken redan har en marginal för förluster behöver den inte lika snabbt dra ned sin utlåning. Men hur stor marginal är rimlig att planera för?',
+      scenario: 'Åbanken uppfyller sina riskbaserade krav. Samtidigt räknar styrelsen med att flera fastighetskunder kan förlora hyresintäkter. Kan banken bära förlusterna och ändå finansiera livskraftiga företag genom nedgången?',
       historyTitle: '2014–2016 · Från godkändgräns till individuell bedömning',
       history: [
-        'I EU:s stresstest 2014 var den gemensamma lägsta gränsen för kärnprimärkapitalrelationen i det negativa scenariot 5,5 procent. Tänk dig två banker som efter stress har 6 procent. Den ena började på 12 procent, den andra på 8. Båda klarar gränsen, men den första har tappat tre gånger så många procentenheter.',
+        'I EU:s stresstest 2014 var den gemensamma lägsta gränsen för kärnprimärkapitalrelationen i det negativa scenariot 5,5 procent. Den gemensamma gränsen gjorde det lätt att se vilka banker som klarade testet. Den sa mindre om hur stor del av sin marginal varje bank hade förbrukat.',
         'I stresstestet 2016 avstod Europeiska bankmyndigheten (EBA) från en gemensam gräns för godkänt. Resultaten skulle vägas in i tillsynen av varje bank. Ett möjligt svar var att ange hur stort extra kapital banken förväntades hålla inför en påfrestning.',
         'Genom EU:s bankpaket fick vägledningen en uttrycklig plats i kapitaltäckningsdirektivet, CRD. I Sverige trädde reglerna om underrättelse i tillsynslagen i kraft den 29 december 2020. FI presenterade sin första metod 2021.'
       ],
       reason: 'Riskbaserad pelare 2-vägledning (P2G) ska hjälpa banken att i förväg bygga utrymme för förluster i ett svårt scenario.',
       body: [
-        'Följ kärnprimärkapitalrelationen genom scenariot. Den kan falla både när förluster minskar kapitalet och när fler lån får hög riskvikt. Övningen håller det riskvägda beloppet fast för att isolera förlusten.',
+        'Se först vad en gemensam gräns kan dölja. Två banker har båda 6 procent efter stress. Den ena började på 12 procent och tappade 6 procentenheter. Den andra började på 8 och tappade 2. Båda hade klarat gränsen i 2014 års test, trots att den första förlorade tre gånger så många procentenheter.',
+        'Följ nu Åbankens kärnprimärkapitalrelation genom scenariot. Den kan falla både när förluster minskar kapitalet och när fler lån får hög riskvikt. Övningen håller det riskvägda beloppet fast för att isolera förlusten.',
         'FI:s metod tar hänsyn till att kapitalkonserveringsbufferten på 2,5 procent redan ska absorbera förluster. FI placerar utfallet efter avräkning i ett intervall och gör sedan en samlad bedömning. För en risk som ingår i P2R får P2G bara omfatta aspekter som kravet lämnar öppna.',
         'Vi antar ett kombinerat buffertkrav på 3,5 procent för Åbanken. Då uppgår de bindande riskbaserade kraven inklusive buffertar till 8 + 2 + 3,5 = 13,5 miljarder. Anta att FI underrättar banken om att den bör hålla ytterligare 1,5 miljarder. Vid TREA på 100 miljarder motsvarar det 1,5 procent. Den nivån är ett räkneexempel och saknas bland standardstegen i FI:s tabell 1.',
         'Med 14 miljarder uppfyller banken kraven och saknar 1 miljard till nivån 15 med vägledning. FI förväntar sig CET1 för vägledningen. Ett underskridande av enbart P2G utlöser i sig inga automatiska utdelningsrestriktioner. I punkt 451 i EBA:s riktlinjer för 2027 ser du vad tillsynsmyndigheten då bör förvänta sig av banken, bland annat en reviderad kapitalplan.'
@@ -133,7 +137,8 @@
       key: 'p2g-lr',
       label: 'P2G-LR',
       title: 'Varför behövs en andra vägledning för samma förlust?',
-      lead: 'Anta att Åbanken förlorar 2 miljarder. Den riskvägda kapitalrelationen faller med 2 procentenheter. Bruttosoliditetsgraden faller bara med 0,5 procentenheter. Vilken av siffrorna avslöjar hur nära banken är att behöva minska sina åtaganden?',
+      lead: 'När en bank förlorar pengar minskar det kapital som skyddar både mot riskerna i utlåningen och mot hög skuldsättning. De två måtten jämför kapitalet med olika belopp. Därför kan banken ha gott om utrymme enligt det ena måttet men ligga nära gränsen enligt det andra.',
+      scenario: 'Anta att Åbanken förlorar 2 miljarder. Den riskvägda kapitalrelationen faller med 2 procentenheter. Bruttosoliditetsgraden faller bara med 0,5 procentenheter. Vad behöver du veta för att avgöra vilken marginal som tar slut först?',
       historyTitle: '2021–2023 · När bankerna inte passade in i tabellen',
       history: [
         'När bruttosoliditetskravet blev bindande i EU 2021 fick svenska banker en andra gräns att bevaka i sin kapitalplanering. En bank med många lågriskexponeringar kunde ha gott om riskvägt kapital men ändå behöva minska verksamheten efter en förlust.',

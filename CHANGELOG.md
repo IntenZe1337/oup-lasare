@@ -2,6 +2,10 @@
 
 ## [Ej publicerat] – 2026-12-19
 
+### Ändrat
+
+- De 20 undervisningsavsnitten i ÖUP-boken börjar med en förklaring, bakgrund och syfte. Åbanken och räkneexemplen kommer därefter i både läsaren och offlinekopian.
+
 ### Tillagt
 
 - 2026-12-19. Åtta nya avsnitt i ÖUP-boken förklarar hur särskilda krav och vägledningar växte fram. Fall om riskvägt kapital, bruttosoliditet, likviditet, prövning av FI:s besked och underskridanden följer Åbanken. Boken länkar till kapitaltäckningsbokens experiment. Kunskapstestet omfattar tio frågor.

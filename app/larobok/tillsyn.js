@@ -2,14 +2,15 @@ window.oupSupervision = [
   {
     key: 'utfall',
     label: 'ÖUP:s möjliga utfall',
-    title: 'Vad behöver Åbanken göra åt risken?',
-    lead: 'Åbanken har lånat ut pengar till tre fastighetsbolag. Handläggarna ser tre olika låntagare. Men alla tre hyr ut sina lokaler till samma fabrik. Vad händer med lånen om fabriken stänger?',
+    title: 'Vad kan en översyn av en bank leda till?',
+    lead: 'Det finns flera skäl till att en bank kan bli sårbar. Den kan ta större risker än den har råd med, sakna pengar när en skuld förfaller eller få veta för sent att något har gått fel. Valet av åtgärd beror på vilket problem som ligger bakom.',
+    scenario: 'Åbanken har lånat ut pengar till tre fastighetsbolag. Handläggarna ser tre olika låntagare. Men alla tre hyr ut sina lokaler till samma fabrik. Vad händer med lånen om fabriken stänger?',
     historyTitle: 'Från den svenska 1990-talskrisen till Basel II och svensk tillsyn 2007',
     history: [
       'Under den svenska bankkrisen i början av 1990-talet bidrog problem på marknaden för kommersiella fastigheter till stora kreditförluster i bankerna. Ett fallande fastighetspris kunde samtidigt minska värdet på många av bankens säkerheter. Att granska ett lån i taget gav en ofullständig bild av bankens sårbarhet.',
-      'Tänk på två banker med samma riskvägda utlåning. Den ena är beroende av en enda ort, den andra av många oberoende marknader. Ett gemensamt minimikrav kan bli lika stort för båda. I Basel II gav Baselkommittén därför tillsynens individuella prövning en egen plats i pelare 2. Baselkommitténs standard blev genom EU-regler och svensk lagstiftning 2007 ett system där banken bedömer sitt kapitalbehov och Finansinspektionen (FI) granskar bedömningen. Dagens uppdelning mellan krav och vägledning utvecklades senare.'
+      'Ett gemensamt minimikrav kan ge samma resultat för banker med helt olika beroenden. I Basel II gav Baselkommittén därför tillsynens individuella prövning en egen plats i pelare 2. År 2007 genomförde Sverige EU-regler som byggde på den standarden. Banken ska själv bedöma hur mycket kapital den behöver. Finansinspektionen (FI) granskar sedan hur banken har räknat. Dagens uppdelning mellan krav och vägledning utvecklades senare.'
     ],
-    reason: 'Pröva vad som skulle skydda banken. Kapital kan bära förluster. En bättre kreditprövning kan hindra att flera lån blir beroende av samma hyresgäst.',
+    reason: 'Tillsynen ska leda till en åtgärd som hjälper mot den risk som upptäckts. Mer kapital kan täcka förluster. Bättre kontroller kan göra att banken upptäcker risken i tid.',
     body: [
       'I översyns- och utvärderingsprocessen (ÖUP) behöver du ställa två frågor om kapitalet. Hur mäts risken? Vilken verkan har beskedet? Svaren ger fyra möjliga utfall.',
       'I den riskvägda beräkningen kan FI besluta om ett bindande särskilt kapitalbaskrav (P2R) för exempelvis otillräckligt täckt koncentrationsrisk. FI kan också ange en vägledning (P2G) om ytterligare kapital som banken bör hålla för att tåla påfrestningar.',
@@ -43,8 +44,9 @@ window.oupSupervision = [
   {
     key: 'likviditetskrav',
     label: 'Särskilda likviditetskrav',
-    title: 'Hinner Åbanken betala på måndag?',
-    lead: 'På måndag ska kunderna ta ut 8 miljarder kronor. Åbanken har 6 miljarder i kassan och får in 4 på tisdag. Ekonomichefen visar att veckans pengar räcker. Vad behöver du veta innan du kan hålla med?',
+    title: 'Varför kan det spela roll i vilken valuta banken har pengar?',
+    lead: 'En bank måste kunna betala när en skuld förfaller. Om den har pengarna i en annan valuta behöver den också kunna växla dem i tid. Under en kris kan just den möjligheten försvinna när behovet är som störst.',
+    scenario: 'På måndag ska kunderna ta ut 8 miljarder kronor. Åbanken har 6 miljarder i kassan och får in 4 på tisdag. Ekonomichefen visar att veckans pengar räcker. Vad behöver du veta innan du kan hålla med?',
     historyTitle: 'Hösten 2008 blev dollar en bristvara också i Sverige',
     history: [
       'När amerikanska Lehman Brothers gick i konkurs i september 2008 blev banker osäkra på om de skulle få tillbaka pengar som de lånade ut till varandra. Även svenska banker fick svårt att låna amerikanska dollar. Riksbanken erbjöd lån i dollar. En bank kunde ha gott om tillgångar men ändå sakna den valuta som långivaren krävde på förfallodagen.',
@@ -83,7 +85,8 @@ window.oupSupervision = [
     key: 'beslut',
     label: 'Beslut och underrättelser',
     title: 'Kan banken få en vägledning prövad?',
-    lead: 'FI skriver till Åbanken att den ska hålla ytterligare 2 procent av det riskvägda exponeringsbeloppet och bör ha ytterligare 1,5 procent utöver kraven och buffertarna. Styrelsen vill invända mot båda beloppen. Vad ska juristen läsa först?',
+    lead: 'Ett besked från en myndighet kan få stor betydelse för hur ett företag agerar. För att förstå beskedet behöver man skilja mellan två frågor. Vilka rättsliga skyldigheter skapar det? Vilka praktiska följder kan det få för den som tar emot det?',
+    scenario: 'FI skriver till Åbanken att den ska hålla ytterligare 2 procent av det riskvägda exponeringsbeloppet och bör ha ytterligare 1,5 procent utöver kraven och buffertarna. Styrelsen vill invända mot båda beloppen. Vad ska juristen läsa först?',
     historyTitle: 'År 2020 ändrades betydelsen av FI:s besked',
     history: [
       'Före genomförandet av EU:s bankpaket kunde FI meddela sin bedömning av bankens kapitalbehov i pelare 2 utan att alltid fatta ett formellt beslut om ett särskilt krav. Skillnaden fick praktisk betydelse. Var skulle banken börja räkna sin buffert när den ville veta hur mycket den fick dela ut?',
@@ -123,8 +126,9 @@ window.oupSupervision = [
   {
     key: 'underskridanden',
     label: 'Underskridanden',
-    title: 'När måste Åbanken begränsa utdelningen?',
-    lead: 'Åbanken har 14 miljarder kronor i kärnprimärkapital. FI:s vägledning pekar mot 15. Styrelsen frågar om banken redan av den anledningen måste begränsa utdelningen. Börja med att hitta den gräns som just den rättsföljden är knuten till.',
+    title: 'När måste en bank begränsa utdelningen?',
+    lead: 'Vinst som får stå kvar i banken kan möta framtida förluster. När vinsten delas ut till ägarna minskar den möjligheten. Under en nedgång kan varje bank ändå ha starka skäl att vilja fortsätta dela ut pengar för att signalera att den är stabil.',
+    scenario: 'Åbanken har 14 miljarder kronor i kärnprimärkapital. FI:s vägledning pekar mot 15. Styrelsen frågar om banken redan av den anledningen måste begränsa utdelningen. Börja med att hitta den gräns som just den rättsföljden är knuten till.',
     historyTitle: 'Varför fortsatte banker att dela ut pengar under finanskrisen 2007–2009?',
     history: [
       'När utsikterna försämrades fortsatte flera banker att betala utdelningar och stora bonusar. En bank som ensam sänkte utdelningen riskerade att ge marknaden intrycket att den hade större problem än konkurrenterna. Varje styrelse kunde ha skäl att vänta, samtidigt som pengar lämnade ett banksystem som behövde stärkas.',

@@ -1,6 +1,6 @@
 """Kör med Playwright för Python och Chromium. CHROME kan ange egen binär."""
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 import os
 from pathlib import Path
@@ -55,9 +55,25 @@ def run(browser, width, offline):
         for button in q("#ib-lesson [data-choice]").all():
             button.click()
             assert button.get_attribute("aria-pressed") == "true"
-        if q(".ob-origin").count():
-            assert q(".ob-origin h3").inner_text()
-            assert "Syftet." in q(".ob-origin").inner_text()
+        if k != "test":
+            intro = q("#ib-lesson > .ob-background:first-child")
+            assert intro.locator("h3").inner_text()
+            assert len(intro.locator(".ib-lead").inner_text()) > 100
+            assert len(intro.locator(".ob-purpose").inner_text()) > 40
+            opening = q("#ib-heading").inner_text() + intro.inner_text()
+            assert "åbank" not in opening.lower(), k
+            if k != "historik":
+                assert q(".ob-background ~ .ob-case p").is_visible()
+        if k in {
+            "utfall",
+            "p2r",
+            "p2r-lr",
+            "p2g",
+            "p2g-lr",
+            "likviditetskrav",
+            "beslut",
+            "underskridanden",
+        }:
             assert q(".ib-segments [data-choice]").count() >= 3
             q("#ib-lesson details").first.locator("summary").click()
             assert q("#ib-lesson details").first.locator("p").is_visible()

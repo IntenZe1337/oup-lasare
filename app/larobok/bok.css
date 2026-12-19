@@ -175,8 +175,11 @@ html:has(#oup-book[open]){overflow:hidden}
  & .ob-history b{color:var(--accent);font-size:18px}
  & .ob-history p{margin:5px 0 0}
 }
-#oup-book .ob-origin{border-block:1px solid var(--hair);padding:20px 0 6px;margin:18px 0 24px}
-#oup-book .ob-origin h3{margin-top:5px}
+#oup-book .ob-background h3{margin-top:5px}
+#oup-book .ob-background>.ib-kicker{border-top:1px solid var(--line);padding-top:18px}
+#oup-book .ob-purpose .ib-kicker{margin-bottom:5px}
+#oup-book .ob-case{padding:18px 0 2px;margin:20px 0 12px;border-top:1px solid var(--line)}
+#oup-book .ob-case p{font-weight:550;margin-top:6px}
 #oup-book .ob-cross{padding:9px 0}
 #oup-book .ob-cross a{color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:3px}
 #oup-book .ib-scene .ob-frame p:only-child{margin:0}
