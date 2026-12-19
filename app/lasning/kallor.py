@@ -1,6 +1,6 @@
 """Härled källindex ur ÖUP:s HTML och verifierade EBA-filer. Kör från projektroten."""
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 import base64
 import hashlib
@@ -46,6 +46,75 @@ def units(r):
         if r["id"] in {"p17", "p18", "p77", "p82", "p85", "p223"}:
             for marker in re.finditer(r" (?<!\w)\(?(i{1,3})\) ", line):
                 yield (parent + "-" if parent else "") + marker[1]
+        if r["id"] in {"p414", "p417"}:
+            for marker in re.finditer(r"\b(I{1,3})\. ", line):
+                yield parent + "-" + marker[1].lower()
+
+
+def headings(data, texts):
+    """Skilj följande mellanrubrik från punktens sista led före citat."""
+    numbers = {"p146": "s6-2-3", "p157": "s6-2-4", "p178": "s6-3-3", "p189": "s6-3-4"}
+    for lang, source in data.items():
+        if any(r["id"] == "s6-5-2-2" for r in source["records"]):
+            continue
+        out = []
+        for r in source["records"]:
+            out.append(r)
+            id_ = r["id"]
+            if (
+                r["kind"] == "point"
+                and "\n\n" in r["text"]
+                and not re.search(r"[.,;⟧:]$", r["text"])
+            ):
+                body, title = r["text"].rsplit("\n\n", 1)
+                assert "\n" not in title and len(title) < 165
+                assert body[-1] in ".;⟧"
+                r["text"] = body
+            elif id_ in {"s6-2-2", "s6-4-2-3"}:
+                title, r["text"] = r["text"], ""
+            elif id_ == "s8-6":
+                marker = "Fastställande av" if lang == "sv" else "Determination of"
+                index = r["title"].index(marker)
+                title = r["title"][index:]
+                r["title"] = r["title"][:index].strip()
+            else:
+                continue
+            page = r["end"]
+            assert compact(title) in compact(texts[lang][page]), (id_, title)
+            if page != r["page"] and compact(r["text"][-35:]) not in compact(
+                texts[lang][page]
+            ):
+                assert compact(r["text"][-35:]) in compact(texts[lang][page - 1])
+                r["end"] -= 1
+                r.pop("partPages", None)
+            key = "h-" + id_
+            if id_ == "p264":
+                assert title.startswith("6.5.2.2 ")
+                key = "s6-5-2-2"
+            out.append(
+                {
+                    "id": key,
+                    "kind": "heading",
+                    "page": page,
+                    "end": page,
+                    "title": title,
+                    "section": r["section"],
+                    "text": "",
+                }
+            )
+        source["records"] = out
+    en = {r["id"]: r for r in data["en"]["records"]}
+    for r in data["sv"]["records"]:
+        if r["kind"] != "heading" or "pair" in r:
+            continue
+        key = r["id"]
+        other = numbers.get(key[2:], "h-p62" if key == "h-p63" else key)
+        assert en[other].get("pair", key) == key
+        r["pair"] = other
+        en[other]["pair"] = key
+    for lang, source in data.items():
+        titles = [r for r in source["records"] if r["kind"] == "heading"]
+        assert len(titles) == 152 and all(r.get("pair") for r in titles), len(titles)
 
 
 def correct(lang, source, notes):
@@ -115,7 +184,8 @@ def subpages(source, pages):
         starts = list(
             re.finditer(
                 r"^(?:[a-z]|i{2,3}|iv)[.)] |^► (?:Kategori|Category) \d"
-                r"|(?<= )\(?i{1,3}\) ",
+                r"|(?<= )\(?i{1,3}\) "
+                + (r"|\bI{1,3}\. " if r["id"] in {"p414", "p417"} else ""),
                 r["text"],
                 re.M,
             )
@@ -170,13 +240,14 @@ def build(source_dir):
     leading, tail = html.split("window.OUP_DATA=", 1)
     data, length = json.JSONDecoder().raw_decode(tail)
     facsimiles = {}
+    texts = {}
     for lang, source in data.items():
         raw = (source_dir / (lang + ".pdf")).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == HASHES[lang]
         with pymupdf.open(stream=raw, filetype="pdf") as doc:
             pages, notes = read_pdf(lang, doc)
+            texts[lang] = pages
             correct(lang, source, notes)
-            subpages(source, pages)
             # Kolumngeometri och bråkstreck får inte återskapas ur lösryckta ord.
             images = set()
             for r in source["records"]:
@@ -199,6 +270,9 @@ def build(source_dir):
                 len(notes),
                 sum(len(r.get("parts", [])) for r in source["records"]),
             )
+    headings(data, texts)
+    for lang, source in data.items():
+        subpages(source, texts[lang])
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     assert tail[length:].startswith((";window.OUP_FIGURES=", ";window.OUP_PAGES="))
     suffix = tail[tail.index(";\n", length) :]

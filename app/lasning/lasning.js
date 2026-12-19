@@ -95,8 +95,16 @@ function events(){
  extras.insertAdjacentHTML('beforeend','<button id="both-search">Sök i båda</button>');
  $('#both-search').onclick=combinedSearch;
  $('#quiet').onclick=readMode;$('#history').onclick=jumpList;$('#quotes').onclick=collect;$('#timeline').onclick=timeline;
+ // På pekskärm kan fokus före klicket lägga förhandsvisningen över fingret.
+ // Låt trycket fullbordas innan vi öppnar rutan.
+ let touchTarget=null;
+ document.addEventListener('pointerdown',e=>{touchTarget=e.pointerType==='touch'?e.target:null},true);
+ for(const event of ['pointercancel','keydown','click']){
+   document.addEventListener(event,()=>{touchTarget=null},true);
+ }
  document.addEventListener('focusin',e=>{
    const a=e.target.closest('[data-def],[data-ref],[data-foot],[data-law]');
+   if(a&&touchTarget&&a.contains(touchTarget))return;
    if(a)preview(a);
    else if(!e.target.closest('#preview'))closePreview();
    if(e.target.closest('[data-pane]'))searchLang=e.target.closest('[data-pane]').dataset.pane
@@ -131,11 +139,18 @@ function events(){
  });
 }
 function openArticle(id){
- if(!Object.values(euTargets).some(([key])=>key===id))return;
+ const entry=Object.entries(euTargets).find(([,v])=>v[0]===id);
+ if(!entry)return;
+ const [title,[,body,lang,url]]=entry;
  sideTrigger=latestPreview;closePreview();
+ sideKey='';
  const panel=$('#side');panel.hidden=false;
- panel.innerHTML='<header><b>IRK · svensk text</b><button id="close-side">Stäng</button></header>'+
+ panel.innerHTML=url?'<header><b>CRD · 2027-01-11 · '+lang.toUpperCase()+'</b><button id="close-side">Stäng</button></header>'+
+ '<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+' · EUR-Lex</a></p>'+
+ '<div class="sidebody" lang="'+lang+'">'+esc(body)+'</div>':
+ '<header><b>IRK · svensk text</b><button id="close-side">Stäng</button></header>'+
  '<iframe title="IRK-läsaren" referrerpolicy="no-referrer" src="'+irk+'#'+id+'"></iframe>';
+ panel.scrollTop=0;
  $('#close-side').onclick=closeSide;
  $('#close-side').focus({preventScroll:true})
 }

@@ -13,8 +13,9 @@ function prepareIndex(l){
   searchIndex[l].set(r.id,normalized(plain(label(l,r)+' '+r.text).replace(/\s+/g,' ')));
   if(!r.parts)continue;
   const markers=r.id==='intro'?/\b[1-4]\. (?=\p{Lu})/gu:
-   /^(?:[a-z]|i{2,3}|iv)[.)] |^► (?:Kategori|Category) \d|(?<= )\(?i{1,3}\) /gmu;
+   /^(?:[a-z]|i{2,3}|iv)[.)] |^► (?:Kategori|Category) \d|(?<= )\(?i{1,3}\) |\bI{1,3}\. /gmu;
   const matches=[...r.text.matchAll(markers)].filter(m=>
+    /^I/.test(m[0])?['p414','p417'].includes(r.id):
     !m.index||r.text[m.index-1]!==' '||['intro','p17','p18','p77','p82','p85','p223','av'].includes(r.id));
   if(matches.length!==r.parts.length)throw Error('Kontrollera led i '+keyFor(l,r)+' '+matches.length);
   r.ranges=matches.map((m,i)=>{

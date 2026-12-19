@@ -3,12 +3,26 @@ const externalArticle=new RegExp(Object.keys(euTargets).sort((a,b)=>b.length-a.l
 const irk='https://intenze1337.github.io/crr-rts-lasare/';
 const uncertain={
  sv:{p9:['t2'],p18:['p145'],p70:['p56'],p168:['tab2'],p171:['tab2'],p283:['p124'],p357:['p41'],p423:['p41'],p482:['t8'],p508:['t5'],p509:['p90']},
- en:{p9:['t2'],p168:['tab2'],p171:['tab2'],p180:['t1'],p283:['p124'],p357:['p41'],p423:['p41'],p395:['t5'],p508:['t5'],p509:['p90']}
+ en:{p9:['t2'],p168:['tab2'],p171:['tab2'],p180:['t1'],p283:['p124'],p357:['p41'],p423:['p41'],p508:['t5'],p509:['p90']}
 };
-const correction=(l,r)=>l==='sv'&&/punkt 12\b/.test(r.text)?
- 'Hänvisningen till punkt 12 saknar svenskt mål. Jämför engelska punkt 12 och svenska punkt 13.':
- l==='sv'&&r.id==='p70'?'Numren skiljer sig. Kontrollera hänvisningen till punkt 56 mot engelska punkt 56 och svenska punkt 57.':
- l==='en'&&/\bparagraphs? (?:\d{4}|911)/i.test(r.text)?'Ovanligt punktnummer i originalet. Ingen automatisk rättning har gjorts.':'';
+// Kontrollvägar utanför citatet. Det andra språkets hänvisning är inte en rättelse.
+const compareTargets={
+ p67:['p60'],p174:['p173-a','p172'],p302:['p306','p307','p308'],p308:['p306'],
+ p319:['p294'],p322:['p452','p453'],p328:['p325','p326','p326-b'],p395:['p91'],p477:['p326'],av:['p174-b']
+};
+function correction(l,r){
+ const to=(language,id)=>{
+   const [item,sub]=route(language,id);
+   const name=item.kind==='point'?label(language,item)+' '+sub.replaceAll('-',' '):label(language,item);
+   return '<a href="'+doclink(language,id)+'" data-compare="'+language+'-'+id+'">'+language.toUpperCase()+' · '+esc(name.trim())+'</a>';
+ };
+ if(l==='sv'&&/punkt 12\b/.test(r.text))return 'Punkt 12 saknar svenskt mål. Jämför '+to('en','p12')+' och '+to('sv','p13')+'.';
+ if(l==='sv'&&r.id==='p70')return 'Svenska punkt 56 gäller indikatorer. Jämför definitionerna i '+to('en','p56')+' och '+to('sv','p57')+'.';
+ if(r.id==='p233')return 'Avdelning 6.2 saknas. Numret motsvarar ett avsnitt i avdelning 6. Jämför '+to(l,'s6-2')+'.';
+ if(['p363','p367'].includes(r.id))return 'Avsnitt 8.7 saknas. Jämför rubrikerna i '+to(l,'s8-5')+' och '+to(l,'s8-6')+'.';
+ if(l==='en'&&compareTargets[r.id])return 'Punktnummer utanför serien i originalet. Den svenska texten hänvisar till '+compareTargets[r.id].map(id=>to('sv',id)).join(', ')+'. Kontrollera båda texterna.';
+ return '';
+}
 function prepDefs(l){
  const rows=IDX[l].get('p9').text.split('\n').filter(t=>t.trim()).slice(1);
  const defs=rows.map(text=>{
@@ -32,7 +46,7 @@ function prepDefs(l){
 function contents(l,r,aside=false){
  const pagesHTML=pageViews(l,r);
  if(r.kind==='visual'||r.kind==='annex'&&r.id!=='av'){
-  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):esc(plain(r.text));
+  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):linkEU(esc(plain(r.text)));
   return pagesHTML+(r.text?'<details><summary>Sökbart textutdrag · kontrollera kolumner mot originalet</summary><pre class="table" tabindex="0">'+excerpt+'</pre></details>':'');
  }
  if(!r.text)return '';
@@ -48,10 +62,10 @@ function contents(l,r,aside=false){
     return '<span class="line"'+id+'>'+tokenMarkup(text,l,r)+'</span>'
  });
  const warning=correction(l,r);
- return (warning?'<p class="conversion">Läsanmärkning · '+esc(warning)+'</p>':'')+pagesHTML+'<p>'+lines.join('')+'</p>';
+ return (warning?'<p class="conversion">Läsanmärkning · '+warning+'</p>':'')+pagesHTML+'<p>'+lines.join('')+'</p>';
 }
 function linkEU(html){
- return html.replace(externalArticle,m=>'<a data-law="'+esc(m)+'" href="'+irk+'#'+euTargets[m][0]+'">'+m+'</a>')
+ return html.replace(externalArticle,m=>'<a data-law="'+esc(m)+'" href="'+esc(euTargets[m][3]||irk+'#'+euTargets[m][0])+'">'+m+'</a>')
 }
 // Förteckningar som kontrollerats som en enhet i just denna utgåva.
 const series=/\b(?:Punkterna 102, 103, 239, 462, 463 och 470 f|Paragraphs 102, 103, 239, 462, 463 and 470\(f\)|punkterna 306–308|punkt 452 och 453|punkterna (?:325 och 326|302 och 303)|paragraphs 302 and 303|avsnitten 7\.2 och 7\.3|sections 7\.2 and 7\.3|avdelningarna (?:6 och 8|4–6|4– 8|2–11)|Titles (?:6 and 8|4 to 6|4 to 8|2, 3, 4, 5, 6, 7, 8, 9, 10, and 11))(?=[,.;\s]|$)/gi;
@@ -73,7 +87,9 @@ function tokenMarkup(raw,l,r){
  return result.join('')+singleTokens(raw.slice(offset),l,r)
 }
 function externalPreview(q){
- const [id,body]=euTargets[q],label=id.startsWith('dcrd-')?'CRD · 2026-07-11':'CRR · 2026-06-26';
+ const [id,body,lang,sourceURL]=euTargets[q],label=id.startsWith('dcrd-')?'CRD · 2026-07-11':'CRR · 2026-06-26';
+ if(sourceURL)return {title:q,body:'CRD · 2027-01-11 · utdrag '+lang.toUpperCase()+'\n'+body.slice(0,900)+(body.length>900?' …':''),
+   more:'<a href="'+esc(sourceURL)+'">Artikel i EUR-Lex</a> <button data-law-beside="'+id+'">Visa intill</button> <a href="'+esc(sourceURL)+'" rel="noopener" target="_blank">Ny flik</a>'};
  const href=irk+'#'+id;
  const beside=location.protocol==='file:'?'':'<button data-law-beside="'+id+'">Visa intill</button>';
  return {title:q,body:label+' · utdrag på svenska\n'+body,more:'<a href="'+href+'">Öppna i IRK</a> '+beside+' <a href="'+href+'" rel="noopener" target="_blank">Öppna i ny flik</a>'}
