@@ -1,5 +1,8 @@
 # Bankrätt · EBA:s riktlinjer om ÖUP
 
+> **Senaste version:** Ej taggad än.
+> Versionshistorik: [CHANGELOG.md](CHANGELOG.md)
+
 Jämför [EBA:s riktlinjer om ÖUP](https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06) på svenska och engelska. [Bankrätt](https://intenze1337.github.io/Bankratt/) länkar direkt till riktlinjerna och lärobokens avsnitt. Den äldre rotadressen, punktlänkarna och de lokala lagringsnycklarna används fortfarande.
 
 ## Lärobok om ÖUP
