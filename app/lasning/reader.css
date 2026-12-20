@@ -1,4 +1,25 @@
 /* Samma pappersyta och läsfärger används i båda utgåvorna. */
+:root{--normal-size:1.08rem;--cell-pad:clamp(.85rem,2.5vw,1.65rem)}
+:root[data-theme=light]{
+ --bg:#f4f3ed;--paper:#fffefa;--ink:#172b27;--muted:#465c55;--hair:#cbd4c8;
+ --accent:#214c3f;--accent2:#e5eee7
+}
+:root[data-theme=dark]{
+ --bg:#142521;--paper:#1b302a;--ink:#edf2e8;--muted:#c0d0c8;--hair:#506c60;
+ --accent:#c0e0cb;--accent2:#2c473e
+}
+body{font:1rem/1.6 system-ui,sans-serif}
+.masthead h1{font:500 clamp(1.28rem,2vw,1.82rem)/1.2 Georgia,serif;letter-spacing:-.025em}
+.cell{padding:var(--cell-pad);line-height:1.65}
+.cell p{margin-block:.6rem;max-width:40rem}
+.cell :is(h3,.entry-label){font-size:1.32rem;line-height:1.13;font-weight:600;letter-spacing:normal}
+.cell .tools{font-family:system-ui,sans-serif}
+:root:not([data-mode=compare]) :is(.cell,.panehead){max-width:calc(40rem + 2 * var(--cell-pad))}
+@media(max-width:1100px){.masthead h1{font-size:1.25rem}}
+@media(max-width:880px){.masthead h1{font-size:1.15rem}}
+@media(max-width:745px){.masthead h1{font-size:1.08rem}}
+@media(max-width:620px){.row .cell:nth-child(2){background:inherit}}
+@media(max-width:470px){:root{--normal-size:1.04rem}}
 #toc [aria-current]{background:var(--accent2);color:var(--accent);font-weight:700}
 .view-extra,.matchbar,.quote-actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .view-extra button,.view-extra a{padding:.35rem .5rem}

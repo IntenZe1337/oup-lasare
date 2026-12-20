@@ -5,7 +5,7 @@ const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const optsKey='oup-reader:v1:settings', workKey='oup-reader:v1:work', root=document.documentElement;
 const fromStore=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let prefs={theme:'light',font:'sans',size:'normal',hover:true,defs:true,...fromStore(optsKey,{})},work=fromStore(workKey,{});
+let prefs={theme:'light',font:'serif',size:'normal',hover:true,defs:true,...fromStore(optsKey,{})},work=fromStore(workKey,{});
 let DATA, IDX={}, DEF={}, groups=[], mode='compare', flipped=false, free=false, popTimer, toastTimer, selected='sv-t1', latestPreview=null;
 
 const langName={sv:'Svenska',en:'Engelska'};
@@ -16,7 +16,7 @@ const status=(t)=>{clearTimeout(toastTimer);$('#toast').textContent=t;$('#toast'
 function applyPrefs(){
  root.dataset.theme=['light','dark','contrast'].includes(prefs.theme)?prefs.theme:'light';
  root.dataset.font=prefs.font==='serif'?'serif':'sans';
- root.style.setProperty('--reading-font',({small:'.95rem',normal:'1.04rem',large:'1.18rem',xl:'1.33rem'})[prefs.size]||'1.04rem');
+ root.style.setProperty('--reading-font',({small:'.95rem',large:'1.18rem',xl:'1.33rem'})[prefs.size]||'var(--normal-size)');
 }
 applyPrefs();
 function label(l,r){

@@ -1,6 +1,6 @@
 """Kör med Playwright för Python och Chromium. CHROME kan ange egen binär."""
 
-__version__ = "2026.12.19.post2"
+__version__ = "2026.12.20"
 
 import os
 from pathlib import Path
@@ -43,6 +43,21 @@ def run(browser, width, offline):
     page.goto(base + "#eba-gl-2026-06")
     assert q("#eba-gl-2026-06").count() == 1
     assert q("#sv-p22").evaluate("e=>!!e.parentElement.querySelector('#en-p21')")
+    for key in ("#sv-p22", "#en-p21"):
+        assert q(key + " .entry-label").evaluate("""e=>{
+            const s=getComputedStyle(e);
+            return s.fontFamily==="Georgia, serif" && s.fontSize==="21.12px"
+              && s.fontWeight==="600" && s.color==="rgb(33, 76, 63)";
+        }""")
+        assert q(key).evaluate("""e=>{
+            const s=getComputedStyle(e);
+            return s.fontFamily==="Georgia, serif" && s.color==="rgb(23, 43, 39)"
+              && s.fontSize===(innerWidth<=470 ? "16.64px" : "17.28px")
+              && Math.abs(parseFloat(s.lineHeight)/parseFloat(s.fontSize)-1.65)<0.001
+              && getComputedStyle(document.body).backgroundColor==="rgb(244, 243, 237)"
+              && getComputedStyle(e.closest('.workspace')).backgroundColor
+                ==="rgb(255, 254, 250)";
+        }""")
     if width == 390:
         q("#settings").click()
         q("[data-pref=theme]").select_option("dark")

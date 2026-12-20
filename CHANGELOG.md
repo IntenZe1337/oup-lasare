@@ -1,8 +1,10 @@
 # Ändringslogg
 
-## [Ej publicerat] – 2026-12-19
+## [Ej publicerat] – 2026-12-20
 
 ### Ändrat
+
+- 2026-12-20. Båda språkversionerna av ÖUP-riktlinjerna följer LBF:s brödtext, rubrikstorlek och färger i ljust och mörkt läge. Tidigare val av teckensnitt och storlek behålls även i offlinekopian.
 
 - 2026-12-19. Bankrätt öppnar EBA:s riktlinjer om ÖUP direkt med en kompakt dokumentrubrik och länkar tillbaka till portalen. Läroboken har en direktlänk till bokförteckningen. Äldre adresser, lokalt sparade uppgifter och offlinekopian fungerar som tidigare.
 
