@@ -382,7 +382,7 @@
   }
   // Lägg alltid tillbaka samma val och svar när läsaren byter avsnitt i öppet dokument.
   const deep = [...window.oupCapital, ...window.oupSupervision];
-  const overviewURL = 'https://intenze1337.github.io/Bankratt/larobok.html#kapital/uppbyggnad';
+  const overviewURL = 'https://intenze1337.github.io/bankrattsportalen/larobok.html#kapital/uppbyggnad';
   const mapOfOutcomes = `<table class="ob-matrix">
     <caption>Två mått och två slags besked</caption>
     <thead><tr><th scope="col">Mått</th><th scope="col">Krav</th><th scope="col">Vägledning</th></tr></thead>

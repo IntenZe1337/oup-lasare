@@ -10,7 +10,7 @@
   const book=document.createElement('dialog');
   book.id='oup-book';
   book.setAttribute('aria-labelledby','ib-title');
-  book.innerHTML=`<header><div class="ib-home"><a href="https://intenze1337.github.io/Bankratt/#book-oup" target="_top">← Läroböcker</a><div id="ib-title">Så fungerar ÖUP</div></div>
+  book.innerHTML=`<header><div class="ib-home"><a href="https://intenze1337.github.io/bankrattsportalen/#book-oup" target="_top">← Läroböcker</a><div id="ib-title">Så fungerar ÖUP</div></div>
     <button type="button" id="ib-close">Stäng <span aria-hidden="true">×</span></button></header>
     <div class="ib-layout">
       <nav aria-label="Lärobokens innehåll"></nav>

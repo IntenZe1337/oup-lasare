@@ -1,6 +1,6 @@
 """Kör med Playwright för Python och Chromium. CHROME kan ange egen binär."""
 
-__version__ = "2026.12.20"
+__version__ = "2026.12.22"
 
 import os
 from pathlib import Path
@@ -38,7 +38,7 @@ def run(browser, width, offline):
     q = page.locator
     assert "Bankrätt" in page.title() and "ÖUP-läsaren" not in page.title()
     assert q("h1").inner_text() == "EBA:s riktlinjer om ÖUP"
-    assert q(".brand").get_attribute("href") == "https://intenze1337.github.io/Bankratt/"
+    assert q(".brand").get_attribute("href") == "https://intenze1337.github.io/bankrattsportalen/"
     assert q(".top").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
     page.goto(base + "#eba-gl-2026-06")
     assert q("#eba-gl-2026-06").count() == 1
@@ -64,7 +64,8 @@ def run(browser, width, offline):
         q("#dlg-close").click()
     q("#oup-menu button").click()
     q("#oup-book[open]").wait_for()
-    assert q("#oup-book header a").get_attribute("href").endswith("/Bankratt/#book-oup")
+    back = q("#oup-book header a").get_attribute("href")
+    assert back.endswith("/bankrattsportalen/#book-oup")
     assert q(".ib-jump option").count() == len(keys)
     assert page.evaluate("window.oupCapital.length + window.oupSupervision.length") == 8
     for i, k in enumerate(keys):
