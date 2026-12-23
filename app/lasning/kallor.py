@@ -1,6 +1,6 @@
 """Härled källindex ur ÖUP:s HTML och verifierade EBA-filer. Kör från projektroten."""
 
-__version__ = "2026.12.19.post3"
+__version__ = "2026.12.23"
 
 import base64
 import hashlib
@@ -13,11 +13,7 @@ from pathlib import Path
 import pymupdf
 from PIL import Image
 from definitioner import definitions
-
-HASHES = {
-    "sv": "59257f9da315b103e54293c911b8d987a2fddb79e3f44f83d70976fa01e5a16b",
-    "en": "5d6a789dcf32f3ec7db69e5af27a17180cd0b48bf23bdafe2cd8cd65f1f21804",
-}
+from original import HASHES
 
 
 def units(r):

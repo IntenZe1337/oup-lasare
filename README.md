@@ -23,8 +23,27 @@ Kör `python tests/larobok.py` med Playwright för Python och Chromium. Miljöva
 
 Läsarens kod finns i app/lasning. Kör `python app/lasning/build.py` från projektroten efter ändringar. Ändra byggtid i samma skript vid ny version. Både index.html och offline.html skapas med källdata från index.html. Behåll index.html vid ombyggnad.
 
-För att återskapa källrättningarna krävs PyMuPDF och Pillow samt de två EBA-originalen namngivna sv.pdf och en.pdf. Kör `python app/lasning/kallor.py KATALOG` med PDF-katalogen. Skriptet kontrollerar filernas SHA-256 och utgår från den här versionens strukturerade text. För att uppdatera utdrag kör `python app/lasning/eu.py ../crr-rts-lasare/data/2026-12-12 ORIGINAL` med IRK:s datumkatalog och en katalog med EUR-Lex HTML för CELEX 02013L0036-20270111, dcrd_20270111-sv.html och dcrd_20270111-en.html. Kör därefter byggkommandot ovan.
+För att återskapa källrättningarna krävs PyMuPDF och Pillow samt de två EBA-originalen namngivna sv.pdf och en.pdf. Kör `python app/lasning/kallor.py KATALOG` med PDF-katalogen. Skriptet kontrollerar filernas SHA-256 mot `app/lasning/original.py` och utgår från den här versionens strukturerade text. För att uppdatera utdrag kör `python app/lasning/eu.py ../crr-rts-lasare/data/2026-12-12 ORIGINAL` med IRK:s datumkatalog och en katalog med EUR-Lex HTML för CELEX 02013L0036-20270111, dcrd_20270111-sv.html och dcrd_20270111-en.html. Kör därefter byggkommandot ovan.
 
 Prova ÖUP 22 b, punkt 448 d ii och tabell 19. Riktlinjedelen i den engelska slutrapporten och den rättade svenska texten har delvis olika numrering. Endast 2026 års utgåva ingår. Kontrollera tillämpningsdatum och avvikelser i originalen. Sidbilderna bevarar tabeller och bråkstreck vid läsning och Word-export. Fullständiga externa dokument kräver uppkoppling.
 
 Skriv `termer` i punktsökningen eller slå upp t.ex. `P2R-LR` direkt. Termen får en egen adress, t.ex. `#sv-p9-def25@2026-06-26`, som kan sparas och användas i ett avgränsat citat. Termnumret är en teknisk nyckel. Källhänvisningen visar termen i punkt 9. Källbyggaren hämtar termens ordalydelse ur punkt 9 och startsidan från originalet. Kontrollerade kortformer och böjningar finns i app/lasning/definitioner.py. I Datum finns länkar till tidigare riktlinjer med egna dokumentnummer.
+
+## Källbevakning
+
+Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/oup-lasare/actions/workflows/kallkontroll.yml) jämför varje morgon läsarens underlag med [EBA:s sida om riktlinjerna](https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-and-pillar-2/guidelines-common-procedures-and-methodologies-supervisory-review-and-evaluation-process-srep-and). Det kontrollerar
+
+- kontrollsummorna för den svenska texten och den engelska slutrapporten,
+- att sidan fortfarande länkar till samma två filer och inte visar nya dokument, till exempel en rättelse,
+- tillämpningsdagen, sista dagen för myndigheternas besked om efterlevnad och riktlinjernas status.
+
+Källfel och avvikelser redovisas i skilda jobb.
+
+| Rött jobb | Betydelse | Åtgärd |
+|---|---|---|
+| EBA kan läsas | EBA svarade inte eller skickade ofullständiga uppgifter, även efter två och tio minuter. Jämförelsen hoppas över. | Kör om jobbet. Kontrollera sidan för hand om felet består. |
+| Riktlinjerna är oförändrade | EBA har ändrat en fil, en adress, ett datum eller statusen. | Utred mot originalet innan något ändras. De hämtade filerna finns i körningen i 14 dagar. |
+
+När en ny utgåva är granskad och införd uppdateras adresser, kontrollsummor och datum i `app/lasning/original.py`. Övriga språkversioner och EBA:s efterlevnadstabell bevakas inte. GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
+
+Kör `python tests/kallkontroll.py` för att pröva reglerna utan nät. Hämta och jämför lokalt med `python tools/kallkontroll.py hamta KATALOG` och `python tools/kallkontroll.py jamfor KATALOG`, med en katalog utanför projektet.

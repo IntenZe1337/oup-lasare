@@ -14,6 +14,8 @@
 
 ### Tillagt
 
+- 2026-12-23. Daglig källkontroll av EBA/GL/2026/06. Den larmar om EBA ändrar den svenska texten, den engelska slutrapporten, datumen eller dokumentlistan. Källfel redovisas för sig.
+
 - 2026-12-19. Åtta nya avsnitt i ÖUP-boken förklarar hur särskilda krav och vägledningar växte fram. Fall om riskvägt kapital, bruttosoliditet, likviditet, prövning av FI:s besked och underskridanden följer Åbanken. Boken länkar till kapitaltäckningsbokens experiment. Kunskapstestet omfattar tio frågor.
 
 - Versionslänkar för en eller två rutor, direktuppslag på led, kombinerad fritextsökning och navigering mellan träffar.

@@ -1,0 +1,63 @@
+name: Källkontroll
+# Rapporterar ändringar hos EBA. Läsarens text ändras aldrig automatiskt.
+on:
+  schedule:
+    - cron: '47 6 * * *'
+      timezone: 'Europe/Stockholm'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kallkontroll.yml'
+      - 'app/lasning/original.py'
+      - 'tests/kallkontroll.py'
+      - 'tools/kallkontroll.py'
+  pull_request:
+    paths:
+      - '.github/workflows/kallkontroll.yml'
+      - 'app/lasning/original.py'
+      - 'tests/kallkontroll.py'
+      - 'tools/kallkontroll.py'
+permissions:
+  contents: read
+jobs:
+  regler:
+    name: Kontrollens regler
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tests/kallkontroll.py
+  hamta:
+    # Rött här betyder att EBA inte kunde läsas, inte att texten har ändrats.
+    name: EBA kan läsas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/kallkontroll.py hamta eba
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eba
+          path: eba/
+          if-no-files-found: error
+          retention-days: 14
+  jamfor:
+    # Rött här betyder att EBA har ändrat något. Hoppas över om hämtningen föll.
+    name: Riktlinjerna är oförändrade
+    needs: hamta
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: eba
+          path: eba
+      - run: python3 tools/kallkontroll.py jamfor eba
