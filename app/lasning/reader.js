@@ -193,7 +193,7 @@ function preview(a){
  if(!nested)latestPreview=a;
  let title,body,html,state='',more='',l=a.dataset.lang;
  if(a.dataset.law)({title,state,body,more}=externalPreview(a.dataset.law,l));
- if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;if(body)html=linkEU(body,l,'fn'+n,s=>esc(plain(s)));more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
+ if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;if(body)html=linkEU(body,l,'fn'+n,s=>singleTokens(plain(s),l,{id:'fn'+n}));more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
  if(a.dataset.def){
    const d=DEF[l].defs[Number(a.dataset.def)];
    title=d.term;body='EBA/GL/2026/06 · punkt 9 · '+l.toUpperCase()+' · s. '+d.page+'\n'+d.text;
