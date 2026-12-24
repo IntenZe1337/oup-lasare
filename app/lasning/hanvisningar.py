@@ -344,6 +344,8 @@ REVIEWED = [
     ("en", "p283", r"paragraph 124", "gl#EBA/GL/2022/14#124", None),
     ("sv", "p357", r"punkterna 41–43", "gl#EBA/GL/2023/06#41-43", None),
     ("en", "p357", r"paragraphs 41 to 43", "gl#EBA/GL/2023/06#41-43", None),
+    ("sv", "fn43", r"avsnitt II(?=\.)", "gl#EBA/GL/2023/06#II", None),
+    ("en", "fn52", r"Section II(?=\.)", "gl#EBA/GL/2023/06#II", None),
     ("sv", "p423", r"punkterna 41–43", "gl#EBA/GL/2023/06#41-43", None),
     ("en", "p423", r"paragraphs 41-43", "gl#EBA/GL/2023/06#41-43", None),
     ("sv", "p482", r"avdelning 8", "gl#EBA/GL/2021/15#8", None),
@@ -472,6 +474,7 @@ def packs(irk, needs, cache):
     """Hämta de citerade akterna med IRK-läsarens verktyg."""
     spec = importlib.util.spec_from_file_location("externa", irk / "tools/externa.py")
     tool = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(irk / "tools"))
     spec.loader.exec_module(tool)
     tool.ROOT = cache / "oup"
     (tool.ROOT / "app/lasning").mkdir(parents=True, exist_ok=True)
@@ -520,6 +523,9 @@ def build(irk, cache, show):
         for lang, i, at, phrase, kind, target, *extra in order:
             r, places = sources[i]
             extra += [""] * (2 - len(extra))
+            if target.startswith("EBA-"):
+                # EBA:s egna riktlinjer har texten i eba.json och länkas nedan.
+                continue
             if kind == "xe" or target.startswith("x3"):
                 key = target.lstrip("x") + "#" + (extra[0] if kind == "xe" else "")
             elif target == "hval":
@@ -544,7 +550,8 @@ def build(irk, cache, show):
                 if name == "EBA/GL/2026/06":
                     continue
                 more = re.match(r"\s*\((?:punkt|paragraph)\s*7", text[m.end() :])
-                add(lang, record, m.start(), m[0], "gl#" + name + ("#7" if more else ""))
+                phrase = m[0] + (more[0] if more and "\n" not in more[0] else "")
+                add(lang, record, m.start(), phrase, "gl#" + name + ("#7" if more else ""))
         # Reglerna om filialer från tredjeland gäller från den 11 januari 2027.
         keys = {(lang, key) for (lang, _), rows in links.items() for _, _, key, _ in rows}
         # Den engelska texten saknar ibland styckets egen adress. Då visas hela punkten.

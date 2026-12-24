@@ -115,14 +115,43 @@ function neighbour(m,l,r){
  const id=list[i+(/^(?:föregående|previous)/i.test(m[3])?-1:1)]?.id,sub=(m[1]||m[2]||'').toLowerCase();
  return id?id+(sub?'-'+sub:''):''
 }
+// Hänvisningar där originalets nummer är fel eller saknar mål. Målet är jämfört med
+// det andra språket och innehållet. Originalets text ändras inte.
+const wrong=n=>'Originalet anger '+n+'. ';
+const reviewedPoints={
+ sv:[
+  [/^/,/\bpunkt 12\b/g,'p13',wrong('punkt 12')+'I den svenska utgåvan har punkten nummer 13.'],
+  [/^p70$/,/\bpunkt 56\b/g,'p57',wrong('punkt 56')+'Definitionerna finns i svenska punkt 57, som motsvarar engelska punkt 56.'],
+  [/^p75$/,/\bleden a–f(?= i föregående punkt)/g,'p74'],
+  [/^p233$/,/\bavdelning 6\.2\b/g,'s6-2',wrong('avdelning 6.2')+'Numret motsvarar avsnitt 6.2.'],
+  [/^p321$/,/\bkapitel 8\b/g,'t8',wrong('kapitel 8')+'Den engelska texten anger avdelning 8.'],
+  [/^p363$/,/\bavsnitt 8\.6\b/g,'s8-5',wrong('avsnitt 8.6')+'Tillsynsåtgärderna behandlas i avsnitt 8.5.'],
+  [/^p36[37]$/,/\bavsnitt 8\.7\b/g,'s8-6',wrong('avsnitt 8.7')+'Kraven behandlas i avsnitt 8.6.'],
+  [/^av$/,/\bförsta stycket i denna bilaga\b/g,'av']
+ ],
+ en:[
+  [/^p75$/,/\bpoints \(a\) to \(f\)(?= of the previous paragraph)/g,'p74'],
+  [/^p233$/,/\bTitle 6\.2\b/g,'s6-2',wrong('Title 6.2')+'Numret motsvarar avsnitt 6.2.'],
+  [/^p363$/,/\bsection 8\.6\b/g,'s8-5',wrong('section 8.6')+'Tillsynsåtgärderna behandlas i avsnitt 8.5.'],
+  [/^p36[37]$/,/\bsection 8\.7\b/g,'s8-6',wrong('section 8.7')+'Kraven behandlas i avsnitt 8.6.'],
+  // Siffran efter punktens nummer hör till en korshänvisning i originalet.
+  ...[['p67','paragraph 5963','p59'],['p174','paragraph 1733, point (a)','p173-a'],['p174','paragraph 1722','p172'],
+   ['p302','paragraphs 3066 to 308','p306','punkterna 306–308'],['p308','paragraph 3066','p306'],['p319','paragraph 2944','p294'],
+   ['p322','paragraphs 4522','p452'],['p328','paragraphs 3255','p325'],['p328','paragraph 3263, point b','p326-b'],
+   ['p395','paragraph 911','p91'],['p477','paragraph 3266','p326'],['av','paragraph 1743, point (b)','p174-b']]
+   .map(([id,phrase,to,meant])=>[new RegExp('^'+id+'$'),new RegExp(phrase.replace(/[()]/g,'\\$&')+'(?!\\w)','g'),to,wrong(phrase)+'Jämförelsen med den svenska texten visar att '+(meant||'punkt '+/\d+/.exec(to)[0])+' avses.']),
+  [/^p322$/,/\b453\b/g,'p453'],[/^p328$/,/\b326\b(?= indicate)/g,'p326']
+ ]
+};
 function nearTokens(raw,l,r,render=s=>ownTokens(s,l,r)){
  const found=[...raw.matchAll(nearby)].map(m=>[m.index,m[0],neighbour(m,l,r)]);
  const part=ownPart[l][r.id];
  if(part)for(const m of raw.matchAll(part[0]))found.push([m.index,m[0],part[1]]);
+ for(const [unit,phrase,id,note] of reviewedPoints[l])if(unit.test(r.id))for(const m of raw.matchAll(phrase))found.push([m.index,m[0],id,note]);
  let html='',last=0;
- for(const [at,phrase,id] of found.sort((a,b)=>a[0]-b[0])){
-   if(!id||!route(l,id)[0])continue;
-   html+=render(raw.slice(last,at))+'<a href="'+doclink(l,id)+'" data-ref="'+l+'-'+id+'">'+esc(phrase)+'</a>';
+ for(const [at,phrase,id,note] of found.sort((a,b)=>a[0]-b[0])){
+   if(!id||at<last||!route(l,id)[0])continue;
+   html+=render(raw.slice(last,at))+'<a href="'+doclink(l,id)+'" data-ref="'+l+'-'+id+'"'+(note?' data-note="'+esc(note)+'"':'')+'>'+esc(phrase)+'</a>';
    last=at+phrase.length
  }
  return html+render(raw.slice(last))

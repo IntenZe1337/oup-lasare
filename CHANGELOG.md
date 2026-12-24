@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-24. Ett hundratal ytterligare hänvisningar har fått länk med text, bland annat uppräkningar av direktiv i fotnoter, bilagor i fotnoter och avsnitt II i EBA/GL/2023/06. När EBA:s text anger fel punkt eller avsnitt leder länken till rätt ställe och rutan visar vad originalet anger. Originalets text är oförändrad. Testet tests/olankade.py söker fristående efter hänvisningar utan länk.
+
 - 2026-12-24. Alla hänvisningar i riktlinjerna till andra rättsakter visar sin text vid hovring, på svenska i den svenska texten och på engelska i den engelska. Det gäller även tabeller, bilagor och fotnoter. Uttryck som föregående punkt och tabellen nedan leder till rätt ställe. Rutan anger lydelse och markerar upphävda och kommande bestämmelser. Där originalet skriver fel visas en läsanmärkning intill.
 
 - 2026-12-22. Länkarna till Bankrätt följer portalens nya adress https://intenze1337.github.io/bankrattsportalen/.

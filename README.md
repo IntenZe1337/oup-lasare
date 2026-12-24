@@ -17,7 +17,7 @@ Redigera läroboken i app/larobok. Filen bok.js sköter navigeringen och bok.css
 
 Kör `python app/larobok/build.py` och därefter `python app/lasning/build.py` från projektets rot för att bädda in aktuell kod i index.html och offline.html. Båda behåller sina källtexter. Inga externa skript krävs vid läsning.
 
-Kör `python tests/hanvisningar.py` och `python tests/larobok.py` med Playwright för Python och Chromium. Miljövariabeln CHROME kan ange en lokal webbläsare. Testerna använder en tillfällig profil, en lokal server och en syntetisk anteckning.
+Kör `python tests/hanvisningar.py`, `python tests/olankade.py` och `python tests/larobok.py` med Playwright för Python och Chromium. Miljövariabeln CHROME kan ange en lokal webbläsare. Testerna använder en tillfällig profil, en lokal server och en syntetisk anteckning.
 
 ## Riktlinjer, uppslag och citat
 
