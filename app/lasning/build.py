@@ -10,7 +10,7 @@ root = src.parents[1]
 html = (root / "index.html").read_text("utf-8")
 start = html.index("'use strict';", html.index(";window.OUP_PAGES="))
 end = html.index("</script><script data-oup-book>", start)
-files = ["reader", "word", "index", "eu", "text", "citat", "lasning", "start"]
+files = ["reader", "word", "index", "hanvisningar", "text", "citat", "lasning", "start"]
 js = "\n".join((src / f"{name}.js").read_text("utf-8") for name in files)
 assert "</script" not in js.lower()
 html = html[:start] + js + html[end:]

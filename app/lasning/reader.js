@@ -80,8 +80,7 @@ function singleTokens(raw,l,r){
   out.push(id&&route(l,id)[0]?'<a href="'+doclink(l,id)+'" data-ref="'+esc(l+'-'+id)+'">'+esc(m[0])+'</a>':esc(m[0]));
  }
  out.push(esc(t.slice(last)));
- const html=linkEU(out.join(''));
- return definitionLinks(html,l,r);
+ return out.join('');
 }
 function cell(l,r){
  if(!r)return '<section class="cell missing" lang="'+l+'">Ingen direkt motsvarighet i den andra språkversionen.</section>';
@@ -188,10 +187,13 @@ function copyRef(k){
 }
 function closePreview(){clearTimeout(popTimer);$('#preview').hidden=true;latestPreview=null}
 function preview(a){
- clearTimeout(popTimer);latestPreview=a;
- let title,body,more='',l=a.dataset.lang;
- if(a.dataset.law)({title,body,more}=externalPreview(a.dataset.law));
- if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
+ clearTimeout(popTimer);
+ // En länk i själva rutan byter innehåll men behåller läge och utgångspunkt.
+ const nested=$('#preview').contains(a),focused=nested&&a===document.activeElement;
+ if(!nested)latestPreview=a;
+ let title,body,html,state='',more='',l=a.dataset.lang;
+ if(a.dataset.law)({title,state,body,more}=externalPreview(a.dataset.law,l));
+ if(a.dataset.foot){const n=a.dataset.foot;title='Fotnot '+n;body=DATA[l].footnotes[n]?.text;if(body)html=linkEU(body,l,'fn'+n,s=>esc(plain(s)));more='<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Visa PDF</a>'}
  if(a.dataset.def){
    const d=DEF[l].defs[Number(a.dataset.def)];
    title=d.term;body='EBA/GL/2026/06 · punkt 9 · '+l.toUpperCase()+' · s. '+d.page+'\n'+d.text;
@@ -205,8 +207,11 @@ function preview(a){
    more=targets.map((k,i)=>'<a href="#'+k+'">'+esc(items[i].id.slice(1))+'</a>').join(' ')+more;
  }
  if(!body)return;
- const box=$('#preview');box.innerHTML='<b>'+esc(title)+'</b><p>'+esc(plain(body))+'</p><div>'+more+'<button data-act="dismiss">Stäng</button></div>';
- box.hidden=false;const p=a.getBoundingClientRect(),x=Math.max(8,Math.min(p.left,innerWidth-box.offsetWidth-8)),below=p.bottom+8;
+ const box=$('#preview');box.innerHTML='<b>'+esc(title)+'</b>'+(state?'<small>'+esc(state)+'</small>':'')+(a.dataset.note?'<p class="conversion">Läsanmärkning · '+esc(a.dataset.note)+'</p>':'')+
+  '<p'+(a.dataset.law?' lang="'+l+'"':'')+'>'+(html||esc(plain(body)))+'</p><div>'+more+'<button data-act="dismiss">Stäng</button></div>';
+ box.scrollTop=0;box.hidden=false;
+ if(nested){if(focused)$('#preview a,#preview button').focus();return}
+ const p=a.getBoundingClientRect(),x=Math.max(8,Math.min(p.left,innerWidth-box.offsetWidth-8)),below=p.bottom+8;
  box.style.left=x+'px';box.style.top=Math.max(8,below+box.offsetHeight<=innerHeight-8?below:p.top-box.offsetHeight-8)+'px';
 }
 function about(){
@@ -266,7 +271,8 @@ function attach(){
  });
  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||!prefs.hover)return;const a=e.target.closest('[data-foot],[data-def],[data-ref],[data-law]');if(!a)return;clearTimeout(popTimer);popTimer=setTimeout(()=>preview(a),220)});
  document.addEventListener('pointerout',e=>{if(e.pointerType==='touch'||!e.target.closest('[data-foot],[data-def],[data-ref],[data-law],#preview'))return;if(e.relatedTarget?.closest?.('#preview')||$('#preview').contains(document.activeElement))return;clearTimeout(popTimer);popTimer=setTimeout(closePreview,260)});
- $('#preview').addEventListener('pointerenter',()=>clearTimeout(popTimer));
+ // Körs före lyssnaren på dokumentet, så att en länk i rutan får sin egen fördröjning.
+ $('#preview').addEventListener('pointerover',()=>clearTimeout(popTimer));
  $('#swap').onclick=()=>{
    const [l,id]=defaultTarget(),offsets=A('.track').map(t=>[t.getAttribute('aria-label'),t.scrollTop]);
    flipped=!flipped;draw();

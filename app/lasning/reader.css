@@ -41,6 +41,7 @@ mark{background:#ffdf80;color:#14251e;border-radius:2px}
 #side header{position:sticky;top:0;padding:12px 0;background:var(--paper);display:flex;justify-content:space-between;align-items:center}
 #side header b{overflow-wrap:anywhere}
 #side iframe{border:0;width:100%;height:62dvh}
+#preview small{display:block}
 #preview div{position:sticky;bottom:0;background:var(--paper);align-items:center}
 #side:has(iframe){width:min(720px,49vw)}
 .quiet #paneheads,.quiet .top,.quiet .oup-home,.quiet .view-extra>:not(#quiet),.quiet .readbar .view{display:none}

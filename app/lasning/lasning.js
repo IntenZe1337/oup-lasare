@@ -164,7 +164,7 @@ function events(){
   if(b.dataset.step){advance(b.closest('[data-pane]').dataset.pane,Number(b.dataset.step));return}
   if(b.dataset.result){e.preventDefault();e.stopImmediatePropagation();showMatch(b.closest('[data-pane]').dataset.pane,+b.dataset.result);return}
   if(b.dataset.beside)readAlong(b.dataset.beside,latestPreview||b);
-  if(b.dataset.lawBeside)openArticle(b.dataset.lawBeside);
+  if(b.dataset.lawBeside)openArticle(b.dataset.lawBeside,b.dataset.lang);
   if(b.dataset.act==='cite')cite(b.dataset.key);
   if(b.dataset.act==='dismiss')restorePreview();
   if(b.matches('[data-law]')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();preview(b)}
@@ -173,18 +173,17 @@ function events(){
   if(e.target.matches('[data-filter]'))runSearch(e.target.closest('[data-pane]').querySelector('[data-type=full]'))
  });
 }
-function openArticle(id){
- const entry=Object.entries(euTargets).find(([,v])=>v[0]===id);
- if(!entry)return;
- const [title,[,body,lang,url]]=entry;
+function openArticle(key,l){
+ const [title,date,text,url]=externalTexts[key][l],{state}=externalPreview(key,l);
  sideTrigger=latestPreview;closePreview();
  sideKey='';
  const panel=sideLayout(true,sideTrigger);
- panel.innerHTML=url?'<header><b>CRD · 2027-01-11 · '+lang.toUpperCase()+'</b><button id="close-side">Stäng</button></header>'+
- '<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+' · EUR-Lex</a></p>'+
- '<div class="sidebody" lang="'+lang+'">'+esc(body)+'</div>':
- '<header><b>IRK · svensk text</b><button id="close-side">Stäng</button></header>'+
- '<iframe title="IRK-läsaren" referrerpolicy="no-referrer" src="'+irk+'#'+id+'"></iframe>';
+ // IRK-läsaren visar svensk text i gällande lydelse. Övriga utdrag läses ur sidans egen data.
+ const frame=l==='sv'&&url.startsWith(irk)&&!date.startsWith('till ')&&location.protocol!=='file:';
+ panel.innerHTML='<header><b>'+esc(title)+'</b><button id="close-side">Stäng</button></header>'+
+ (frame?'<iframe title="IRK-läsaren" referrerpolicy="no-referrer" src="'+esc(url)+'"></iframe>':
+ '<p>'+(state?esc(state)+' · ':'')+'<a href="'+esc(url)+'" target="_blank" rel="noopener">Öppna källan</a></p>'+
+ '<div class="sidebody" lang="'+l+'">'+esc(text)+'</div>');
  panel.scrollTop=0;
  $('#close-side').onclick=closeSide;
  $('#close-side').focus({preventScroll:true})

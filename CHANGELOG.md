@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-24. Alla hänvisningar i riktlinjerna till andra rättsakter visar sin text vid hovring, på svenska i den svenska texten och på engelska i den engelska. Det gäller även tabeller, bilagor och fotnoter. Uttryck som föregående punkt och tabellen nedan leder till rätt ställe. Rutan anger lydelse och markerar upphävda och kommande bestämmelser. Där originalet skriver fel visas en läsanmärkning intill.
+
 - 2026-12-22. Länkarna till Bankrätt följer portalens nya adress https://intenze1337.github.io/bankrattsportalen/.
 
 - 2026-12-20. Båda språkversionerna av ÖUP-riktlinjerna följer LBF:s brödtext, rubrikstorlek och färger i ljust och mörkt läge. Tidigare val av teckensnitt och storlek behålls även i offlinekopian.
