@@ -1,5 +1,3 @@
-// Referenser till andra rättsakter länkades tidigare till orelaterade ÖUP-punkter.
-const externalArticle=new RegExp(Object.keys(euTargets).sort((a,b)=>b.length-a.length).map(rx).join('|'),'gu');
 const irk='https://intenze1337.github.io/crr-rts-lasare/';
 const uncertain={
  sv:{p9:['t2'],p18:['p145'],p70:['p56'],p168:['tab2'],p171:['tab2'],p283:['p124'],p357:['p41'],p423:['p41'],p482:['t8'],p508:['t5'],p509:['p90']},
@@ -67,7 +65,7 @@ function definitionLinks(html,l,r){
 function contents(l,r,aside=false){
  const pagesHTML=pageViews(l,r);
  if(r.kind==='visual'||r.kind==='annex'&&r.id!=='av'){
-  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):definitionLinks(linkEU(esc(plain(r.text))),l,r);
+  const excerpt=r.id.startsWith('tab')?tokenMarkup(r.text,l,r):definitionLinks(linkEU(r.text,l,r.id,s=>nearTokens(s,l,r,x=>esc(plain(x)))),l,r);
   const kind=r.transcribed?'Sökbar avskrift av bilden':'Sökbart textutdrag';
   return pagesHTML+(r.text?'<details><summary>'+kind+' · kontrollera kolumner mot originalet</summary><pre class="table" tabindex="0">'+excerpt+'</pre></details>':'');
  }
@@ -81,25 +79,64 @@ function contents(l,r,aside=false){
     const sub=ranges.get(start);
     const id=sub&&!aside?' id="'+keyFor(l,r,sub)+'"':'';
     const text=line.replace(/𝑇[^\n]*/gu,'[formel på s. '+(r.page+1)+']');
-    return '<span class="line"'+id+'>'+tokenMarkup(text,l,r)+'</span>'
+    return '<span class="line"'+id+'>'+tokenMarkup(text,l,r,start)+'</span>'
  });
  const warning=correction(l,r);
  return (warning?'<p class="conversion">Läsanmärkning · '+warning+'</p>':'')+pagesHTML+'<p>'+lines.join('')+'</p>';
 }
-function linkEU(html){
- return html.replace(externalArticle,m=>'<a data-law="'+esc(m)+'" href="'+esc(euTargets[m][3]||irk+'#'+euTargets[m][0])+'">'+m+'</a>')
+// Lägena i externalRefs avser källtexten. Allt utanför dem går vidare till render.
+function linkEU(raw,l,id,render,from=0){
+ const out=[];let last=0;
+ for(const [at,phrase,key,note] of externalRefs[l][id]||[]){
+   const start=at-from;
+   if(start<last||raw.slice(start,start+phrase.length)!==phrase)continue;
+   out.push(render(raw.slice(last,start)),'<a data-law="'+esc(key)+'" data-lang="'+l+'"'+(note?' data-note="'+esc(note)+'"':'')+' href="'+esc(externalTexts[key][l][3])+'">'+esc(phrase)+'</a>');
+   last=start+phrase.length;
+ }
+ return out.join('')+render(raw.slice(last))
 }
 // Förteckningar som kontrollerats som en enhet i just denna utgåva.
-const series=/\b(?:Punkterna 102, 103, 239, 462, 463 och 470 f|Paragraphs 102, 103, 239, 462, 463 and 470\(f\)|punkterna 306–308|punkt 452 och 453|punkterna (?:325 och 326|302 och 303)|paragraphs 302 and 303|avsnitten 7\.2 och 7\.3|sections 7\.2 and 7\.3|avdelningarna (?:6 och 8|4–6|4– 8|2–11)|Titles (?:6 and 8|4 to 6|4 to 8|2, 3, 4, 5, 6, 7, 8, 9, 10, and 11))(?=[,.;\s]|$)/gi;
-function tokenMarkup(raw,l,r){
+const series=/\b(?:Punkterna 102, 103, 239, 462, 463 och 470 f|Paragraphs 102, 103, 239, 462, 463 and 470\(f\)|punkterna 306–308|punkt 452 och 453|punkterna (?:325 och 326|302 och 303)|paragraphs 302 and 303|avsnitten 7\.2 och 7\.3|sections 7\.2 and 7\.3|[Bb]ilagorna I–IV|Annexes I-IV|avdelningarna (?:6 och 8|4–6|4– 8|2–11)|Titles (?:6 and 8|4 to 6|4 to 8|2, 3, 4, 5, 6, 7, 8, 9, 10, and 11))(?=[,.;\s]|$)/gi;
+function tokenMarkup(raw,l,r,from=0){
+ return definitionLinks(linkEU(raw,l,r.id,s=>nearTokens(s,l,r),from),l,r)
+}
+// "Föregående punkt" och liknande avser posten intill. Leden utan nummer är granskade var för sig.
+const nearby=/(?:\bled ([a-z]) i |\bpoint \(?([a-z])\)? of )?(?:den |the )?\b((?:föregående|previous)|(?:följande|nästa|following|next)) (?:punkt(?:en)?|paragraph|point)\b(?! f)|\b(?:tabellen nedan|nästa tabell|(?:the )?(?:table below|next table))\b/gi;
+const ownPart={
+ sv:{p317:[/\bled b(?=, med)/g,'p317-b'],p452:[/\bled a(?= inte)/g,'p452-a'],av:[/\bled a(?=\.)/g,'av-a'],aii:[/\bavdelning 1(?=\))/g,'p9']},
+ en:{p317:[/\bpoint \(b\)(?=, emph)/g,'p317-b'],p452:[/\bpoint \(a\)(?= has)/g,'p452-a'],av:[/\bpoint \(a\)/g,'av-a'],aii:[/\bTitle 1(?=\))/g,'p9']}
+};
+function neighbour(m,l,r){
+ // I punkt 448 d avser uttrycket led c.
+ if(r.id==='p448')return 'p448-c';
+ const rows=DATA[l].records,at=rows.indexOf(r);
+ if(!m[3])return rows.slice(at+1,at+3).find(x=>x.id.startsWith('tab'))?.id||'';
+ const list=rows.filter(x=>x.kind==='point'),i=list.indexOf(r);if(i<0)return '';
+ const id=list[i+(/^(?:föregående|previous)/i.test(m[3])?-1:1)]?.id,sub=(m[1]||m[2]||'').toLowerCase();
+ return id?id+(sub?'-'+sub:''):''
+}
+function nearTokens(raw,l,r,render=s=>ownTokens(s,l,r)){
+ const found=[...raw.matchAll(nearby)].map(m=>[m.index,m[0],neighbour(m,l,r)]);
+ const part=ownPart[l][r.id];
+ if(part)for(const m of raw.matchAll(part[0]))found.push([m.index,m[0],part[1]]);
+ let html='',last=0;
+ for(const [at,phrase,id] of found.sort((a,b)=>a[0]-b[0])){
+   if(!id||!route(l,id)[0])continue;
+   html+=render(raw.slice(last,at))+'<a href="'+doclink(l,id)+'" data-ref="'+l+'-'+id+'">'+esc(phrase)+'</a>';
+   last=at+phrase.length
+ }
+ return html+render(raw.slice(last))
+}
+function ownTokens(raw,l,r){
  const result=[];let offset=0;
  for(const match of raw.matchAll(series)){
    const s=match[0],prefix=/^(avdelning|title)/i.test(s)?'t':/^(avsnitt|section)/i.test(s)?'s':'p';
    const id=n=>l+'-'+prefix+n.replace('.','-').replace(/(?: f|\(f\))$/,'-f');
    result.push(singleTokens(raw.slice(offset,match.index),l,r));
-   if(/–| to /.test(s)){
-     const [a,b]=s.match(/\d+/g).map(Number);
-     const keys=Array.from({length:b-a+1},(_,i)=>id(String(a+i)));
+   const annexes=/^(?:bilagorna|annexes)/i.test(s);
+   if(annexes||/–| to /.test(s)){
+     const [a,b]=annexes?[]:s.match(/\d+/g).map(Number);
+     const keys=annexes?['ai','aii','aiii','aiv'].map(x=>l+'-'+x):Array.from({length:b-a+1},(_,i)=>id(String(a+i)));
      result.push('<a href="#'+keys[0]+'" data-ref="'+keys[0]+'" data-range="'+keys.join(' ')+'">'+esc(s)+'</a>');
    }else{
      result.push(esc(s).replace(/\d+(?:\.\d+)?(?: f|\(f\))?/g,n=>'<a href="#'+id(n)+'" data-ref="'+id(n)+'">'+n+'</a>'));
@@ -108,11 +145,10 @@ function tokenMarkup(raw,l,r){
  }
  return result.join('')+singleTokens(raw.slice(offset),l,r)
 }
-function externalPreview(q){
- const [id,body,lang,sourceURL]=euTargets[q],label=id.startsWith('dcrd-')?'CRD · 2026-07-11':'CRR · 2026-06-26';
- if(sourceURL)return {title:q,body:'CRD · 2027-01-11 · utdrag '+lang.toUpperCase()+'\n'+body.slice(0,900)+(body.length>900?' …':''),
-   more:'<a href="'+esc(sourceURL)+'">Artikel i EUR-Lex</a> <button data-law-beside="'+id+'">Visa intill</button> <a href="'+esc(sourceURL)+'" rel="noopener" target="_blank">Ny flik</a>'};
- const href=irk+'#'+id;
- const beside=location.protocol==='file:'?'':'<button data-law-beside="'+id+'">Visa intill</button>';
- return {title:q,body:label+' · utdrag på svenska\n'+body,more:'<a href="'+href+'">Öppna i IRK</a> '+beside+' <a href="'+href+'" rel="noopener" target="_blank">Öppna i ny flik</a>'}
+function externalPreview(key,l){
+ const [title,date,text,url]=externalTexts[key][l],limit=9000;
+ const state=!date?'':date.startsWith('till ')?'Upphävd · gällde '+date:date>new Date().toISOString().slice(0,10)?'Kommande lydelse · '+date:'Lydelse '+date;
+ const site=url.startsWith(irk)?'IRK':url.includes('eur-lex')?'EUR-Lex':'EBA';
+ return {title,state,body:text.length>limit?text.slice(0,limit).replace(/\s+\S*$/,'')+' […]':text,
+   more:'<a href="'+esc(url)+'">Öppna i '+site+'</a> <button data-law-beside="'+esc(key)+'" data-lang="'+l+'">Visa intill</button> <a href="'+esc(url)+'" rel="noopener" target="_blank">Ny flik</a> '}
 }

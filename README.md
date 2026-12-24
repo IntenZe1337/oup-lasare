@@ -17,13 +17,13 @@ Redigera läroboken i app/larobok. Filen bok.js sköter navigeringen och bok.css
 
 Kör `python app/larobok/build.py` och därefter `python app/lasning/build.py` från projektets rot för att bädda in aktuell kod i index.html och offline.html. Båda behåller sina källtexter. Inga externa skript krävs vid läsning.
 
-Kör `python tests/larobok.py` med Playwright för Python och Chromium. Miljövariabeln CHROME kan ange en lokal webbläsare. Testerna använder en tillfällig profil, en lokal server och en syntetisk anteckning.
+Kör `python tests/hanvisningar.py` och `python tests/larobok.py` med Playwright för Python och Chromium. Miljövariabeln CHROME kan ange en lokal webbläsare. Testerna använder en tillfällig profil, en lokal server och en syntetisk anteckning.
 
 ## Riktlinjer, uppslag och citat
 
 Läsarens kod finns i app/lasning. Kör `python app/lasning/build.py` från projektroten efter ändringar. Ändra byggtid i samma skript vid ny version. Både index.html och offline.html skapas med källdata från index.html. Behåll index.html vid ombyggnad.
 
-För att återskapa källrättningarna krävs PyMuPDF och Pillow samt de två EBA-originalen namngivna sv.pdf och en.pdf. Kör `python app/lasning/kallor.py KATALOG` med PDF-katalogen. Skriptet kontrollerar filernas SHA-256 mot `app/lasning/original.py` och utgår från den här versionens strukturerade text. För att uppdatera utdrag kör `python app/lasning/eu.py ../crr-rts-lasare/data/2026-12-12 ORIGINAL` med IRK:s datumkatalog och en katalog med EUR-Lex HTML för CELEX 02013L0036-20270111, dcrd_20270111-sv.html och dcrd_20270111-en.html. Kör därefter byggkommandot ovan.
+För att återskapa källrättningarna krävs PyMuPDF och Pillow samt de två EBA-originalen namngivna sv.pdf och en.pdf. Kör `python app/lasning/kallor.py KATALOG` med PDF-katalogen. Skriptet kontrollerar filernas SHA-256 mot `app/lasning/original.py` och utgår från den här versionens strukturerade text. Hänvisningar till andra rättsakter och deras utdrag på svenska och engelska skapas av `python app/lasning/hanvisningar.py ../crr-rts-lasare --cache KATALOG`. Skriptet hämtar texten i CRR och CRD ur IRK-läsaren och övriga EU-rättsakter från EU:s publikationsbyrå. Punkter i andra EBA-riktlinjer ligger ordagrant i `app/lasning/eba.json`. Ange `--lista` för att se varje länk. Hänvisningar som originalet skriver fel eller ofullständigt är granskade var för sig i listan REVIEWED och får en läsanmärkning. Kör därefter byggkommandot ovan.
 
 Prova ÖUP 22 b, punkt 448 d ii och tabell 19. Riktlinjedelen i den engelska slutrapporten och den rättade svenska texten har delvis olika numrering. Endast 2026 års utgåva ingår. Kontrollera tillämpningsdatum och avvikelser i originalen. Sidbilderna bevarar tabeller och bråkstreck vid läsning och Word-export. Fullständiga externa dokument kräver uppkoppling.
 
