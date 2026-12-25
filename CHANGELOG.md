@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-25. Hänvisningar till andra rättsakter visar den lydelse som gällde när riktlinjerna gavs ut den 26 juni 2026. Rättat: hänvisningen till artikel 47.3 i direktiv 2013/36/EU i punkt 494 visade den tidigare bestämmelsen i stället för definitionen av tredjelandsfilial, som tillämpas från den 11 januari 2027. Fem direktiv i uppräkningar visades i ursprunglig i stället för senaste lydelse.
+
 - 2026-12-25. Rättat: källhänvisningen till FI:s och Riksgäldens rapport 17-6857 i läroboken anger den tryckta sidan 7.
 
 - 2026-12-25. En ändring publiceras först när alla tester är gröna. Därefter jämförs och öppnas den publicerade sidan i Chromium och WebKit.
