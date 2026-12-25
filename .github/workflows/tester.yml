@@ -1,0 +1,41 @@
+name: Tester
+# Publicerar main på gh-pages när alla tester är gröna.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webblasare:
+    name: ${{ matrix.prov }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        prov: [hanvisningar, larobok, olankade]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B tests/${{ matrix.prov }}.py
+  publicera:
+    name: Publicera
+    # Hoppas över om något av testerna faller.
+    needs: webblasare
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    uses: IntenZe1337/bankrattsportalen/.github/workflows/publicera.yml@main
+    permissions:
+      contents: write
+      pages: write
+    with:
+      sidor: |
+        #sv-p22 #sv-p22
+        #larobok-oup-1-utfall dialog[open]

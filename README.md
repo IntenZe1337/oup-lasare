@@ -29,6 +29,10 @@ Prova ÖUP 22 b, punkt 448 d ii och tabell 19. Riktlinjedelen i den engelska slu
 
 Skriv `termer` i punktsökningen eller slå upp t.ex. `P2R-LR` direkt. Termen får en egen adress, t.ex. `#sv-p9-def25@2026-06-26`, som kan sparas och användas i ett avgränsat citat. Termnumret är en teknisk nyckel. Källhänvisningen visar termen i punkt 9. Källbyggaren hämtar termens ordalydelse ur punkt 9 och startsidan från originalet. Kontrollerade kortformer och böjningar finns i app/lasning/definitioner.py. I Datum finns länkar till tidigare riktlinjer med egna dokumentnummer.
 
+## Tester och publicering
+
+GitHub Pages ska visa grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Tester](https://github.com/IntenZe1337/oup-lasare/actions/workflows/tester.yml), som kör proven `hanvisningar.py`, `larobok.py` och `olankade.py` i `tests/`. När alla är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit, jämför webbplatsen med den testade versionen och öppnar den i Chromium och WebKit. Faller ett test ligger den tidigare versionen kvar. Publiceringen är gemensam för alla fyra kodförråden och beskrivs i [portalens dokumentation](https://github.com/IntenZe1337/bankrattsportalen/blob/main/dokument/drift.md). Flytta inte `gh-pages` för hand.
+
 ## Källbevakning
 
 Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/oup-lasare/actions/workflows/kallkontroll.yml) jämför varje morgon läsarens underlag med [EBA:s sida om riktlinjerna](https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-and-pillar-2/guidelines-common-procedures-and-methodologies-supervisory-review-and-evaluation-process-srep-and). Det kontrollerar
@@ -44,6 +48,6 @@ Källfel och avvikelser redovisas i skilda jobb.
 | EBA kan läsas | EBA svarade inte eller skickade ofullständiga uppgifter, även efter två och tio minuter. Jämförelsen hoppas över. | Kör om jobbet. Kontrollera sidan för hand om felet består. |
 | Riktlinjerna är oförändrade | EBA har ändrat en fil, en adress, ett datum eller statusen. | Utred mot originalet innan något ändras. De hämtade filerna finns i körningen i 14 dagar. |
 
-När en ny utgåva är granskad och införd uppdateras adresser, kontrollsummor och datum i `app/lasning/original.py`. Övriga språkversioner och EBA:s efterlevnadstabell bevakas inte. GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
+När en ny utgåva är granskad och införd uppdateras adresser, kontrollsummor och datum i `app/lasning/original.py`. Övriga språkversioner bevakas inte. FI:s besked om att följa riktlinjerna bevakas i [portalens källkontroll](https://github.com/IntenZe1337/bankrattsportalen/blob/main/dokument/drift.md#källbevakning). GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
 
 Kör `python tests/kallkontroll.py` för att pröva reglerna utan nät. Hämta och jämför lokalt med `python tools/kallkontroll.py hamta KATALOG` och `python tools/kallkontroll.py jamfor KATALOG`, med en katalog utanför projektet.
