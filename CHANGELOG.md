@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-25. Rättat: källhänvisningen till FI:s och Riksgäldens rapport 17-6857 i läroboken anger den tryckta sidan 7.
+
 - 2026-12-25. En ändring publiceras först när alla tester är gröna. Därefter jämförs och öppnas den publicerade sidan i Chromium och WebKit.
 
 - 2026-12-24. Ett hundratal ytterligare hänvisningar har fått länk med text, bland annat uppräkningar av direktiv i fotnoter, bilagor i fotnoter och avsnitt II i EBA/GL/2023/06. När EBA:s text anger fel punkt eller avsnitt leder länken till rätt ställe och rutan visar vad originalet anger. Originalets text är oförändrad. Testet tests/olankade.py söker fristående efter hänvisningar utan länk.
