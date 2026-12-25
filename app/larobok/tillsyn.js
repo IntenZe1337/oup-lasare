@@ -91,13 +91,14 @@ window.oupSupervision = [
     history: [
       'Före genomförandet av EU:s bankpaket kunde FI meddela sin bedömning av bankens kapitalbehov i pelare 2 utan att alltid fatta ett formellt beslut om ett särskilt krav. Skillnaden fick praktisk betydelse. Var skulle banken börja räkna sin buffert när den ville veta hur mycket den fick dela ut?',
       'De svenska reglerna om vägledning trädde i huvudsak i kraft den 29 december 2020. För bruttosoliditeten kom motsvarande regler den 28 juni 2021. FI övergick till att formellt besluta om särskilda kapitalbaskrav i samband med respektive banks ÖUP. När beslutet började gälla måste banken täcka även det kravet innan kapital kunde räknas mot den riskvägda bufferten. Den tidigare kapitalplaneringsbufferten ersattes av pelare 2-vägledning.',
-      'Lagstiftaren lämnade en fråga åt domstolarna. Kunde en vägledning ändå ha så stor betydelse för bankens agerande att banken fick överklaga? Den 17 juni 2026 redovisade Förvaltningsrätten i Stockholm tre mål där den prövat vägledningarna i sak. I samtliga stod FI:s bedömning fast i förvaltningsrätten.'
+      'Lagstiftaren lämnade en fråga åt domstolarna. Kunde en vägledning ändå ha så stor betydelse för bankens agerande att banken fick överklaga? Den 1 december 2022 upphävde Förvaltningsrätten i Stockholm FI:s vägledning för Klarna på gruppnivå. FI hade inte bemött bankens invändningar tillräckligt tydligt och fick göra en ny prövning.',
+      'Tre andra mål låg vilande i väntan på att överinstanserna skulle ta ställning till om FI:s underrättelser får överklagas. Den 17 juni 2026 redovisade förvaltningsrätten att den hade prövat de tre vägledningarna i sak. Där stod FI:s bedömning fast. Utgången kan alltså skilja sig åt mellan bankerna.'
     ],
     reason: 'Banken måste kunna utläsa vad den är skyldig att göra, varför FI kommit fram till nivån och hur den kan få en bedömning med stora praktiska följder granskad.',
     body: [
       'Börja med handlingens innehåll. Ett beslut om särskilt kapitalbaskrav enligt 2 kap. 1 § tillsynslagen ska vara skriftligt och bygga på ÖUP. Identifiera vilken risk som motiverar påslaget, hur FI räknat och från vilken dag kravet gäller. Om FI exempelvis räknat med ett lån som banken redan sålt kan ett daterat avtal få betydelse för prövningen.',
       'I en underrättelse enligt 1 c § i samma kapitel anger FI skillnaden mellan lämplig kapitalnivå och kraven inklusive tillämpliga buffertar. Åbankens vägledning på 1,5 procentenheter kan påverka planerade lån och utdelningar när styrelsen planerar för stress. Ett underskridande i sig utlöser inga automatiska utdelningsrestriktioner.',
-      'Skilj därför frågan om bundenhet från frågan om överklagande. Beslut enligt tillsynslagen får överklagas till allmän förvaltningsdomstol. För en underrättelse behöver juristen bedöma vilka faktiska verkningar beskedet kan få och om det går banken emot. Dokumentera effekterna och kontrollera överklagandetiden genast.'
+      'Skilj därför frågan om bundenhet från frågan om överklagande. Beslut enligt tillsynslagen får överklagas till allmän förvaltningsdomstol. För en underrättelse behöver juristen bedöma vilka faktiska verkningar beskedet kan få och om det går banken emot. Dokumentera effekterna och kontrollera överklagandetiden genast. Förvaltningsrättens redovisning från 2026 återger inte vad överinstanserna kom fram till. Läs deras avgöranden innan du tar ställning till om vägledningen får överklagas.'
     ],
     task: 'Du företräder banken. Vad behöver du göra när du får var och en av de här handlingarna?',
     cases: [
@@ -111,7 +112,7 @@ window.oupSupervision = [
       ['Vägledningen har nu blivit ett bindande särskilt krav', 'Ett bindande P2R förutsätter ett eget beslut enligt 2 kap. 1 § tillsynslagen.'],
       ['Domstolen har avvisat överklagandet', 'Vid avvisning hade domstolen stannat före prövningen i sak.']
     ],
-    recall: ['Varför räcker det inte att läsa rubriken ”underrättelse”?', 'Du måste bedöma både vad banken är skyldig att göra och hur beskedet kan påverka banken i praktiken. Även en vägledning har kunnat prövas av domstol.'],
+    recall: ['Varför räcker det inte att läsa rubriken ”underrättelse”?', 'Du måste bedöma både vad banken är skyldig att göra och hur beskedet kan påverka banken i praktiken. Förvaltningsrätten har prövat vägledningar i sak och i ett fall upphävt en.'],
     links: [
       ['FI, Nya kapitalkrav för svenska banker, dnr 20-20990, s. 1–2', 'https://www.fi.se/globalassets/media/dokument/diverse/2020/nya-kapitalkrav-svenska-banker-20-20990.pdf#page=1'],
       ['FI, Pelare 2-vägledning, dnr 20-28036, avsnitt 1.3, s. 6–7', 'https://www.fi.se/contentassets/bcc58ad3579a4cdc8ce932ab6ba48cf5/pelare-2-vagledning-besluts-pm.pdf#page=6'],
@@ -119,6 +120,7 @@ window.oupSupervision = [
       ['Lagen (2014:968) om särskild tillsyn, 2 kap. 1 och 1 c §§, 11 kap. 1 § och SFS 2020:1213', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/'],
       ['Förvaltningslagen (2017:900), 25, 32, 33 och 41–44 §§', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningslag-2017900_sfs-2017-900/'],
       ['Förvaltningsprocesslagen (1971:291), 28 §', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningsprocesslag-1971291_sfs-1971-291/'],
+      ['Förvaltningsrätten i Stockholm, mål 30357-21, 2022-12-01', 'https://www.domstol.se/nyheter/2022/12/finansinspektionen-maste-gora-en-ny-bedomning-av-lamplig-pelare-2-vagledning-for-klarna-bank-ab/'],
       ['Förvaltningsrätten i Stockholm, mål 25279-24, 6315-24 och 18005-24, 2026-06-17', 'https://www.domstol.se/nyheter/2026/06/finansinspektionen-har-haft-fog-for-sina-pelare-2-vagledningar/']
     ],
     points: [447, 448, 451]

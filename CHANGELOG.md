@@ -28,6 +28,8 @@
 
 ### Rättat
 
+- 2026-12-25. Avsnittet Beslut och underrättelser i ÖUP-boken anger att förvaltningsrätten år 2022 upphävde en av FI:s vägledningar (mål 30357-21) och att tre senare mål låg vilande medan överinstanserna prövade om FI:s underrättelser får överklagas. Tidigare nämndes bara de tre mål där FI:s bedömning stod fast.
+
 - Fotnoter, saknade led i punkt 434 och sidangivelser i källtext och citat.
 - Sökningar på saknade led ger besked och öppnar inte fel nivå.
 - Mellanrubriker ingår inte längre i föregående punkt. Avsnitt 6.5.2.2 och underleden i 414 g och 417 e har egna mål.

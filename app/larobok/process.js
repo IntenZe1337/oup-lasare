@@ -554,7 +554,7 @@
       return `<li class="ob-refs">${link('#sv-'+id,'SV '+label(sv))}${link('#en-'+en.id,'EN '+label(en))}${link(d.sv.pdf+'#page='+sv.page,'PDF s. '+sv.page+' (SV)')}${link(d.en.pdf+'#page='+en.page,'PDF s. '+en.page+' (EN)')}</li>`;
     }).join('');
     return more('Rättskällor till avsnittet',`<div class="ib-sources">
-      <p>Egen pedagogisk framställning, uppdaterad den 19 december 2026. Åbanken, Bank A, övningsbeloppen och förslagen till formuleringar är fiktiva. Historiska händelser och verkliga banker anges med källor. De beskriver inte FI:s interna arbetssätt.</p>
+      <p>Egen pedagogisk framställning, uppdaterad den 19 december 2026. Avsnittet Beslut och underrättelser är uppdaterat den 25 december 2026. Åbanken, Bank A, övningsbeloppen och förslagen till formuleringar är fiktiva. Historiska händelser och verkliga banker anges med källor. De beskriver inte FI:s interna arbetssätt.</p>
       ${background[step.key]?`<b>Bakgrund och fördjupning</b><ul>${background[step.key].map(k=>`<li>${external(k)}</li>`).join('')}</ul>`:''}
       ${specific.length?`<b>Historik och rättsligt underlag för kapitlet</b><ul>${specific.map(([label,url])=>`<li>${link(url,label)}</li>`).join('')}</ul>`: ''}
       <b>Rättslig ram</b><ul>${['swe','crd',...step.rules.filter(k=>k!=='fi')].map(k=>`<li>${external(k)}</li>`).join('')}</ul>
