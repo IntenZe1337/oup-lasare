@@ -29,6 +29,17 @@ IRK = "https://intenze1337.github.io/crr-rts-lasare/"
 EDITION = {"32013R0575": "2026-06-26", "32013L0036": "2026-07-11"}
 LATER = "02013L0036-20270111"
 CONSOLIDATED = {"crr": "02013R0575-20260626", "dcrd": "02013L0036-20260711"}
+# Riktlinjerna är daterade den 26 juni 2026 och avser rättsakternas lydelse då. Här står utgåvan
+# för de akter där IRK-läsarens verktyg annars väljer en annan. CRR och de citerade artiklarna i
+# CRD har samma text den dagen som i EDITION.
+AS_OF = {
+    "32002L0047": "20220812", "32003L0006": "20110104", "32004L0025": "20240109",
+    "32005L0056": "20140702", "32007L0036": "20240109", "32009D0716": "20110101",
+    "32011L0035": "20140702", "32012L0030": "20140702", "32014R0596": "20260605",
+    "32015L0849": "20241230", "32016R0101": "20200626", "32016R1011": "20260101",
+}
+# Artiklarna om filialer från tredjeland avser lydelsen från den 11 januari 2027 (avdelning 12).
+BRANCHES = re.compile(r"dcrd-(4[78](?:-.*)?)$")
 # Kapitlet om interna modeller för marknadsrisk (artiklarna 362–377) gällde till och med 2024.
 REPEALED = "02013R0575-20240709"
 CARDS = set()
@@ -470,6 +481,12 @@ def day(source):
     return "-".join(m.groups()) if m else ""
 
 
+def edition(code):
+    if code == "32013L0036":
+        return LATER
+    return f"{code}@{AS_OF[code]}" if code in AS_OF else code
+
+
 def packs(irk, needs, cache):
     """Hämta de citerade akterna med IRK-läsarens verktyg."""
     spec = importlib.util.spec_from_file_location("externa", irk / "tools/externa.py")
@@ -535,6 +552,8 @@ def build(irk, cache, show):
             elif extra[1]:
                 dropped.append((lang, r["id"], phrase, "närmaste nivå " + target))
                 continue
+            elif branch := BRANCHES.match(target):
+                key = "32013L0036#" + branch[1]
             else:
                 key = target + (".." + extra[0] if extra[0] else "")
             for spot, piece in place(at, phrase, places, originals[lang, r["id"]]):
@@ -561,7 +580,7 @@ def build(irk, cache, show):
         for lang, key in keys:
             if key[0].isdigit():
                 code, ref = key.split("#")
-                pack = LATER if code == "32013L0036" else code
+                pack = edition(code)
                 needs.setdefault(pack, set()).add(ref or "1")
                 external.append([pack, ref, lang])
             elif "-h-" in key and lang == "en" and key != "crr-h-prt_VII":
@@ -587,7 +606,7 @@ def build(irk, cache, show):
             texts.setdefault(key, {})[lang] = [name, "", body, url]
         elif key[0].isdigit():
             code, ref = key.split("#")
-            pack = LATER if code == "32013L0036" else code
+            pack = edition(code)
             hit = got["ext"].get(f"{pack}#{ref}|{lang}")
             if not hit:
                 dropped.append((lang, key, "", "saknas i källan"))
